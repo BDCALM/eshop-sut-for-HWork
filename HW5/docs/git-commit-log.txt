@@ -1,0 +1,2 @@
+# Generate before submission with:
+# git log --stat > HW5/docs/git-commit-log.txt
