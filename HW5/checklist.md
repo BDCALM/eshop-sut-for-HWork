@@ -14,11 +14,11 @@
 ## Giai đoạn 1: Khởi tạo Môi trường, Repository & Dữ liệu Pool C (Setup)
 
 * [x] **T01:** Chốt **Luồng 4 — Vận hành Quản trị viên (Pool C)** và xác nhận với các thành viên trong nhóm để đảm bảo không bị trùng lặp luồng nghiệp vụ.
-* [ ] **T02:** Khởi tạo **Public GitHub Repository**, bật tính năng **GitHub Issues** và dựng sẵn cây thư mục chuẩn (`docs/`, `test-plans/data/`, `results/`, `evidence/`, `skills/`).
-* [ ] **T03:** Thiết lập quy tắc tự động ghi nhật ký AI (file `AGENTS.md` hoặc rule trong IDE) để tự động lưu *Tên AI tool, Ngày giờ, Prompt, Output* sau mỗi lượt tương tác.
-* [ ] **T04:** Clone SUT (`https://github.com/ttbhanh/eshop-sut`) về đúng máy tính có `hostname` trùng với các bài HW trước; chạy thử và khảo sát chi tiết các endpoint/port của Pool C (`FR-02`, `FR-12`, `FR-13`, `FR-15`, `FR-18`), cơ chế token/role Admin và chính sách khóa tài khoản sau 3 lần login sai.
-* [ ] **T05:** Chụp màn hình cấu hình phần cứng (`screenfetch` hoặc `dxdiag` hiển thị rõ `hostname`) và lập bảng thông số phần cứng của máy chạy test.
-* [ ] **T06:** Cài đặt và kiểm tra hoạt động của công cụ test (**JMeter** hoặc **k6**), trình giám sát tài nguyên (`htop` / Task Manager / Activity Monitor) và phần mềm quay màn hình (OBS Studio).
+* [x] **T02:** Khởi tạo **Public GitHub Repository**, bật tính năng **GitHub Issues** và dựng sẵn cây thư mục chuẩn (`docs/`, `test-plans/data/`, `results/`, `evidence/`, `skills/`).
+* [x] **T03:** Thiết lập quy tắc tự động ghi nhật ký AI (file `AGENTS.md` hoặc rule trong IDE) để tự động lưu *Tên AI tool, Ngày giờ, Prompt, Output* sau mỗi lượt tương tác.
+* [x] **T04:** Clone SUT (`https://github.com/ttbhanh/eshop-sut`) về đúng máy tính có `hostname` trùng với các bài HW trước; chạy thử và khảo sát chi tiết các endpoint/port của Pool C (`FR-02`, `FR-12`, `FR-13`, `FR-15`, `FR-18`), cơ chế token/role Admin và chính sách khóa tài khoản sau 3 lần login sai.
+* [x] **T05:** Chụp màn hình cấu hình phần cứng (`screenfetch` hoặc `dxdiag` hiển thị rõ `hostname`) và lập bảng thông số phần cứng của máy chạy test.
+* [x] **T06:** Cài đặt và kiểm tra hoạt động của công cụ test (**JMeter** hoặc **k6**), trình giám sát tài nguyên (`htop` / Task Manager / Activity Monitor) và phần mềm quay màn hình (OBS Studio).
 * [ ] **T07:** Chuẩn bị dữ liệu nền Pool C trong database của EShop và xuất các file `.csv` đầu vào:
   * `admins.csv`: Seed sẵn 20–50 tài khoản có quyền Admin (tránh dùng 1 tài khoản duy nhất gây sập dây chuyền khi Stress/Spike).
   * `admin_products.csv`: Dữ liệu mẫu phục vụ tạo/cập nhật sản phẩm (`FR-15`).

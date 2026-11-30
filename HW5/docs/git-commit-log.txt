@@ -1,17 +1,32 @@
-commit 4b7d9035e6bfa2ef69052ffadcba43d6dfef74f1
+commit b5d2844433b50572299a996f080778a400b63eef
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   Mon Nov 30 22:37:23 2026 +0700
+
+    HW05: Commit authorized performance testing artifacts
+
+ HW4/Submission/prompt_log.md            |   6 ++++++
+ HW5/checklist.md                        |  10 +++++-----
+ HW5/docs/prompt-log.md                  |  17 +++++++++++++++++
+ HW5/docs/report.md                      |  22 +++++++++++-----------
+ HW5/evidence/hardware/hardware-info.png | Bin 0 -> 122964 bytes
+ HW5/test-plans/data/admins.csv          |  31 +++++++++++++++++++++++++++++++
+ 6 files changed, 70 insertions(+), 16 deletions(-)
+
+commit dbfc1d64d042d1acee44106ef81f3fad0d500f0a
 Author: BDCALM <ngduong5124@gmail.com>
 Date:   Mon Nov 30 22:21:42 2026 +0700
 
     HW05 [T07]: Seed and reset Pool C performance data
 
- HW4/Submission/prompt_log.md           |   6 ++
- HW5/docs/prompt-log.md                 |  31 ++++++++++
- HW5/scripts/pool-c-sqlite.js           |  21 +++++++
- HW5/scripts/reset-pool-c.js            |  24 ++++++++
- HW5/scripts/seed-pool-c.js             |  52 +++++++++++++++++
- HW5/test-plans/data/admin_orders.csv   | 101 +++++++++++++++++++++++++++++++++
- HW5/test-plans/data/admin_products.csv |  51 +++++++++++++++++
- 7 files changed, 286 insertions(+)
+ HW4/Submission/prompt_log.md           |    6 +
+ HW5/docs/git-commit-log.txt            | 4964 +++++++++++++++++++++++++++++++-
+ HW5/docs/prompt-log.md                 |   31 +
+ HW5/scripts/pool-c-sqlite.js           |   21 +
+ HW5/scripts/reset-pool-c.js            |   24 +
+ HW5/scripts/seed-pool-c.js             |   52 +
+ HW5/test-plans/data/admin_orders.csv   |  101 +
+ HW5/test-plans/data/admin_products.csv |   51 +
+ 8 files changed, 5248 insertions(+), 2 deletions(-)
 
 commit 2dc2e1ca431e0f535673d63b9fac2608aad8f6b2
 Author: BDCALM <ngduong5124@gmail.com>

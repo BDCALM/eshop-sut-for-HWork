@@ -1,10 +1,10 @@
 # HW05 – Performance Testing Report
 
-- **Student ID:** `<StudentID>`
-- **Full Name:** `<Full Name>`
+- **Student ID:** `23120242`
+- **Full Name:** `Nguyễn Văn Bình Dương`
 - **SUT:** EShop (`backend/` REST API on `http://localhost:3000`)
-- **Tool:** Apache JMeter (hoặc k6)
-- **GitHub Repository:** `<Public GitHub Repository URL>`
+- **Tool:** K6
+- **GitHub Repository:** `https://github.com/BDCALM/eshop-sut-for-HWork`
 - **Demo Video (Unlisted YouTube):** `<YouTube URL>`
 
 ---
@@ -16,13 +16,13 @@
 
 | Component | Specification |
 | --- | --- |
-| Hostname | |
-| OS | |
-| CPU | |
-| RAM | |
-| Disk | |
-| Node.js | |
-| JMeter / k6 | |
+| Hostname | `harry-ThinkPad-T14s-Gen-3` |
+| OS | Ubuntu 26.04 resolute (`x86_64 Linux 7.0.0-44-generic`) |
+| CPU | 12th Gen Intel Core i7-1270P @ 16x 4.8GHz |
+| RAM | 31,243 MiB (~32 GB) |
+| Disk | 196 GB (Used: 38 GB / 21%) |
+| Node.js | `v22.23.5` |
+| JMeter / k6 | `k6 v2.3.0+dirty (go1.27.1, linux/amd64)` |
 
 ---
 

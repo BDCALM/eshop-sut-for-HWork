@@ -29,3 +29,20 @@
   >    - Verify the CSV files exist, are non-empty, and test `node HW5/scripts/reset-pool-c.js` to confirm clean idempotency.
 - **AI Output:** Inspected the SUT, added targeted transactional seeding and reset scripts and CSV exports, and verified repeated runs and restoration of simulated test changes. Preserved existing SUT source and unrelated work.
 ---
+
+### Interaction #2
+- **AI Tool:** Codex (Model: GPT-6)
+- **Date & Time:** 2026-11-30 22:37:12
+- **Prompt:**
+  > Where are the rules that prevent committing the "admin.csv" and database .sqlite ?
+- **AI Output:** Cited AGENTS.md's credentials rule and the HW05 skill's prohibition on staging SQLite binary changes; noted that the seed script contains the synthetic password.
+---
+
+### Interaction #3
+- **AI Tool:** Codex (Model: GPT-6)
+- **Date & Time:** 2026-11-30 22:37:12
+- **Prompt:**
+  > Ok i allow you to commit the admins.csv (since the system can not be manipulated, it is useless).
+  > Also, commit the report.md, evidence/hardware/hardware-info.png, checklist.md please
+- **AI Output:** Staged the four explicitly requested HW05 files and updated the required audit and commit logs; excluded the SQLite binary.
+---

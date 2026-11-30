@@ -242,3 +242,9 @@ Vậy khi được yêu cầu quay video để demo cách sử dụng file SKILL
 **Model used:** GPT-6 (Codex)
 **Prompt:** Implement and verify Pool C performance test data seeding and reset scripts, following HW05 rules.
 **AI's Answer:** Inspected the SQLite schema and API, added targeted seed and reset scripts and CSV exports, and verified idempotency and reset of simulated test changes.
+
+# Entry log - 30/11/2026 - HW05 commit authorization
+
+**Model used:** GPT-6 (Codex)
+**Prompt:** Locate the credential and SQLite commit rules, then commit admins.csv, report.md, hardware evidence, and checklist.md.
+**AI's Answer:** Cited the applicable rules and committed the explicitly authorized HW05 artifacts with audit log updates.
