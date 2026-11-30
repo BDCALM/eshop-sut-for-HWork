@@ -19,19 +19,19 @@
 * [x] **T04:** Clone SUT (`https://github.com/ttbhanh/eshop-sut`) về đúng máy tính có `hostname` trùng với các bài HW trước; chạy thử và khảo sát chi tiết các endpoint/port của Pool C (`FR-02`, `FR-12`, `FR-13`, `FR-15`, `FR-18`), cơ chế token/role Admin và chính sách khóa tài khoản sau 3 lần login sai.
 * [x] **T05:** Chụp màn hình cấu hình phần cứng (`screenfetch` hoặc `dxdiag` hiển thị rõ `hostname`) và lập bảng thông số phần cứng của máy chạy test.
 * [x] **T06:** Cài đặt và kiểm tra hoạt động của công cụ test (**JMeter** hoặc **k6**), trình giám sát tài nguyên (`htop` / Task Manager / Activity Monitor) và phần mềm quay màn hình (OBS Studio).
-* [ ] **T07:** Chuẩn bị dữ liệu nền Pool C trong database của EShop và xuất các file `.csv` đầu vào:
+* [x] **T07:** Chuẩn bị dữ liệu nền Pool C trong database của EShop và xuất các file `.csv` đầu vào:
   * `admins.csv`: Seed sẵn 20–50 tài khoản có quyền Admin (tránh dùng 1 tài khoản duy nhất gây sập dây chuyền khi Stress/Spike).
   * `admin_products.csv`: Dữ liệu mẫu phục vụ tạo/cập nhật sản phẩm (`FR-15`).
   * `admin_orders.csv`: Danh sách `order_id` và trạng thái chuyển đổi hợp lệ cho `FR-18`.
   * Chuẩn bị sẵn script/câu lệnh SQL để **reset trạng thái khóa tài khoản** (`FR-02`) và **dọn dẹp dữ liệu sản phẩm/đơn hàng test** giữa các lần chạy.
-* [ ] **T08:** Tạo Git commit cho bước khởi tạo cấu trúc repository, file cấu hình và bộ dữ liệu CSV Pool C.
+* [x] **T08:** Tạo Git commit cho bước khởi tạo cấu trúc repository, file cấu hình và bộ dữ liệu CSV Pool C.
 
 ---
 
 ## Giai đoạn 2: Xây dựng & Demo Agent Skill (10 điểm)
 
-* [ ] **T09:** Thiết kế và đóng gói **Agent Skill** hỗ trợ quy trình thiết kế test plan hiệu năng và phân tích log `.jtl` để có thể tái sử dụng cho các nhóm endpoint khác.
-* [ ] **T10:** Chạy kiểm thử end-to-end **Agent Skill** trên trọn vẹn một nhóm endpoint (ví dụ: nhóm **Read-heavy của Pool C** gồm `FR-13` Dashboard, `FR-15` Product List, `FR-18` Order List) để xác nhận tính hoạt động.
+* [x] **T09:** Thiết kế và đóng gói **Agent Skill** hỗ trợ quy trình thiết kế test plan hiệu năng và phân tích log `.jtl` để có thể tái sử dụng cho các nhóm endpoint khác.
+* [x] **T10:** Chạy kiểm thử end-to-end **Agent Skill** trên trọn vẹn một nhóm endpoint (ví dụ: nhóm **Read-heavy của Pool C** gồm `FR-13` Dashboard, `FR-15` Product List, `FR-18` Order List) để xác nhận tính hoạt động.
 * [ ] **T11:** Quay video demo quá trình sử dụng Agent Skill chạy trọn vẹn trên nhóm endpoint đó và tải lên YouTube (lưu lại link).
 * [ ] **T12:** Tạo Git commit cho mã nguồn và tài liệu hướng dẫn của Agent Skill.
 
