@@ -1,5 +1,30 @@
 Vital rule: write the latest log/interaction at the first lines of the file
 
+
+### Interaction #4
+- **AI Tool:** Gemini 4 Hydrogen
+- **Date & Time:** 2026-11-30 22:40:02
+- **Prompt:** "cảm ơn bạn. tôi cần bạn hướng dẫn cách làm lẫn prompt cho từng phần của Task 13. Bao gồm các file test-plans/data (admin_orders.csv, admin_products.csv, admins.csv)
+- Đây là task T13: "[ ] **T13:** Dẫn dắt AI từng bước (không dùng 1 prompt chung chung) để thiết kế 3 Test Plan (**Load**, **Stress**, **Spike**) cho **Luồng 4 (Admin Pool C)**; ghi lại lập luận chọn thông số (`think-time`, `ramp-up`, số `threads`/VUs phù hợp với đặc thù truy vấn Dashboard/Order của Admin).
+"
+- **AI Output:** 
+```text
+Đề xuất 3 ràng buộc kỹ thuật từ dữ liệu CSV của bạn và mã nguồn backend/server.js để các kịch bản không sinh ra lỗi giả:
+1. Giới hạn 100 đơn hàng pending (admin_orders.csv = 100 dòng):Trong server.js (PUT /api/admin/orders/:id/status), một đơn hàng chỉ chuyển pending ->confirmed được 1 lần duy nhất. Nếu kịch bản chạy quá 100 vòng lặp (iterations) mà vẫn gửi confirmed cho đơn đã xác nhận, backend sẽ trả về 400 Invalid state transition.     
+  Giải pháp:
+  1. Load Test: Khống chế tổng số iterations $\le 90$ (dưới ngưỡng 100 đơn) và lấy đơn theo chỉ số duy nhất orders[exec.scenario.iterationInTest] để đảm bảo 100% đơn đều là pending.
+  2. Stress & Spike Test (tổng iterations chắc chắn $> 100$): Áp dụng cơ chế xoay vòng 3 chặng State Machine (cycle = Math.floor(iter / 100)): lượt 1–100 chuyển pending ->confirmed; lượt 101–200 chuyển confirmed ->shipping; lượt 201–300 chuyển shipping ->delivered. Nhờ đó bạn có tới 300 lượt chuyển trạng thái hợp lệ mà không dính lỗi 400 giả.
+2. Phân bổ 30 Admin (admins.csv = 30 dòng) & 50 Sản phẩm (admin_products.csv = 50 dòng):Gán tài khoản Admin theo VU (admins[(__VU - 1) % 30]) để tránh 1 tài khoản bị dồn quá nhiều token cùng lúc.Tạo sản phẩm mới (POST /api/products) nối thêm hậu tố động (_${__VU}_${__ITER}) vào tên sản phẩm đọc từ admin_products.csv để tránh trùng lặp dữ liệu.
+
+3 kiểu Report View khác nhau cho 3 kịch bản (Bắt buộc theo Mục 6 đề bài):   Load: Xuất Summary Table (Console/Text) + raw CSV (--out csv=...) (tương đương Aggregate Report).Stress: Xuất HTML Web Dashboard (K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=...) + raw JSON (--out json=...) (tương đương Summary Report / Dashboard).Spike: Xuất Detailed Per-Endpoint Percentile & Error Trace JSON qua handleSummary() + raw CSV (--out csv=...) (tương đương View Results Tree / Detailed Trace).
+
+Đề xuất Bộ 4 Prompt từng bước gửi cho Coding Agent (Antigravity) (sẽ được dùng ở các prompt tới)
+1. Bước 1 — Prompt 1: Thiết kế luồng E2E Pool C & Kịch bản Load Test
+2. Bước 2 — Prompt 2: Thiết kế kịch bản Stress Test (kèm xử lý xoay vòng State Machine)
+3. Bước 3 — Prompt 3: Thiết kế kịch bản Spike Test
+4. Bước 4 — Prompt 4: Kiểm thử cú pháp (Smoke Dry-run) & Xuất bảng lập luận thông số
+```
+
 ### Interaction #3
 - **AI Tool:** Codex (Model: GPT-6)
 - **Date & Time:** 2026-11-30 22:37:12
