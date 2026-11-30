@@ -236,3 +236,9 @@ Vậy khi được yêu cầu quay video để demo cách sử dụng file SKILL
 3. **Cập nhật kịch bản video demo:** Đồng bộ các câu lệnh mở báo cáo trong `KICH_BAN_CHI_TIET_5_PHUT.md`, `HUONG_DAN_CHUAN_BI_VA_QUAY.md`, và `BAN_NOI_NHANH_CHEAT_SHEET.md`.
 **Rejected:** Không sử dụng port cố định khi mở báo cáo để tránh xung đột cổng với các tiến trình chạy ngầm.
 **Changed:** Cập nhật `HW4/playwright.config.ts`, `HW4/Submission/reports/playwright-html-minhchung/script-report-metadata-reporter.js`, các file kịch bản video trong `HW4/0.workingProcess/ForVideoDemo/demoFast/`, `HW4/Submission/Git-Commit-Log.txt`, và `HW4/Submission/prompt_log.md`.
+
+# Entry log - 30/11/2026 - HW05 T07 Pool C data
+
+**Model used:** GPT-6 (Codex)
+**Prompt:** Implement and verify Pool C performance test data seeding and reset scripts, following HW05 rules.
+**AI's Answer:** Inspected the SQLite schema and API, added targeted seed and reset scripts and CSV exports, and verified idempotency and reset of simulated test changes.
