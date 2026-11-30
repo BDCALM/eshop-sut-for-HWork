@@ -35,24 +35,20 @@ This skill defines the workflow, constraints, and mandatory automation rules for
   ---
   ```
 
-### Rule 2: Automatic Git Commit & Commit Log Export (`HW5/docs/git-commit-log.txt`)
-- **After EVERY completed task or milestone** (unless the user explicitly says `"không git add, git commit"` or `"do not git add, git commit"`):
-  1. Stage only HW05 deliverables (never stage `.env`, `.env.local`, SQLite binary changes, or unintended SUT source modifications):
-     ```powershell
-     git add HW5/
-     ```
-  2. Commit with an atomic, descriptive message referencing the task ID (e.g., `git commit -m "HW05 [T13]: Generate k6 Load test script for Admin Pool C"`).
-  3. Immediately export the updated commit history to `HW5/docs/git-commit-log.txt` (relative to the repository root `eshop-sut-for-HWork`):
-     ```powershell
-     git log --stat > HW5/docs/git-commit-log.txt
-     ```
-  4. Stage and amend/commit `HW5/docs/git-commit-log.txt` so the file always stays synchronized with `HEAD`:
-     ```powershell
-     git add HW5/docs/git-commit-log.txt
-     git commit --amend --no-edit
-     ```
-
----
+### Rule 2: Automatic Git Commit & Concise Commit Log
+- **Trigger:** Immediately after completing any task or sub-task (unless the user explicitly states `"không git add, git commit"` or `"do not commit"`).
+- **Action:**
+  1. Stage only authorized HW5 files (`git add HW5/...`), never committing `.env`, `.env.local`, or unintended SUT source modifications.
+  2. Create a descriptive commit summarizing what was done in that step.
+  3. Update `eshop-sut-for-HWork/HW5/docs/git-commit-log.txt` using a **concise summary format** (do NOT include `--stat` file diff lists or raw patch output).
+- **Required Entry Format in `git-commit-log.txt`:**
+  ```text
+  commit sha: <commit_hash>
+  Author: <Author Name> <<Author Email>>
+  Date:   <Commit Date>
+  Commit content: <Multi-line accomplished commit describing summary the what>
+  ------------------------------------------------------------------------
+  ```
 
 ## 3. Workspace & Directory Structure (`HW5/`)
 
