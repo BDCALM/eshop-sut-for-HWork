@@ -21,7 +21,7 @@ This skill defines the workflow, constraints, and mandatory automation rules for
 
 ## 2. Mandatory Automation Rules (Non-Negotiable)
 
-### Rule 1: Automatic Prompt Logging (`HW5/docs/prompt-log.md`)
+### Rule 1: Automatic Prompt Logging (`HW5/working-process/prompt-log.md`)
 - **After EVERY prompt** (unless the user explicitly instructs otherwise), append a structured log entry to `HW5/docs/prompt-log.md` (create the file if it does not exist).
 - Each entry must strictly follow the **HW05 AI Audit Report** format:
   ```markdown
