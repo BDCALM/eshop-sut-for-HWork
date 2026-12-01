@@ -1,3 +1,13 @@
+commit sha: 8b54cb5aba779cc90f03417fdb780d714c0749f9
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-01T15:32:45+07:00
+Commit content: HW05 [T13]: Verify smoke runs and document test plans
+------------------------------------------------------------------------
+commit sha: 6b53af416f059dfe15fe60b6b94e59f03abe5d8f
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-01T15:26:35+07:00
+Commit content: HW05 [T13]: Update spike plan commit log
+------------------------------------------------------------------------
 commit sha: c129a91ad6703aee8f65826f25079c7f9c1ac960
 Author: BDCALM <ngduong5124@gmail.com>
 Date:   2026-12-01T15:26:35+07:00
