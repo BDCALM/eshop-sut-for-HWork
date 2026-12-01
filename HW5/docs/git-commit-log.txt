@@ -1,3 +1,13 @@
+commit sha: 82ec517359c097c35193b2ac3e64db5038baae6d
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-01T23:38:36+07:00
+Commit content: HW05 [T23]: Add dedicated Pool C endurance test
+------------------------------------------------------------------------
+commit sha: 0994ebab71844880d139ee30f908cc8d8beca41a
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-01T18:35:49+07:00
+Commit content: HW05: Update Ubuntu scripts commit log
+------------------------------------------------------------------------
 commit sha: b8fde322504d19e5d07ace8f5943e0d45d3c9161
 Author: BDCALM <ngduong5124@gmail.com>
 Date:   2026-12-01T18:35:49+07:00
