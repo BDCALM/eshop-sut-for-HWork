@@ -1,88 +1,470 @@
-commit b5d2844433b50572299a996f080778a400b63eef
+commit sha: 9125a623220fcd46c107066e7d534c0f1dcecc38
 Author: BDCALM <ngduong5124@gmail.com>
-Date:   Mon Nov 30 22:37:23 2026 +0700
-
-    HW05: Commit authorized performance testing artifacts
-
- HW4/Submission/prompt_log.md            |   6 ++++++
- HW5/checklist.md                        |  10 +++++-----
- HW5/docs/prompt-log.md                  |  17 +++++++++++++++++
- HW5/docs/report.md                      |  22 +++++++++++-----------
- HW5/evidence/hardware/hardware-info.png | Bin 0 -> 122964 bytes
- HW5/test-plans/data/admins.csv          |  31 +++++++++++++++++++++++++++++++
- 6 files changed, 70 insertions(+), 16 deletions(-)
-
-commit dbfc1d64d042d1acee44106ef81f3fad0d500f0a
+Date:   2026-12-01T15:11:02+07:00
+Commit content: HW05 [T13]: Design Pool C load test plan
+------------------------------------------------------------------------
+commit sha: e0bf6177d62a6aa25d6385626e6322b5630e2dab
 Author: BDCALM <ngduong5124@gmail.com>
-Date:   Mon Nov 30 22:21:42 2026 +0700
-
-    HW05 [T07]: Seed and reset Pool C performance data
-
- HW4/Submission/prompt_log.md           |    6 +
- HW5/docs/git-commit-log.txt            | 4964 +++++++++++++++++++++++++++++++-
- HW5/docs/prompt-log.md                 |   31 +
- HW5/scripts/pool-c-sqlite.js           |   21 +
- HW5/scripts/reset-pool-c.js            |   24 +
- HW5/scripts/seed-pool-c.js             |   52 +
- HW5/test-plans/data/admin_orders.csv   |  101 +
- HW5/test-plans/data/admin_products.csv |   51 +
- 8 files changed, 5248 insertions(+), 2 deletions(-)
-
-commit 2dc2e1ca431e0f535673d63b9fac2608aad8f6b2
+Date:   2026-12-01T00:20:14+07:00
+Commit content: chore: add prompt log
+------------------------------------------------------------------------
+commit sha: cb07e1f81eb80016a70d707ae0b8291d34c82515
 Author: BDCALM <ngduong5124@gmail.com>
-Date:   Mon Nov 30 21:44:02 2026 +0700
-
-    chore: change format for prompt-log.,d file for HW05
-
- HW5/working-process/prompt-log.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-commit 6ccdacfa0039857a9367a530a32f5b9eb8e898f7
+Date:   2026-11-30T23:20:54+07:00
+Commit content: chore: adjust the AGENTS rules and prompt logging order (the latest prompt locate at the first line)
+------------------------------------------------------------------------
+commit sha: f8003f796f2613aa55475155a417721c5bc04d09
 Author: BDCALM <ngduong5124@gmail.com>
-Date:   Mon Nov 30 21:43:17 2026 +0700
-
-    chore: change SKILLS file for HW05
-
- HW5/skills/SKILLS.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-commit e1117e4061eb9359dbb97578f87915cccb2561d3
+Date:   2026-11-30T22:59:29+07:00
+Commit content: chore: already done T8 -> T10
+------------------------------------------------------------------------
+commit sha: 00727d3494443d6f6684e3c68e2eb9bfa7647fde
 Author: BDCALM <ngduong5124@gmail.com>
-Date:   Sat Nov 28 13:28:55 2026 +0700
-
-    feat/hw05: add SKILLS.md for HW05
-
- HW5/skills/SKILLS.md | 143 +++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 143 insertions(+)
-
-commit c3a725a9c1a59610be8d7bca898039146010b444
+Date:   2026-11-30T22:50:14+07:00
+Commit content: adjust: adjust the SKILLS.md for git commit logging; Change the git-commit-log.txt format
+------------------------------------------------------------------------
+commit sha: 4792589c1381a6e1a7ab0b02225f26cf5e24cac9
 Author: BDCALM <ngduong5124@gmail.com>
-Date:   Sat Nov 28 13:15:58 2026 +0700
-
-    feat/hw05: adjust checklist.md
-
- HW5/checklist.md | 106 ++++++++++++++++++++++++++++++-------------------------
- 1 file changed, 57 insertions(+), 49 deletions(-)
-
-commit dc4aae3e8e21bafc553fdd3bee10676639eac131
+Date:   2026-11-30T22:37:23+07:00
+Commit content: HW05: Commit authorized performance testing artifacts
+------------------------------------------------------------------------
+commit sha: dbfc1d64d042d1acee44106ef81f3fad0d500f0a
 Author: BDCALM <ngduong5124@gmail.com>
-Date:   Sat Nov 28 13:04:23 2026 +0700
-
-    feat/hw05: setting prototype for HW05 - performance testing
-
- HW5/README.md                     |  30 ++++++++++
- HW5/checklist.md                  |  80 +++++++++++++++++++++++++
- HW5/docs/ai-audit-report.md       |  28 +++++++++
- HW5/docs/git-commit-log.txt       |   2 +
- HW5/docs/report.md                | 119 ++++++++++++++++++++++++++++++++++++++
- HW5/evidence/hardware/.gitkeep    |   0
- HW5/evidence/issues/.gitkeep      |   0
- HW5/evidence/monitoring/.gitkeep  |   0
- HW5/results/html-reports/.gitkeep |   0
- HW5/results/raw-logs/.gitkeep     |   0
- HW5/skills/.gitkeep               |   0
- HW5/test-plans/data/.gitkeep      |   0
- HW5/working-process/prompt-log.md |  13 +++++
- backend/.env.example              |   2 +
- 14 files changed, 274 insertions(+)
-
+Date:   2026-11-30T22:21:42+07:00
+Commit content: HW05 [T07]: Seed and reset Pool C performance data
+------------------------------------------------------------------------
+commit sha: 2dc2e1ca431e0f535673d63b9fac2608aad8f6b2
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-11-30T21:44:02+07:00
+Commit content: chore: change format for prompt-log.,d file for HW05
+------------------------------------------------------------------------
+commit sha: 6ccdacfa0039857a9367a530a32f5b9eb8e898f7
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-11-30T21:43:17+07:00
+Commit content: chore: change SKILLS file for HW05
+------------------------------------------------------------------------
+commit sha: e1117e4061eb9359dbb97578f87915cccb2561d3
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-11-28T13:28:55+07:00
+Commit content: feat/hw05: add SKILLS.md for HW05
+------------------------------------------------------------------------
+commit sha: c3a725a9c1a59610be8d7bca898039146010b444
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-11-28T13:15:58+07:00
+Commit content: feat/hw05: adjust checklist.md
+------------------------------------------------------------------------
+commit sha: dc4aae3e8e21bafc553fdd3bee10676639eac131
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-11-28T13:04:23+07:00
+Commit content: feat/hw05: setting prototype for HW05 - performance testing
+------------------------------------------------------------------------
+commit sha: 92bb75d9c805487305e97dfc9edaa9a08cd6ea71
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T07:26:18+07:00
+Commit content: chore: update Git commit log
+------------------------------------------------------------------------
+commit sha: fa3ce86b2b93673f804c00442a92dc4a14a7560d
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T07:25:07+07:00
+Commit content: chore: adjust the position into playwright-based file
+------------------------------------------------------------------------
+commit sha: 0c88a9bb2c631f25b7a69d17602dd323a28333bc
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T07:24:34+07:00
+Commit content: docs: finalize the documents
+------------------------------------------------------------------------
+commit sha: f514090653ba81713cf7b2e1595f856bf50492b2
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T06:18:05+07:00
+Commit content: docs(HW4): update commit hash in Git-Commit-Log
+------------------------------------------------------------------------
+commit sha: 1bdf00f553709584830cb793aa11724101a44980
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T06:17:58+07:00
+Commit content: fix(HW4): dynamic report routing in config and resolve port conflict for show-report
+------------------------------------------------------------------------
+commit sha: 558dca9a148d8f482bbfe8e3b48c898926c60f47
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T05:29:10+07:00
+Commit content: docs(HW4): update git commit log with gap analysis review entry
+------------------------------------------------------------------------
+commit sha: d0a5cc6c642d674bfab44b3630cd74f2bb46eaff
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T05:28:57+07:00
+Commit content: docs(HW4): refine gap analysis and reports with strict test oracle consistency
+------------------------------------------------------------------------
+commit sha: 9804c12e9ce31a15a4070185a8405a9eaa933048
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T04:59:57+07:00
+Commit content: chore: adjust the process file and todo list
+------------------------------------------------------------------------
+commit sha: 22c4a8e53e3f42ee0b45b05d8294b7fe8e855605
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T04:59:01+07:00
+Commit content: chore: adjust the position of template file
+------------------------------------------------------------------------
+commit sha: 03a75ffc04c592f74406d45e5651fd818a18e7e0
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T04:12:29+07:00
+Commit content: report: add AI-Critique, Self assessment table; adjusting prompt_log
+------------------------------------------------------------------------
+commit sha: 81ff6a80093f1509c7a1cf875ec36ed0b1e294c9
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T04:00:17+07:00
+Commit content: report: add AI-Critique, Self assessment table; adjusting prompt_log
+------------------------------------------------------------------------
+commit sha: 0038454c2cbb8e390bac974a120befc7198f070d
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T03:51:04+07:00
+Commit content: docs: update todo checklist with completed documentation items
+------------------------------------------------------------------------
+commit sha: 00b5bab41f8fa07254a64bfb5b46b82a3bba48a9
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T03:50:47+07:00
+Commit content: docs: sync commit hash in Git-Commit-Log
+------------------------------------------------------------------------
+commit sha: db11d555bda7f4e41cd9eaab7fdb6d8a347c1378
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T03:50:39+07:00
+Commit content: docs: synchronize Submission README with automation report and update prompt log
+------------------------------------------------------------------------
+commit sha: e8f259bac2e5b35bf328b16f182160ccaf31dac7
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T03:48:31+07:00
+Commit content: docs: sync commit hash in Git-Commit-Log
+------------------------------------------------------------------------
+commit sha: 54c8c58238d27c8219258b606c219e67f610ce70
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T03:48:24+07:00
+Commit content: docs: create comprehensive automation report based on template and gap analysis
+------------------------------------------------------------------------
+commit sha: 0eb2b9afe0e87f2ca00658ab3a3c067100b060a3
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T03:21:57+07:00
+Commit content: docs: sync Git-Commit-Log with latest documentation commit
+------------------------------------------------------------------------
+commit sha: e6a7a3085d6e19435bbde574839175a0764a6ea8
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T03:21:45+07:00
+Commit content: docs(FR19): add image placeholders to issue templates and update bug report evidence paths
+------------------------------------------------------------------------
+commit sha: 49c475d7cf347cd214b100a29b289924954afdda
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T03:21:22+07:00
+Commit content: test(FR19): strengthen security defect assertions and collect multi-browser evidence
+------------------------------------------------------------------------
+commit sha: d62afff1711b6822f0be1fb4db55d6e5cd44124d
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T03:02:25+07:00
+Commit content: docs: update Git-Commit-Log with FR19 documentation commit
+------------------------------------------------------------------------
+commit sha: 890336013602d57c569a050fc47529262b774c3e
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T03:02:16+07:00
+Commit content: docs(FR19): document security defects, gap analysis and GitHub issue templates
+------------------------------------------------------------------------
+commit sha: c6e8f90f21bfd1a05f0bcbc34615df6a94495aa1
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T03:01:59+07:00
+Commit content: feat: automate FR19 admin user management (12 data-driven cases, Playwright script, multi-browser report)
+------------------------------------------------------------------------
+commit sha: d08f84f91a3bebbe7a3f46d599b40c3b4a4227eb
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T02:34:29+07:00
+Commit content: chore: update github issue link for BUG-FR11-001
+------------------------------------------------------------------------
+commit sha: 2bdc2a4ac348cefdb3572cd67e9d647c7bd8724b
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T01:52:51+07:00
+Commit content: docs: update Git-Commit-Log with issue linking commit
+------------------------------------------------------------------------
+commit sha: 3c7849ffc70469965611b3f6834a0463134f2f93
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T01:52:13+07:00
+Commit content: docs: link FR05 GitHub issues in bug-report.md and prepare BUG-FR11-001 template
+------------------------------------------------------------------------
+commit sha: caa4aab210dd5d1cf3915198a5ec6ed3c2bf7c02
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T01:35:43+07:00
+Commit content: docs: update Git-Commit-Log with FR11 defect assertion commit
+------------------------------------------------------------------------
+commit sha: 2040f2f23a18a03e99ff93c0c11c354bcdfa6781
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T01:35:15+07:00
+Commit content: test(FR11): strengthen cancellation assertion for shipping state and record defect evidence
+------------------------------------------------------------------------
+commit sha: c21347cbbb8bd34343c5fe23abb18d8192676cf5
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T01:21:22+07:00
+Commit content: docs: organize FR05 folder structure and update Git-Commit-Log
+------------------------------------------------------------------------
+commit sha: 2ae0285d6e1a5bee415ef815560bda8f15b13256
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T01:20:50+07:00
+Commit content: feat: automate FR11 order history view (12 data-driven cases, Playwright script, multi-browser report)
+------------------------------------------------------------------------
+commit sha: bf7c552d1d7b026f0a8b7ed21596801647fdfbc7
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T00:44:25+07:00
+Commit content: chore: create workflow cho task 1 and update prompt-log.md
+------------------------------------------------------------------------
+commit sha: 8ac75cb21ed30f406031a1242ef0bbdc9c93debf
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T00:27:55+07:00
+Commit content: Adjust the report format
+------------------------------------------------------------------------
+commit sha: 83f3704a51d13dc7e605210ee5dbd885e638d57e
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T00:11:20+07:00
+Commit content: FR05: adjus the report generated (script) position and HTLM report cho fR05
+------------------------------------------------------------------------
+commit sha: 991057787f3bea61c169408f1ae888e5ed491051
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T00:08:08+07:00
+Commit content: Clarify FR05 data restore log
+------------------------------------------------------------------------
+commit sha: fa60989f19b909aa8f0be191e3877a4fc38fd086
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T00:07:30+07:00
+Commit content: Restore FR05 report data from origin main
+------------------------------------------------------------------------
+commit sha: 0a30e87af22a8c31d70327d96a2b751faa402a7d
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T00:00:59+07:00
+Commit content: Record FR05 report path commit
+------------------------------------------------------------------------
+commit sha: 6e4313b7d1ea6edde3febc229ecbb21c96cd7539
+Author: CYBER <cyber@example.com>
+Date:   2026-11-18T00:00:50+07:00
+Commit content: Align FR05 HTML report output path
+------------------------------------------------------------------------
+commit sha: 9ce18896691c27841619a2a2979ab865740020ea
+Author: CYBER <cyber@example.com>
+Date:   2026-11-17T23:57:27+07:00
+Commit content: chore: change .gitignore add for .env files
+------------------------------------------------------------------------
+commit sha: 9554efdb328860521792cf151cbf24429b784917
+Author: CYBER <cyber@example.com>
+Date:   2026-11-17T23:55:38+07:00
+Commit content: Record gap analysis documentation commit
+------------------------------------------------------------------------
+commit sha: 00de5c64fc792b6aebd244bc03971aa45a25f003
+Author: CYBER <cyber@example.com>
+Date:   2026-11-17T23:55:27+07:00
+Commit content: Rewrite gap analysis documentation
+------------------------------------------------------------------------
+commit sha: 2401b03e9ec369c504a4330893a59d64a3a3a0c4
+Author: CYBER <cyber@example.com>
+Date:   2026-11-17T23:48:36+07:00
+Commit content: Record HTML report package commit
+------------------------------------------------------------------------
+commit sha: 462cf3f85a9a5f3af03b664200150c652fff5656
+Author: CYBER <cyber@example.com>
+Date:   2026-11-17T23:48:29+07:00
+Commit content: Package FR05 HTML report evidence
+------------------------------------------------------------------------
+commit sha: 09368ee2ecd2591eeaee5508c14c605ad572eb75
+Author: CYBER <cyber@example.com>
+Date:   2026-11-17T23:36:18+07:00
+Commit content: Record FR05 bug report commit
+------------------------------------------------------------------------
+commit sha: 837b9e2a5289482d634f87dc3d19683e4420161e
+Author: CYBER <cyber@example.com>
+Date:   2026-11-17T23:36:12+07:00
+Commit content: Document FR05 bugs and GitHub issue workflow
+------------------------------------------------------------------------
+commit sha: 98bc581b0771dc07996530a1562e8b7a87a66e70
+Author: CYBER <cyber@example.com>
+Date:   2026-11-17T22:47:17+07:00
+Commit content: Document FR05 automation commit
+------------------------------------------------------------------------
+commit sha: 96d6a877038aba806ccb70041f2fb66591178ec4
+Author: CYBER <cyber@example.com>
+Date:   2026-11-17T22:47:07+07:00
+Commit content: Automate FR05 product search
+------------------------------------------------------------------------
+commit sha: af11fef20eabe5bd76ccd80dd152dfc89c2f2bf9
+Author: CYBER <cyber@example.com>
+Date:   2026-11-17T21:04:59+07:00
+Commit content: Setup Playwright environment for HW4
+------------------------------------------------------------------------
+commit sha: aab51eda03685acd18051cecee215435eda57555
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-11-17T20:57:55+07:00
+Commit content: chore: adjust format for AGENTS.md and todo.md HW04
+------------------------------------------------------------------------
+commit sha: 6cf93f2e31e6bdc80e32f2c6e9022824cfa50d93
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-11-17T20:56:47+07:00
+Commit content: chore: adjust format for AGENTS.md and todo.md HW04
+------------------------------------------------------------------------
+commit sha: 25e679c7747061ac826899bdde748aebfda4a43b
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-11-17T20:48:09+07:00
+Commit content: chore: adjust the setup guide for local run
+------------------------------------------------------------------------
+commit sha: 5c85b08b89e9471cdfd092433bfadcc4e2d31a35
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-11-17T20:43:51+07:00
+Commit content: chore: initial commit for Homework 04
+------------------------------------------------------------------------
+commit sha: 4a04dce746a1063103dfebbb4bc5164dbc78b384
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-11-09T17:26:13Z
+Commit content: prompt_log: add the latest prompt log
+------------------------------------------------------------------------
+commit sha: 8e182358aef85d709c1017e4b4cdbc6d296ce8a1
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-11-09T17:25:28Z
+Commit content: docs(hw03): record commit workflow in prompt log
+------------------------------------------------------------------------
+commit sha: d04c319f861482b64cc40f4cea4113124b31e391
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-11-09T17:25:11Z
+Commit content: docs(hw03): sync commit log hash
+------------------------------------------------------------------------
+commit sha: 9fb0af697e0008ac9402add825b1ba3123a277fb
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-11-09T17:24:33Z
+Commit content: docs(hw03): add GUI checklist and usability artifacts
+------------------------------------------------------------------------
+commit sha: 04cb0e148071edbd2cc836871e7e65fa0a91516d
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-11-09T16:28:59Z
+Commit content: .
+------------------------------------------------------------------------
+commit sha: fa79b367773b8832a4f9e4813415f1e8553ce29b
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-11-09T15:57:02Z
+Commit content: set up after use new codespace
+------------------------------------------------------------------------
+commit sha: f8d649ce151e48df690dc9925c8f3728a16fe560
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-11-09T09:43:27Z
+Commit content: Initial commit for Homework#3
+------------------------------------------------------------------------
+commit sha: 01d40ef164d0932b4148f461a9cb38bebbef524e
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-10-21T04:40:13Z
+Commit content: chore: adjust files for submiission
+------------------------------------------------------------------------
+commit sha: ea8b4121287c0e3d56b5fef7399de550bab11794
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-10-21T04:37:47Z
+Commit content: chore: adjust files for submiission
+------------------------------------------------------------------------
+commit sha: a289204055b47ebad97ee7e41fc683030c7bec7b
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-10-21T04:36:25Z
+Commit content: chore: adjust files for submiission
+------------------------------------------------------------------------
+commit sha: a9eab35d8b344724cbfbed0f8ffdf0de8575e3d3
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-10-21T03:45:30Z
+Commit content: docs: Adjust README.md
+------------------------------------------------------------------------
+commit sha: ded997a16dace1960f2abc15227f01c0028b8cbd
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-10-20T17:33:13Z
+Commit content: docs: add suplementary docs for AI Audit report
+------------------------------------------------------------------------
+commit sha: 3cc3f2c03f8d3a010ff65e3632623de602cec20a
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-10-20T17:16:35Z
+Commit content: chore: adjust git commit log for FR20
+------------------------------------------------------------------------
+commit sha: 25a1205c5ed24e1c2b2a50dc70c1f1cd40ae4547
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-10-20T17:14:38Z
+Commit content: test(fr20): Complete BVA, design and execute user-order-history cases, Bug reporting and AI audit
+------------------------------------------------------------------------
+commit sha: e782c9cd321c9b5530e59ea0a7ea618023f7071c
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-10-20T14:18:14Z
+Commit content: chore: adjust git commit log for test FR 19
+------------------------------------------------------------------------
+commit sha: 7545d0198009698f8cb58982d48e98eb4a61dca1
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-10-20T14:13:49Z
+Commit content: test(fr19): Complete BVA, design and execute user-order-history cases, Bug reporting and AI Audit
+------------------------------------------------------------------------
+commit sha: f62b0ff4b5f9ffa5254f14f46e5ac5bea54213e1
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-10-20T06:19:17Z
+Commit content: chore: adjust name of the files
+------------------------------------------------------------------------
+commit sha: 466c1eb6225ffffd5477a7c7863177f4b3237d74
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-10-20T06:16:54Z
+Commit content: adjust the CORS rules in order to allow the VM (github codespace) call to Backend/Server
+------------------------------------------------------------------------
+commit sha: f4c68d7f1480adada99d935630de950ed8323a9a
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-10-20T06:15:41Z
+Commit content: test(fr11): adjust content for process report and git commit log.txt
+------------------------------------------------------------------------
+commit sha: 76888d2db1c7f91b21328fc24c62364ba2dc99db
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-10-20T05:47:20Z
+Commit content: test(fr11): Complete BVA, design and execute user-order-history cases, Bug reporting and AI Audit
+------------------------------------------------------------------------
+commit sha: 12c76d61e5297ee97c47f2dea0e3830f68c87734
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-10-19T16:36:58Z
+Commit content: fix: configure API calls for GitHub Codespaces frontend testing
+------------------------------------------------------------------------
+commit sha: 68a5459ef1269c4375d1047473d490e897601fd6
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-10-19T14:40:47Z
+Commit content: chore: adjust the template/content for report files
+------------------------------------------------------------------------
+commit sha: a79cad824bbeeff634c2f42025e05e9de0b90734
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-10-19T14:30:49Z
+Commit content: docs(fr05): record testing commit history
+------------------------------------------------------------------------
+commit sha: 55e80af2acb28ebae58ce6d1caa5181430c5349a
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-10-19T14:30:29Z
+Commit content: test(fr05): design and execute product search cases
+------------------------------------------------------------------------
+commit sha: 57c86ee3f34f1736c3787e542f64f2adc5ba26bf
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-10-19T14:30:24Z
+Commit content: test(fr05): complete boundary value analysis
+------------------------------------------------------------------------
+commit sha: d7dd985b3dc5b7887573f44148c9c100a24482bf
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-10-19T07:27:35Z
+Commit content: chore: ignore and untrack installed dependencies
+------------------------------------------------------------------------
+commit sha: bf80a2626956c65e1467979d20bd9d91ee7c6235
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-10-19T07:18:21Z
+Commit content: fix: configure API calls for GitHub Codespaces frontend testing
+------------------------------------------------------------------------
+commit sha: d3a4c8462969249a6f2189a9dc4ba4f405c365af
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-10-19T04:47:39Z
+Commit content: docs: add Demo for making youtube video demo SKILLS
+------------------------------------------------------------------------
+commit sha: 049851d5752f2793f1b5c9aec7a7bc584d26954e
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-10-18T14:52:08Z
+Commit content: docs: Phân tích feature và Equivalence Partitioning cho 4 Feature Requirements (05, 11, 19, 20)
+------------------------------------------------------------------------
+commit sha: d3f086a7147f9f00c9246edfd6d52096909ecd27
+Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
+Date:   2026-10-17T11:16:49Z
+Commit content: docs: adding submission template and selft guideline
+------------------------------------------------------------------------
+commit sha: 85af3ba875c88283615e22cb108f13e2fccaf0e9
+Author: ttbhanh-hcmus <ttbhanh@hcmus.edu.vn>
+Date:   2026-05-15T08:30:35+07:00
+Commit content: first upload
+------------------------------------------------------------------------
+commit sha: 2f9bf2bab45855abf211377a5d5eba10031649e3
+Author: Hanh Tran <ttbhanh@fit.hcmus.edu.vn>
+Date:   2026-05-15T08:27:44+07:00
+Commit content: Initial commit
+------------------------------------------------------------------------
