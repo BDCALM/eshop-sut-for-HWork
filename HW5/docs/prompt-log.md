@@ -1,5 +1,15 @@
 Vital rule: write the latest log/interaction at the first lines of the file
 
+### Interaction #14
+- **AI Tool:** Codex (Model: GPT-6.1-Terra)
+- **Date & Time:** 2026-12-01 18:21:31
+- **Prompt:**
+  > Remind: currently, this prompt-log's number is #13 not (10 as you wrote)
+  >
+  > - create a git add and git commit for checklist.md and prompt-log.md, please
+- **AI Output:** Confirmed the T16 entry is numbered #13 and committed the requested checklist and prompt log changes.
+---
+
 
 ### Interaction #4
 - **AI Tool:** Gemini 4 Hydrogen
@@ -178,4 +188,104 @@ Vital rule: write the latest log/interaction at the first lines of the file
   >
   > Log this prompt and commit the verification and documentation step.
 - **AI Output:** Ran each plan against an isolated temporary backend, with 12/12 checks passed per plan; fixed an unsupported Spike startVUs option and reran it, reset both databases, stopped the server, and documented the plans and limitations.
+---
+
+
+### Interaction #8
+
+Model used: Gemini 4 Hydrogen
+Prompt: "Sau khi hoàn thành T13 thì đối với T14 và T15 thì tôi cần đưa cho bạn 3 file test (load, stress, spike) để kiểm tra nhỉ. Còn T16 là tôi sẽ review (tôi cũng sẽ đưa cho bạn để kiểm tra)
+
+- [ ] **T14:** Cấu hình đọc dữ liệu từ `admins.csv`, `admin_products.csv`, `admin_orders.csv` (kết hợp biến động như `${__UUID}`/`${__Random}` cho tên/SKU sản phẩm mới để tránh lỗi trùng khóa duy nhất) và thiết lập **3 loại Listener / Report View khác nhau** cho 3 kịch bản (không lặp lại loại report).
+- [ ] **T15:** Đặt tên 3 file Test Plan tuân thủ đúng quy tắc: `{StudentID}_{ScenarioType}_{YYYYMMDD}`.
+- [ ] **T16:** Thực hiện **Human Review**: rà soát, sửa các lỗi do AI sinh ra (thiếu header Authorization/role Admin cho `FR-12`, tham số tải phi thực tế, thiếu assertion bắt lỗi `401`/`403`/`409`, chưa xử lý account lockout...) và ghi chú nguyên nhân AI sai/thiếu để đưa vào báo cáo."
+
+AI's Answer (brief): "
+
+1. Đánh giá đạt chuẩn T14 & T15
+Lưu ý khi chạy thật ở T17–T19: Trong 3 file này, handleSummary() mới xuất phần báo cáo tổng hợp (HTML/TXT/JSON) vào HW5/results/html-reports/. Để có luôn file raw log chi tiết từng request (tương đương file .jtl gốc bắt buộc trong mục nộp bài), khi chạy lệnh k6 run bạn nhớ thêm cờ --out csv=... (hoặc --out json=...), ví dụ:   Bashk6 run --out csv=HW5/results/raw-logs/23120242_Load_20261130.csv HW5/test-plans/23120242_Load_20261130.js
+2. Gợi ý 3 điểm kỹ thuật bạn có thể khai thác cho T16 (Human Review)
+- Kịch bản Load bị bỏ qua ~30% bước cập nhật đơn hàng (23120242_Load_20261130.js):
+- Xung đột đồng thời (Race Condition) khi xoay vòng State Machine (Stress & Spike)
+- Phụ thuộc thư viện ngoài qua Internet (PapaParse)
+"
+
+
+
+### Interaction #9
+
+Model used: Gemini 4 Hydrogen
+Prompt: "Đúng nhu bạn dự đoạn, có 3 lỗ hỏng nhu vậy (theo quan điểm của tôi). Nhưng ta cũng sẽ cần xác nhận lại với AI Agent để chính AI Agent có thể kiểm tra dựa trên góc nhìn của chinh nó. 
+
+Bây giờ bạn hãy soạn cho tôi câu prompt ngắn để yêu cầu nó kiểm tra 3 nghi vấn trên nhé."
+
+AI's Answer (brief): Prompt which is used in interaction #10
+
+## Interaction #10
+Model used: Codex GPT6.2 sol
+prompt: "
+```text
+Audit the 3 k6 scripts in `HW5/test-plans/` (`23120242_Load_20261130.js`, `23120242_Stress_20261130.js`, `23120242_Spike_20261130.js`) against these 3 potential flaws and give your independent technical verdict (confirm or refute with calculations/reasoning) before editing any files:
+
+1. **Load test order-update starvation (`23120242_Load_20261130.js`):** With the current `stages` (~575 VU-seconds) and ~4s average think-time, total iterations (~135–145) exceed the 100 rows in `admin_orders.csv`, causing ~30% of iterations to skip `PUT /api/admin/orders/:id/status` and skew Transactional load.
+2. **Concurrent state-transition race condition (`Stress` & `Spike`):** At 90–100 concurrent VUs, higher iterations (`iter >= 100`, e.g., `confirmed -> shipping`) can reach the server before earlier iterations (`iter < 100`, `pending -> confirmed`) commit to SQLite, triggering false `400 Invalid state transition` errors.
+3. **External network dependency (`PapaParse`):** Importing `https://jslib.k6.io/papaparse/5.1.1/index.js` risks startup failure if offline or throttled, whereas a simple native JS CSV parser works 100% offline for these datasets.
+
+For each point, confirm/refute the issue, explain why it happens, and propose the cleanest fix. Do not modify files or commit yet.
+```
+
+"
+
+AI'Answer: "All three concerns are valid. The Load skip rate is an estimate, the Stress and Spike race is possible rather than guaranteed, and the PapaParse dependency can prevent startup before k6 sends any requests. This was a read-only audit.
+
+<Suggest some solutions to fix 3 problems above>
+"
+
+
+## Interaction #11
+
+Model used: Gemini 4 Hydrogen - hight
+
+Prompt (brief): Ask for explaining in details about 3 problems in the test plan files and suggested solutions of Coding Agents (in interaction #10)
+
+AI's Answer: in file eshop-sut-for-HWork/HW5/working-process/T13/T13-flaw-report.md
+
+Comment: i read and understand the problem
+
+## Interaction #12
+
+Model used: Gemini 4 Hydrogen
+Prompt: "Ok bạn hãy tạo đoạn prompt để noi AI Agent thực hiện các công việc sau:
+1. Báo cáo lỗi từ 3 nghi vấn và phụ thuộc thư viện ngoài ở trong file HW5/docs/report.md (phần: ### 3.2 Human Review & Fixes (AI-Generated Test Plans))
+2. Chỉnh sửa theo giải pháp được đề xuất (do bạn đề xuất)"
+
+AI'S asnwer: The prompt of interaction #13
+
+
+
+### Interaction #13
+- **AI Tool:** Codex (Model: GPT-6)
+- **Date & Time:** 2026-12-01
+- **Prompt:** Execute T16 human review and remediation for the three performance plans, expand and partition 5,000 orders, vendor PapaParse, document the findings, run smoke checks and reset.
+```md
+### Part 1: Implement Technical Fixes
+1. **Vendor `PapaParse` Locally (Eliminate External Network Dependency):**
+
+2. **Expand & Partition Order Dataset to 5,000 Disjoint Records (Fix Load Starvation, Race Conditions & Post-300 Exhaustion):**
+
+### Part 2: Document Human Review in `HW5/docs/report.md`
+1. **Flaw 1 — Load Test Order-Update Starvation (`23120242_Load_20261130.js`)**
+
+2. **Flaw 2 — Stress & Spike State-Transition Race Condition & Post-300 Exhaustion (`23120242_Stress_20261130.js`, `23120242_Spike_20261130.js`)**
+3. **Flaw 3 — External Runtime Dependency (`PapaParse` via HTTPS)**
+1. Run `node HW5/scripts/seed-pool-c.js` and confirm `admin_orders.csv` contains 5,000 rows partitioned across `pending`, `confirmed`, and `shipping`.
+2. Run a 1-VU, 1-iteration smoke check (`k6 run --vus 1 --iterations 1 ...`) on each of the 3 scripts to confirm offline module loading and 100% check pass rate.
+3. Run `node HW5/scripts/reset-pool-c.js` afterward so the database is cleanly reset for full test execution.
+
+
+
+### Part 3: Verify & Restore Clean State
+
+```
+- **AI Output:** Implemented the requested data and test-plan changes, documented the review, and verified 5,000 unique orders and 12/12 checks for each isolated smoke run.
 ---

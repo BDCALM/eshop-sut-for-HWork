@@ -39,11 +39,11 @@
 
 ## Giai đoạn 3: Task 1 — Thiết kế, Review & Thực thi Kiểm thử Hiệu năng Pool C (70 điểm)
 
-* [ ] **T13:** Dẫn dắt AI từng bước (không dùng 1 prompt chung chung) để thiết kế 3 Test Plan (**Load**, **Stress**, **Spike**) cho **Luồng 4 (Admin Pool C)**; ghi lại lập luận chọn thông số (`think-time`, `ramp-up`, số `threads`/VUs phù hợp với đặc thù truy vấn Dashboard/Order của Admin).
-* [ ] **T14:** Cấu hình đọc dữ liệu từ `admins.csv`, `admin_products.csv`, `admin_orders.csv` (kết hợp biến động như `${__UUID}`/`${__Random}` cho tên/SKU sản phẩm mới để tránh lỗi trùng khóa duy nhất) và thiết lập **3 loại Listener / Report View khác nhau** cho 3 kịch bản (không lặp lại loại report).
-* [ ] **T15:** Đặt tên 3 file Test Plan tuân thủ đúng quy tắc: `{StudentID}_{ScenarioType}_{YYYYMMDD}`.
-* [ ] **T16:** Thực hiện **Human Review**: rà soát, sửa các lỗi do AI sinh ra (thiếu header Authorization/role Admin cho `FR-12`, tham số tải phi thực tế, thiếu assertion bắt lỗi `401`/`403`/`409`, chưa xử lý account lockout...) và ghi chú nguyên nhân AI sai/thiếu để đưa vào báo cáo.
-* [ ] **T17:** Tạo từng Git commit riêng biệt cho mỗi Test Plan (`Load`, `Stress`, `Spike`) sau khi hoàn tất rà soát và chỉnh sửa.
+* [x] **T13:** Dẫn dắt AI từng bước (không dùng 1 prompt chung chung) để thiết kế 3 Test Plan (**Load**, **Stress**, **Spike**) cho **Luồng 4 (Admin Pool C)**; ghi lại lập luận chọn thông số (`think-time`, `ramp-up`, số `threads`/VUs phù hợp với đặc thù truy vấn Dashboard/Order của Admin).
+* [x] **T14:** Cấu hình đọc dữ liệu từ `admins.csv`, `admin_products.csv`, `admin_orders.csv` (kết hợp biến động như `${__UUID}`/`${__Random}` cho tên/SKU sản phẩm mới để tránh lỗi trùng khóa duy nhất) và thiết lập **3 loại Listener / Report View khác nhau** cho 3 kịch bản (không lặp lại loại report).
+* [x] **T15:** Đặt tên 3 file Test Plan tuân thủ đúng quy tắc: `{StudentID}_{ScenarioType}_{YYYYMMDD}`.
+* [x] **T16:** Thực hiện **Human Review**: rà soát, sửa các lỗi do AI sinh ra (thiếu header Authorization/role Admin cho `FR-12`, tham số tải phi thực tế, thiếu assertion bắt lỗi `401`/`403`/`409`, chưa xử lý account lockout...) và ghi chú nguyên nhân AI sai/thiếu để đưa vào báo cáo.
+* [x] **T17:** Tạo từng Git commit riêng biệt cho mỗi Test Plan (`Load`, `Stress`, `Spike`) sau khi hoàn tất rà soát và chỉnh sửa.
 * [ ] **T18:** Chạy kịch bản **Load Test (30đ)**: lưu toàn bộ file `.jtl` gốc, xuất thư mục HTML report, chụp ảnh màn hình tool test + resource monitor tiến trình backend **trong cùng một khung hình**.
 * [ ] **T19:** Chạy script **reset trạng thái khóa tài khoản (`FR-02`)** và **khôi phục trạng thái dữ liệu sản phẩm/đơn hàng (`FR-15`, `FR-18`)** sau đợt Load Test; ghi lại các bước thực hiện vào báo cáo.
 * [ ] **T20:** Chạy kịch bản **Stress Test (20đ)**: lưu toàn bộ file `.jtl` gốc, xuất thư mục HTML report, chụp ảnh màn hình tool test + resource monitor tiến trình backend **trong cùng một khung hình**.
