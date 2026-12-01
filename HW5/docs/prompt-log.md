@@ -160,3 +160,22 @@ Vital rule: write the latest log/interaction at the first lines of the file
   > Complete the Spike test script, log the prompt, and commit this step.
 - **AI Output:** Created the Spike script and per-group Markdown/HTML summaries; verified 301 sequential mocked k6 iterations and report counts. The prescribed order cycles cannot guarantee valid transitions under concurrency or earlier failures; raw output is needed for time-window recovery analysis.
 ---
+
+### Interaction #7
+- **AI Tool:** Codex (Model: GPT-6)
+- **Date & Time:** 2026-12-01 15:28:19
+- **Prompt:**
+  > We are executing Task T13 (Step 4 of 4: Dry-Run Verification & Parameter Justification Documentation).
+  >
+  > 1. **Dry-Run Verification:**
+  >    - Verify that `backend/server.js` is running on `http://localhost:3000` (start it temporarily if not running, or verify via curl).
+  >    - Run a 1-VU, 1-iteration syntax and functional smoke check (`k6 run --vus 1 --iterations 1 ...`) on each of the three test plans (`23120242_Load_20261130.js`, `23120242_Stress_20261130.js`, `23120242_Spike_20261130.js`) to confirm zero JS syntax errors, valid CSV parsing, and 100% check pass rate.
+  >    - Run `node HW5/scripts/reset-pool-c.js` afterward so the SQLite database is restored to its clean initial seeded state.
+  > 2. **Document Parameter Justification:**
+  >    - Create `HW5/docs/test-plan-design.md` documenting:
+  >      - How Workflow 4 maps to the 3 required endpoint groups (Auth-heavy, Read-heavy, Transactional).
+  >      - The full comparison table and engineering rationale behind the chosen `VUs`, `stages` (ramp-up/hold/recovery), `think-time`, `thresholds`, CSV parameterization, and the 3 distinct report views across Load, Stress, and Spike.
+  >
+  > Log this prompt and commit the verification and documentation step.
+- **AI Output:** Ran each plan against an isolated temporary backend, with 12/12 checks passed per plan; fixed an unsupported Spike startVUs option and reran it, reset both databases, stopped the server, and documented the plans and limitations.
+---

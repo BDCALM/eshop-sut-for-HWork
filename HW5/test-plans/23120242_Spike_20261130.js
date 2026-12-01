@@ -51,8 +51,8 @@ function record(name, response) {
 
 
 export const options = {
-  startVUs: 5,
   stages: [
+    { duration: '0s', target: 5 },
     { duration: '15s', target: 5 },
     { duration: '10s', target: 100 },
     { duration: '30s', target: 100 },
