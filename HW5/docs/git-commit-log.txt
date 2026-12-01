@@ -1,3 +1,13 @@
+commit sha: b8fde322504d19e5d07ace8f5943e0d45d3c9161
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-01T18:35:49+07:00
+Commit content: HW05: Adapt T18 to T23 commands for Ubuntu
+------------------------------------------------------------------------
+commit sha: 47acba3bf3b0ab27685d3e161601f02235924d5d
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-01T18:28:39+07:00
+Commit content: HW05: Update execution scripts commit log
+------------------------------------------------------------------------
 commit sha: 79efb2532390b7c76a014295058af23476236e6a
 Author: BDCALM <ngduong5124@gmail.com>
 Date:   2026-12-01T18:28:39+07:00
