@@ -22,9 +22,14 @@ async function main() {
       if (!id) throw new Error(`Missing Pool C order ${i}`);
       await run('UPDATE orders SET status = ? WHERE id = ?', [['pending', 'confirmed', 'shipping'][(i - 1) % 3], id]);
     }
-    const o = { changes: orders.length };
+    // Checkout fallback orders use a separate marker and can belong to any Pool C admin.
+    const adminIds = admins.map(row => row.id);
+    const fallback = await run(
+      "DELETE FROM orders WHERE shipping_address = ? AND total_amount = ? AND user_id IN (" + adminIds.map(() => '?').join(',') + ')',
+      ['Endurance Test Addr', 150000, ...adminIds],
+    );
     await run('COMMIT');
-    console.log(`Reset ${a.changes} admins and ${o.changes} orders; deleted ${p.changes} Pool C products.`);
+    console.log(`Reset ${a.changes} admins and ${orders.length} orders; deleted ${p.changes} Pool C products and ${fallback.changes} Endurance checkout orders.`);
   } catch (error) { await run('ROLLBACK'); throw error; }
 }
 main().catch(error => { console.error(error.message); process.exitCode = 1; }).finally(() => db.close());

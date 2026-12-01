@@ -1,5 +1,12 @@
 Vital rule: write the latest log/interaction at the first lines of the file
 
+### Interaction #16
+- **AI Tool:** Codex (Model: GPT-6.2-Sol)
+- **Date & Time:** 2026-12-01 23:38:21
+- **Prompt:** Add a dedicated 35-VU Endurance plan with token caching, checkout fallback, ten hold-minute metrics, dedicated Markdown/HTML reports and a CSV command. Run a 10-second smoke test with resets and regenerate the Ubuntu T23 instructions.
+- **AI Output:** Implemented the plan, documented the run and enabled cleanup of fallback orders. The smoke run passed 180 checks with zero HTTP failures and five logins followed by ten cached-session checks. A separate fallback check verified checkout, CSV output and cleanup.
+---
+
 ### Interaction #15
 - **AI Tool:** Codex (Model: GPT-6.1-Terra)
 - **Date & Time:** 2026-12-01 18:35:42

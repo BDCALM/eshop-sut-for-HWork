@@ -71,32 +71,21 @@ Chụp ảnh k6 và System Monitor cùng khung hình trong đợt tăng đột b
 
 ## T23 — Endurance / Soak Test
 
-Reset trước khi chạy để các đơn hàng bắt đầu ở trạng thái đã seed:
+Dùng plan Endurance riêng. Plan tăng từ 0 lên 35 VU trong 30 giây, giữ 35 VU trong 10 phút rồi giảm về 0 trong 15 giây. Mỗi VU giữ token riêng và kiểm tra phiên qua `GET /api/users/me`. Sau khi hết dữ liệu CSV, plan tạo đơn thử nghiệm qua checkout rồi xác nhận đơn mới.
 
 ```bash
-node HW5/scripts/reset-pool-c.js || echo 'Reset before Endurance failed'
+if node HW5/scripts/reset-pool-c.js; then
+  k6 run --out csv=HW5/results/raw-logs/23120242_Endurance_20261130.csv HW5/test-plans/23120242_Endurance_20261130.js
+  endurance_exit=$?
+  echo "Endurance k6 exit code: $endurance_exit"
+  node HW5/scripts/reset-pool-c.js
+fi
 ```
 
-Chạy workflow Load ở mức 10 VU trong 10 phút. `--vus` và `--duration` thay thế stages của plan cho lần chạy này. Mỗi vòng đăng nhập lại để lấy token mới. Plan Load chỉ PUT cho tối đa 5.000 đơn hàng duy nhất, vì vậy cần kiểm tra `Order updates skipped` trong summary khi phân tích hỗn hợp tải.
+Lưu CSV gốc và hai báo cáo `23120242_Endurance_20261130_report.html` và `23120242_Endurance_20261130_report.md` trong `HW5/results/html-reports/`. Chụp k6 và System Monitor cùng khung hình khi bắt đầu, giữa và cuối giai đoạn giữ tải.
 
-Load và Endurance dùng cùng `handleSummary`, nên lần Endurance sẽ ghi đè `23120242_Load_20261130_summary.txt`. Trước khi chạy Endurance, sao chép file summary của Load sang tên khác:
 
-```bash
-# Thực hiện trước lệnh k6 Endurance ở trên.
-cp HW5/results/html-reports/23120242_Load_20261130_summary.txt HW5/results/html-reports/23120242_Load_20261130_summary_saved.txt
-```
 
-```bash
-K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=HW5/results/html-reports/23120242_Endurance_20261130_dashboard.html \
-k6 run --vus 10 --duration 10m --out json=HW5/results/raw-logs/23120242_Endurance_20261130.json HW5/test-plans/23120242_Load_20261130.js
-endurance_exit=$?
-echo "Endurance k6 exit code: $endurance_exit"
-```
+Đối chiếu RPS, độ trễ p95 và tỷ lệ lỗi theo từng phút với CPU và RAM của tiến trình backend. Một lần chạy cho biết mức tải ổn định quan sát được tại 35 VU. Cần so sánh thêm các mức tải để xác định ngưỡng cao nhất.
 
-Ghi nhận RPS theo từng khoảng thời gian từ raw JSON và dashboard, tỷ lệ lỗi, p95, CPU và RAM của tiến trình backend trong suốt 10 phút. Chụp các thời điểm đầu, giữa và cuối. Chỉ kết luận mức RPS ổn định cao nhất trong các mức tải đã đo. Một lần 10 VU cho biết mức đạt được tại cấu hình đó, cần các lần chạy thêm ở mức VU khác để xác định ngưỡng cao nhất. Sau mỗi lần chạy, reset lại Pool C:
-
-```bash
-node HW5/scripts/reset-pool-c.js || echo 'Reset after Endurance failed'
-```
-
-Các file raw ở đây là JSON gốc của k6, không phải file `.jtl` do JMeter tạo. Giữ nguyên định dạng và kiểm tra yêu cầu nộp bài đối với track k6 trước khi nộp.
+Raw log dùng định dạng gốc của k6: JSON cho Load, Stress và Spike, CSV cho Endurance.
