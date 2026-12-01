@@ -1,3 +1,13 @@
+commit sha: 2ccdbb717fa729e7751f1b8830a8678cce96084d
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-02T00:18:38+07:00
+Commit content: HW05 [T18–T24]: Record performance runs and evidence
+------------------------------------------------------------------------
+commit sha: 6a81054d3d64aa0916a9d3cb8e4ec6ced2f09764
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-01T23:38:36+07:00
+Commit content: HW05 [T23]: Update endurance commit log
+------------------------------------------------------------------------
 commit sha: 82ec517359c097c35193b2ac3e64db5038baae6d
 Author: BDCALM <ngduong5124@gmail.com>
 Date:   2026-12-01T23:38:36+07:00
