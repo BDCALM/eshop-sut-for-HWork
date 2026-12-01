@@ -1,11 +1,10 @@
 // Run from project root after seeding/resetting Pool C and starting the backend.
-// Concurrent order cycles can overlap; 400 responses need investigation.
 import http from 'k6/http';
 import { check, group, sleep } from 'k6';
 import { SharedArray } from 'k6/data';
 import exec from 'k6/execution';
 import { Counter, Trend } from 'k6/metrics';
-import Papa from 'https://jslib.k6.io/papaparse/5.1.1/index.js';
+import Papa from './lib/papaparse.js';
 
 // Run from the project root after seeding/resetting Pool C. k6 resolves open()
 // relative to this script; the summary output path is relative to the cwd.
@@ -117,14 +116,10 @@ export default function () {
       'product creation returns 200': r => r.status === 200,
       'product creation returns id and message': () => !!(body && body.id && body.message),
     });
-    const iter = exec.scenario.iterationInTest;
-    const orderIdx = iter % orders.length;
-    const cycle = Math.floor(iter / orders.length);
-    const targetStatus = cycle === 0 ? 'confirmed' : (cycle === 1 ? 'shipping' : (cycle === 2 ? 'delivered' : null));
-    if (targetStatus !== null) {
-      const order = orders[orderIdx];
+    if (exec.scenario.iterationInTest < orders.length) {
+      const order = orders[exec.scenario.iterationInTest];
       orderUpdates.add(1);
-      const update = http.put(`${baseUrl}/api/admin/orders/${order.order_id}/status`, JSON.stringify({ status: targetStatus }), {
+      const update = http.put(`${baseUrl}/api/admin/orders/${order.order_id}/status`, JSON.stringify({ status: order.next_status }), {
         ...params, tags: { name: 'PUT /api/admin/orders/:id/status' },
       });
       record('write_tx', update);
@@ -150,7 +145,7 @@ export function handleSummary(data) {
     '# Pool C Spike Test — Per-Group Summary', '',
     'Durations are individual HTTP request durations in milliseconds, aggregated across the whole run.',
     'For recovery over time, run with `--out json=HW5/results/raw-logs/23120242_Spike_20261130.json`.',
-    'Status 0 denotes a transport failure; 400 order responses may reflect overlapping or failed earlier transitions.', '',
+    'Status 0 denotes a transport failure; Investigate any 400 order responses.', '',
     '| Endpoint group | Min | Avg | Median | p(90) | p(95) | Max |',
     '| --- | ---: | ---: | ---: | ---: | ---: | ---: |',
   ];
@@ -169,7 +164,7 @@ export function handleSummary(data) {
   const markdown = lines.join('\n') + '\n';
   // HTML tables and Markdown are generated from the same fixed, numeric data.
   const escape = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Pool C Spike Test</title><style>body{font:16px system-ui;max-width:960px;margin:2rem auto;padding:0 1rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:.45rem;text-align:left}pre{white-space:pre-wrap}</style></head><body><h1>Pool C Spike Test — Per-Group Summary</h1><p>Durations are individual HTTP request durations in milliseconds, aggregated across the whole run. Use raw JSON output for time-based recovery analysis. Status 0 denotes a transport failure; order 400s can reflect overlapping or failed earlier transitions.</p>` +
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Pool C Spike Test</title><style>body{font:16px system-ui;max-width:960px;margin:2rem auto;padding:0 1rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:.45rem;text-align:left}pre{white-space:pre-wrap}</style></head><body><h1>Pool C Spike Test — Per-Group Summary</h1><p>Durations are individual HTTP request durations in milliseconds, aggregated across the whole run. Use raw JSON output for time-based recovery analysis. Status 0 denotes a transport failure; Investigate any order 400 responses.</p>` +
     `<h2>Request duration (ms)</h2><table><thead><tr><th>Endpoint group</th>${columns.map(x => `<th>${escape(x)}</th>`).join('')}</tr></thead><tbody>` +
     groupNames.map(name => { const values = metrics[`${name}_duration`] ? metrics[`${name}_duration`].values : {}; return `<tr><td>${escape(name)}</td>${columns.map(key => `<td>${fmt(values[key])}</td>`).join('')}</tr>`; }).join('') +
     `</tbody></table><h2>HTTP status distribution</h2><table><thead><tr><th>Endpoint group</th><th>Status</th><th>Requests</th></tr></thead><tbody>` +

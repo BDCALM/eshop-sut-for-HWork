@@ -1,13 +1,11 @@
 // From the project root, after resetting Pool C and starting the backend:
 // K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=HW5/results/html-reports/23120242_Stress_20261130.html k6 run HW5/test-plans/23120242_Stress_20261130.js
-// Iteration numbers do not synchronize concurrent requests. Earlier transitions
-// can still be pending or fail when later cycles begin; inspect 400s accordingly.
 import http from 'k6/http';
 import { check, group, sleep } from 'k6';
 import { SharedArray } from 'k6/data';
 import exec from 'k6/execution';
 import { Counter } from 'k6/metrics';
-import Papa from 'https://jslib.k6.io/papaparse/5.1.1/index.js';
+import Papa from './lib/papaparse.js';
 
 // Run from the project root after seeding/resetting Pool C. k6 resolves open()
 // relative to this script; the summary output path is relative to the cwd.
@@ -88,14 +86,10 @@ export default function () {
       'product creation returns 200': r => r.status === 200,
       'product creation returns id and message': () => !!(body && body.id && body.message),
     });
-    const iter = exec.scenario.iterationInTest;
-    const orderIdx = iter % orders.length;
-    const cycle = Math.floor(iter / orders.length);
-    const targetStatus = cycle === 0 ? 'confirmed' : (cycle === 1 ? 'shipping' : (cycle === 2 ? 'delivered' : null));
-    if (targetStatus !== null) {
-      const order = orders[orderIdx];
+    if (exec.scenario.iterationInTest < orders.length) {
+      const order = orders[exec.scenario.iterationInTest];
       orderUpdates.add(1);
-      const update = http.put(`${baseUrl}/api/admin/orders/${order.order_id}/status`, JSON.stringify({ status: targetStatus }), {
+      const update = http.put(`${baseUrl}/api/admin/orders/${order.order_id}/status`, JSON.stringify({ status: order.next_status }), {
         ...params, tags: { name: 'PUT /api/admin/orders/:id/status' },
       });
       if (update.status === 400) invalidTransitions.add(1);

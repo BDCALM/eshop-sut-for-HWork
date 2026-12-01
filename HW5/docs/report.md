@@ -53,9 +53,19 @@
 
 ### 3.2 Human Review & Fixes (AI-Generated Test Plans)
 
-- **What AI got wrong or missed:**
-- **Why AI missed it:**
-- **Fixes applied:**
+**Load order-update starvation.** The original 100-order pool was exhausted during an estimated 135–145 iterations. The profile provides approximately 575 VU-seconds and two sleeps average four seconds per iteration, so about 26–31% of those iterations could skip the order PUT. Actual counts depend on response times. The AI sized the pool without comparing it to the workload estimate. The reviewed plan uses 5,000 unique orders while preserving the profile.
+
+**Stress and Spike transition race and exhaustion.** The original scripts reused each of 100 orders in three global iteration cycles. Concurrent iterations can reach the API out of sequence, producing 400 responses when an earlier transition has not completed or failed. Updates also stopped after iteration 300. The AI assumed iteration assignment implied request completion order and underestimated iteration volume. The reviewed scripts assign each iteration one distinct order with its own valid initial and next status. A guard records skipped updates if 5,000 orders are exhausted. Actual exhaustion must be assessed from run metrics.
+
+**External runtime dependency.** The HTTPS PapaParse import made initialization dependent on the remote host. The AI used CDN boilerplate without accounting for offline execution. PapaParse 5.1.1 is now vendored locally and imported by each plan.
+
+| Concern | AI-generated baseline | Human-reviewed version |
+| --- | --- | --- |
+| Load order pool | 100 pending orders | 5,000 single-use orders |
+| Stress and Spike transitions | Three cycles over shared orders, followed by skips | Disjoint orders seeded in three valid states |
+| CSV parser | Remote HTTPS import | Local pinned PapaParse module |
+
+The 5,000 records divide into 1,667 pending, 1,667 confirmed and 1,666 shipping orders. Reset restores each original state. One-iteration smoke runs passed all 12 checks per plan against an isolated backend. Full-load capacity and the number of iterations remain to be measured.
 
 ### 3.3 Execution Results & Resource Monitoring
 

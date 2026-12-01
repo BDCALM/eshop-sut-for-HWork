@@ -3,7 +3,7 @@ import { check, group, sleep } from 'k6';
 import { SharedArray } from 'k6/data';
 import exec from 'k6/execution';
 import { Counter } from 'k6/metrics';
-import Papa from 'https://jslib.k6.io/papaparse/5.1.1/index.js';
+import Papa from './lib/papaparse.js';
 
 // Run from the project root after seeding/resetting Pool C. k6 resolves open()
 // relative to this script; the summary output path is relative to the cwd.

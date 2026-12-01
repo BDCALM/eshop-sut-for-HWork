@@ -12,11 +12,17 @@ async function main() {
   try {
     // Validate the complete seeded set before making any changes.
     const admins = await all("SELECT id FROM users WHERE email GLOB 'perf_admin_[0-9][0-9]@eshop.com' AND role = 'admin' AND name = 'Performance Admin ' || substr(email, 12, 2)");
-    const orders = await all("SELECT id FROM orders WHERE shipping_address GLOB 'HW5 Pool C order [0-9][0-9][0-9]' AND user_id = (SELECT id FROM users WHERE email = 'perf_admin_01@eshop.com')");
-    if (admins.length !== 30 || orders.length !== 100) throw new Error('Pool C seed set incomplete or ambiguous; run seed-pool-c.js first.');
+    const orders = await all("SELECT id, shipping_address FROM orders WHERE shipping_address LIKE 'HW5 Pool C order %' AND user_id = (SELECT id FROM users WHERE email = 'perf_admin_01@eshop.com')");
+    const byMarker = new Map(orders.map(row => [row.shipping_address, row.id]));
+    if (admins.length !== 30 || orders.length !== 5000 || byMarker.size !== 5000) throw new Error('Pool C seed set incomplete or ambiguous; run seed-pool-c.js first.');
     const a = await run("UPDATE users SET login_attempts = 0, locked_until = NULL WHERE id IN (" + admins.map(() => '?').join(',') + ')', admins.map(row => row.id));
     const p = await run("DELETE FROM products WHERE name GLOB 'HW5 Pool C Product [0-9][0-9]*'");
-    const o = await run("UPDATE orders SET status = 'pending' WHERE id IN (" + orders.map(() => '?').join(',') + ')', orders.map(row => row.id));
+    for (let i = 1; i <= 5000; i++) {
+      const id = byMarker.get('HW5 Pool C order ' + String(i).padStart(3, '0'));
+      if (!id) throw new Error(`Missing Pool C order ${i}`);
+      await run('UPDATE orders SET status = ? WHERE id = ?', [['pending', 'confirmed', 'shipping'][(i - 1) % 3], id]);
+    }
+    const o = { changes: orders.length };
     await run('COMMIT');
     console.log(`Reset ${a.changes} admins and ${o.changes} orders; deleted ${p.changes} Pool C products.`);
   } catch (error) { await run('ROLLBACK'); throw error; }

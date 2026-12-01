@@ -30,14 +30,16 @@ async function main() {
       admins.push([email, password, name]);
     }
     const owner = (await all('SELECT id FROM users WHERE email = ?', ['perf_admin_01@eshop.com']))[0].id;
-    for (let i = 1; i <= 100; i++) {
+    for (let i = 1; i <= 5000; i++) {
       const address = marker + String(i).padStart(3, '0');
       const existing = await all('SELECT id, user_id FROM orders WHERE shipping_address = ?', [address]);
       if (existing.length > 1 || (existing.length && existing[0].user_id !== owner)) throw new Error(`Order marker collision: ${address}`);
+      const initial = ['pending', 'confirmed', 'shipping'][(i - 1) % 3];
+      const next = ['confirmed', 'shipping', 'delivered'][(i - 1) % 3];
       let id;
-      if (existing.length) { id = existing[0].id; await run('UPDATE orders SET status = ? WHERE id = ?', ['pending', id]); }
-      else id = (await run('INSERT INTO orders (user_id, total_amount, status, shipping_address) VALUES (?, ?, ?, ?)', [owner, 250000 + i * 1000, 'pending', address])).lastID;
-      orders.push([id, 'pending', 'confirmed']);
+      if (existing.length) { id = existing[0].id; await run('UPDATE orders SET status = ? WHERE id = ?', [initial, id]); }
+      else id = (await run('INSERT INTO orders (user_id, total_amount, status, shipping_address) VALUES (?, ?, ?, ?)', [owner, 250000 + i * 1000, initial, address])).lastID;
+      orders.push([id, initial, next]);
     }
     for (let i = 1; i <= 50; i++) {
       const n = String(i).padStart(2, '0');
@@ -46,7 +48,7 @@ async function main() {
     fs.mkdirSync(dataDir, { recursive: true });
     for (const [name, rows] of [['admins.csv', admins], ['admin_products.csv', products], ['admin_orders.csv', orders]]) fs.writeFileSync(path.join(dataDir, name), csv(rows));
     await run('COMMIT');
-    console.log('Seeded 30 admins and 100 orders; exported 3 Pool C CSV files.');
+    console.log('Seeded 30 admins and 5000 orders; exported 3 Pool C CSV files.');
   } catch (error) { await run('ROLLBACK'); throw error; }
 }
 main().catch(error => { console.error(error.message); process.exitCode = 1; }).finally(() => db.close());
