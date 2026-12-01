@@ -1,3 +1,13 @@
+commit sha: 79efb2532390b7c76a014295058af23476236e6a
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-01T18:28:39+07:00
+Commit content: HW05: Document execution scripts for T18 to T23
+------------------------------------------------------------------------
+commit sha: 07ef2838286b012a5d04924db5cd0bd327cf2e55
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-01T18:21:41+07:00
+Commit content: HW05: Update checklist commit log
+------------------------------------------------------------------------
 commit sha: 8c049af4e84dec12212600185919c8c10e895ba0
 Author: BDCALM <ngduong5124@gmail.com>
 Date:   2026-12-01T18:21:41+07:00
