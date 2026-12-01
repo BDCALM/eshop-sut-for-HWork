@@ -1,9 +1,48 @@
 Vital rule: write the latest log/interaction at the first lines of the file
 
+### Interaction #17
+- **AI Tool:** Codex (Model: GPT-6.2-Sol)
+- **Date & Time:** 2026-12-02 00:18:32
+- **Prompt:**
+  > Thanks
+  >
+  > - i need you to log the previous prompt (create the endurance test plan) into prompt-log.md
+  >
+  > - Git commit all the file related to Task T18-24 since i did it.
+- **AI Output:** Expanded interaction #16 to include the full Endurance prompt and committed the T18–T24 checklist and local execution artifacts.
+---
+
 ### Interaction #16
 - **AI Tool:** Codex (Model: GPT-6.2-Sol)
 - **Date & Time:** 2026-12-01 23:38:21
-- **Prompt:** Add a dedicated 35-VU Endurance plan with token caching, checkout fallback, ten hold-minute metrics, dedicated Markdown/HTML reports and a CSV command. Run a 10-second smoke test with resets and regenerate the Ubuntu T23 instructions.
+- **Prompt:**
+  > Create a dedicated **Endurance (Soak) Test** k6 script at `HW5/test-plans/23120242_Endurance_20261130.js` for **Workflow 4 (Web Admin — Pool C)** against `http://localhost:3000`, resolving all 4 anomalies identified during our baseline check:
+  >
+  > 1. **Sustained Hardware-Probing Load Profile (35 VUs for 10.5 minutes):**
+  >    - Use `stages`:
+  >      - `30s` ramp-up from `0` to `35 VUs` (warm-up)
+  >      - `10m` (`600s`) sustained hold at `35 VUs` (to empirically measure maximum stable RPS and memory/CPU ceiling on the 16-thread / 32 GB RAM host)
+  >      - `15s` ramp-down to `0 VUs`
+  >    - Keep realistic think-time (`sleep(Math.random() * 1 + 1.5)`, i.e., `1.5s–2.5s` between functional groups) and set thresholds: `http_req_duration: ['p(95)<800']`, `http_req_failed: ['rate<0.01']`.
+  >
+  > 2. **VU-Level Session Token Caching (Prevent Cascading 180s Account Lockouts):**
+  >    - Declare `let cachedToken = null;` in VU scope (outside `export default function()`).
+  >    - In `group('1 - Authentication')`: only call `POST /api/login` when `!cachedToken` (`__ITER === 0` or after a `401`/`403` invalidation). If login fails, execute `sleep(2)` before returning to prevent tight-loop request flooding.
+  >    - On subsequent iterations where `cachedToken` exists, verify session validity via `GET /api/users/me` (`Authorization: Bearer ${cachedToken}`) so auth-group coverage is preserved without triggering `server.js` `login_attempts` lockouts.
+  >
+  > 3. **Unlimited Order Supply (CSV + Dynamic Checkout Fallback):**
+  >    - Load `./lib/papaparse.js` and the 3 local CSVs (`./data/admins.csv`, `./data/admin_products.csv`, `./data/admin_orders.csv`) offline.
+  >    - For `PUT /api/admin/orders/:id/status`: use `orders[exec.scenario.iterationInTest]` for the first 5,000 iterations. Once `exec.scenario.iterationInTest >= orders.length`, dynamically create a fresh pending order via `POST /api/checkout` (`{ total_amount: 150000, shipping_address: "Endurance Test Addr" }`) and transition that new `orderId` from `pending` to `confirmed` so the 10-minute run never starves or hits false `400` errors.
+  >
+  > 4. **Dedicated Time-Windowed Endurance Report (No Overwriting Load Artifacts):**
+  >    - Track custom per-minute metrics (`minute_1` through `minute_10` based on elapsed test time from `exec.instance.currentTestRunDuration`) and per-group latency trends.
+  >    - In `handleSummary(data)`, output a dedicated report to `HW5/results/html-reports/23120242_Endurance_20261130_report.html` and `HW5/results/html-reports/23120242_Endurance_20261130_report.md` (do NOT overwrite `23120242_Load_20261130_summary.txt`), showing minute-by-minute RPS, avg/p95 latency, and error rates to pinpoint any performance degradation over time.
+  >    - Include the exact CLI command in the file header using `--out csv=HW5/results/raw-logs/23120242_Endurance_20261130.csv` (compact CSV log instead of bloated JSON).
+  >
+  > 5. **Verification:**
+  >    - Run `node HW5/scripts/reset-pool-c.js`, execute a 10-second smoke test (`k6 run --vus 5 --duration 10s HW5/test-plans/23120242_Endurance_20261130.js`) to confirm 0% failure and proper token caching, then run `node HW5/scripts/reset-pool-c.js` again so the DB is ready for the full 10-minute run.
+  >
+  > 6. Generate again the "(HW5/working-process/T18-23/scripts-test.md#L71-71) **## T23 — Endurance / Soak Test**" since we generate new endurance test
 - **AI Output:** Implemented the plan, documented the run and enabled cleanup of fallback orders. The smoke run passed 180 checks with zero HTTP failures and five logins followed by ten cached-session checks. A separate fallback check verified checkout, CSV output and cleanup.
 ---
 
@@ -278,7 +317,7 @@ AI'S asnwer: The prompt of interaction #13
 
 
 
-### Interaction #13
+## Interaction #13
 - **AI Tool:** Codex (Model: GPT-6)
 - **Date & Time:** 2026-12-01
 - **Prompt:** Execute T16 human review and remediation for the three performance plans, expand and partition 5,000 orders, vendor PapaParse, document the findings, run smoke checks and reset.

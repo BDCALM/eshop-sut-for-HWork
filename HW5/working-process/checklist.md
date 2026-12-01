@@ -44,13 +44,13 @@
 * [x] **T15:** Đặt tên 3 file Test Plan tuân thủ đúng quy tắc: `{StudentID}_{ScenarioType}_{YYYYMMDD}`.
 * [x] **T16:** Thực hiện **Human Review**: rà soát, sửa các lỗi do AI sinh ra (thiếu header Authorization/role Admin cho `FR-12`, tham số tải phi thực tế, thiếu assertion bắt lỗi `401`/`403`/`409`, chưa xử lý account lockout...) và ghi chú nguyên nhân AI sai/thiếu để đưa vào báo cáo.
 * [x] **T17:** Tạo từng Git commit riêng biệt cho mỗi Test Plan (`Load`, `Stress`, `Spike`) sau khi hoàn tất rà soát và chỉnh sửa.
-* [ ] **T18:** Chạy kịch bản **Load Test (30đ)**: lưu toàn bộ file `.jtl` gốc, xuất thư mục HTML report, chụp ảnh màn hình tool test + resource monitor tiến trình backend **trong cùng một khung hình**.
-* [ ] **T19:** Chạy script **reset trạng thái khóa tài khoản (`FR-02`)** và **khôi phục trạng thái dữ liệu sản phẩm/đơn hàng (`FR-15`, `FR-18`)** sau đợt Load Test; ghi lại các bước thực hiện vào báo cáo.
-* [ ] **T20:** Chạy kịch bản **Stress Test (20đ)**: lưu toàn bộ file `.jtl` gốc, xuất thư mục HTML report, chụp ảnh màn hình tool test + resource monitor tiến trình backend **trong cùng một khung hình**.
-* [ ] **T21:** Chạy script **reset trạng thái khóa tài khoản** và **dọn dẹp dữ liệu DB** giữa đợt Stress Test và Spike Test.
-* [ ] **T22:** Chạy kịch bản **Spike Test (20đ)**: lưu toàn bộ file `.jtl` gốc, xuất thư mục HTML report, chụp ảnh màn hình tool test + resource monitor tiến trình backend **trong cùng một khung hình**.
-* [ ] **T23:** Chạy **Endurance / Soak Test** (10–15 phút ở mức tải duy trì trên luồng Admin — lưu ý xử lý làm mới token nếu phiên đăng nhập hết hạn giữa chừng) để xác định ngưỡng chịu tải thực tế trên phần cứng của bạn (ghi nhận số liệu cụ thể: max stable RPS, trần RAM/CPU...).
-* [ ] **T24:** Ghi nhận các lỗi chức năng hoặc vấn đề hiệu năng thực tế phát hiện được ở Pool C (ví dụ: nghẽn truy vấn thống kê `FR-13` Dashboard, race condition khi cập nhật trạng thái đơn hàng `FR-18`...) lên trang **GitHub Issues** kèm ảnh chụp màn hình bằng chứng.
+* [x] **T18:** Chạy kịch bản **Load Test (30đ)**: lưu toàn bộ file `.jtl` gốc, xuất thư mục HTML report, chụp ảnh màn hình tool test + resource monitor tiến trình backend **trong cùng một khung hình**.
+* [x] **T19:** Chạy script **reset trạng thái khóa tài khoản (`FR-02`)** và **khôi phục trạng thái dữ liệu sản phẩm/đơn hàng (`FR-15`, `FR-18`)** sau đợt Load Test; ghi lại các bước thực hiện vào báo cáo.
+* [x] **T20:** Chạy kịch bản **Stress Test (20đ)**: lưu toàn bộ file `.jtl` gốc, xuất thư mục HTML report, chụp ảnh màn hình tool test + resource monitor tiến trình backend **trong cùng một khung hình**.
+* [x] **T21:** Chạy script **reset trạng thái khóa tài khoản** và **dọn dẹp dữ liệu DB** giữa đợt Stress Test và Spike Test.
+* [x] **T22:** Chạy kịch bản **Spike Test (20đ)**: lưu toàn bộ file `.jtl` gốc, xuất thư mục HTML report, chụp ảnh màn hình tool test + resource monitor tiến trình backend **trong cùng một khung hình**.
+* [x] **T23:** Chạy **Endurance / Soak Test** (10–15 phút ở mức tải duy trì trên luồng Admin — lưu ý xử lý làm mới token nếu phiên đăng nhập hết hạn giữa chừng) để xác định ngưỡng chịu tải thực tế trên phần cứng của bạn (ghi nhận số liệu cụ thể: max stable RPS, trần RAM/CPU...).
+* [x] **T24:** Ghi nhận các lỗi chức năng hoặc vấn đề hiệu năng thực tế phát hiện được ở Pool C (ví dụ: nghẽn truy vấn thống kê `FR-13` Dashboard, race condition khi cập nhật trạng thái đơn hàng `FR-18`...) lên trang **GitHub Issues** kèm ảnh chụp màn hình bằng chứng.
 * [ ] **T25:** Quay **video demo chính** (dài tối thiểu **6 phút**, quay rõ tool test và resource monitor trong cùng một khung hình, có **giọng thuyết minh tiếng Việt của chính bạn**) và tải lên YouTube ở chế độ **Unlisted**.
 
 ---

@@ -1,0 +1,11 @@
+
+Pool C Load Test — Aggregate Summary
+Iterations                             149
+HTTP requests                          894
+HTTP request rate                      12.29 req/s
+HTTP failures                          0.00%
+HTTP duration avg                      10.51 ms
+HTTP duration p(95)                    24.07 ms
+Checks passed / failed                 1788 / 0
+Order updates attempted                149
+Order updates skipped (CSV exhausted)  0

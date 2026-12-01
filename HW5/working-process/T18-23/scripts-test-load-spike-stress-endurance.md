@@ -82,8 +82,7 @@ if node HW5/scripts/reset-pool-c.js; then
 fi
 ```
 
-Lưu CSV gốc và hai báo cáo `23120242_Endurance_20261130_report.html` và `23120242_Endurance_20261130_report.md` trong `HW5/results/html-reports/`. Chụp k6 và System Monitor cùng khung hình khi bắt đầu, giữa và cuối giai đoạn giữ tải.
-
+Lưu CSV gốc và hai báo cáo `23120242_Endurance_20261130_report.html` và `23120242_Endurance_20261130_report.md` trong `HW5/results/html-reports/`. Chụp k6 và System Monitor cùng khung hình khi bắt đầu, giữa và cuối giai đoạn giữ tải. Các ảnh bên dưới là từ lần chạy baseline trước đó.
 
 
 Đối chiếu RPS, độ trễ p95 và tỷ lệ lỗi theo từng phút với CPU và RAM của tiến trình backend. Một lần chạy cho biết mức tải ổn định quan sát được tại 35 VU. Cần so sánh thêm các mức tải để xác định ngưỡng cao nhất.
