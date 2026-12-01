@@ -1,3 +1,13 @@
+commit sha: 8c049af4e84dec12212600185919c8c10e895ba0
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-01T18:21:41+07:00
+Commit content: HW05: Update checklist and prompt log
+------------------------------------------------------------------------
+commit sha: 914eb0b430ec00d38e907aebaeca9d10a46a8fa7
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-01T16:51:39+07:00
+Commit content: HW05 [T16]: Update commit log
+------------------------------------------------------------------------
 commit sha: df8bf467c5965a58b92c88c156b85bf5d8d8d980
 Author: BDCALM <ngduong5124@gmail.com>
 Date:   2026-12-01T16:51:39+07:00
