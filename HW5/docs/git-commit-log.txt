@@ -1,3 +1,13 @@
+commit sha: 019a448829852e407208d3f3b7b1d187059f4a4a
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-01T15:18:43+07:00
+Commit content: HW05 [T13]: Design Pool C stress test plan
+------------------------------------------------------------------------
+commit sha: edd491111e0c79590150f1c221bb742f1b6dba8d
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-01T15:11:02+07:00
+Commit content: HW05 [T13]: Update concise commit log
+------------------------------------------------------------------------
 commit sha: 9125a623220fcd46c107066e7d534c0f1dcecc38
 Author: BDCALM <ngduong5124@gmail.com>
 Date:   2026-12-01T15:11:02+07:00
