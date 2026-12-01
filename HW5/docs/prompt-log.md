@@ -1,5 +1,13 @@
 Vital rule: write the latest log/interaction at the first lines of the file
 
+### Interaction #15
+- **AI Tool:** Codex (Model: GPT-6.1-Terra)
+- **Date & Time:** 2026-12-01 18:35:42
+- **Prompt:**
+  > Please, change the scripts in eshop-sut-for-HWork/HW5/working-process/T18-23/scripts-test.md to ubuntu terminal version
+- **AI Output:** Converted the commands and monitoring instructions to Ubuntu Bash and checked the syntax of all 11 code blocks.
+---
+
 ### Interaction #14
 - **AI Tool:** Codex (Model: GPT-6.1-Terra)
 - **Date & Time:** 2026-12-01 18:21:31
