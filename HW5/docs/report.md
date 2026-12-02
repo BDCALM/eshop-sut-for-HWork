@@ -5,7 +5,7 @@
 - **SUT:** EShop (`backend/` REST API on `http://localhost:3000`)
 - **Tool:** K6
 - **GitHub Repository:** `https://github.com/BDCALM/eshop-sut-for-HWork`
-- **Demo Video (Unlisted YouTube):** `<YouTube URL>`
+- **Demo Video (Unlisted YouTube):** `https://youtu.be/usUUr4DLP-c`
 
 ---
 
@@ -125,5 +125,5 @@ flowchart TD
 
 ## 6. Agent Skill
 
-- **Skill Location:** `../skills/`
-- **Skill Demo Video (YouTube):** `<YouTube URL>`
+- **Skill Location:** `HW5/skills/SKILLS.md`
+- **Skill Demo Video (YouTube):** `https://youtu.be/bGb9Ek5z0MM`

@@ -21,6 +21,12 @@ node HW5/scripts/seed-pool-c.js && curl --fail --silent --show-error -o /dev/nul
 
 Mở System Monitor → Processes và tìm tiến trình `node` chạy `server.js` (dùng `pgrep -af "node server.js"` để xác định PID). Sắp xếp cửa sổ k6 và System Monitor để cùng xuất hiện trong ảnh chụp của từng bài. Ghi nhận thời gian, CPU và bộ nhớ của backend trong khi tải đang chạy.
 
+Chạy lệnh bên dưới để seeding data phù hợp và chạy smoke test:
+```bash
+node HW5/scripts/seed-pool-c.js &&
+k6 run --vus 1 --iterations 1 HW5/test-plans/23120242_Load_20261130.js
+```
+
 ## T18 — Load Test
 
 ```bash

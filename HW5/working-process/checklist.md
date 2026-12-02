@@ -51,7 +51,7 @@
 * [x] **T22:** Chạy kịch bản **Spike Test (20đ)**: lưu toàn bộ file `.jtl` gốc, xuất thư mục HTML report, chụp ảnh màn hình tool test + resource monitor tiến trình backend **trong cùng một khung hình**.
 * [x] **T23:** Chạy **Endurance / Soak Test** (10–15 phút ở mức tải duy trì trên luồng Admin — lưu ý xử lý làm mới token nếu phiên đăng nhập hết hạn giữa chừng) để xác định ngưỡng chịu tải thực tế trên phần cứng của bạn (ghi nhận số liệu cụ thể: max stable RPS, trần RAM/CPU...).
 * [x] **T24:** Ghi nhận các lỗi chức năng hoặc vấn đề hiệu năng thực tế phát hiện được ở Pool C (ví dụ: nghẽn truy vấn thống kê `FR-13` Dashboard, race condition khi cập nhật trạng thái đơn hàng `FR-18`...) lên trang **GitHub Issues** kèm ảnh chụp màn hình bằng chứng.
-* [ ] **T25:** Quay **video demo chính** (dài tối thiểu **6 phút**, quay rõ tool test và resource monitor trong cùng một khung hình, có **giọng thuyết minh tiếng Việt của chính bạn**) và tải lên YouTube ở chế độ **Unlisted**.
+* [x] **T25:** Quay **video demo chính** (dài tối thiểu **6 phút**, quay rõ tool test và resource monitor trong cùng một khung hình, có **giọng thuyết minh tiếng Việt của chính bạn**) và tải lên YouTube ở chế độ **Unlisted**.
 
 ---
 
