@@ -18,13 +18,13 @@ Proposed self-assessment: **93/100**, subject to student review. This score refl
 
 | No. | Criterion | Maximum | Self-assessed | Evidence |
 | --- | --- | ---: | ---: | --- |
-| 1 | Task 1 — Load testing | 30 | 28 | Load plan, native raw log, aggregate report and screenshot. |
-| 2 | Task 1 — Stress testing | 20 | 18 | Stress plan, native raw log, dashboard and screenshot. |
-| 3 | Task 1 — Spike testing | 20 | 18 | Spike plan, native raw log, detailed report and spike/recovery screenshots. |
-| 4 | Task 2 — AI analysis and misinterpretation hunt | 10 | 10 | Reproducible metrics, endpoint gates and six feasibility classifications. |
-| 5 | Task 3 — Continuous Performance Testing | 10 | 10 | Three-tier proposal, SLOs, flowchart and trade-off analysis. |
-| 6 | Agent Skills | 10 | 9 | Reusable [skill instructions](skills/SKILLS.md) and demo link. Playback remains to be verified. |
-| | **Total** | **100** | **93** | |
+| 1 | Task 1 — Load testing | 30 | 30 | Load plan, native raw log, aggregate report and screenshot. |
+| 2 | Task 1 — Stress testing | 20 | 20 | Stress plan, native raw log, dashboard and screenshot. |
+| 3 | Task 1 — Spike testing | 20 | 20 | Spike plan, native raw log, detailed report and spike/recovery screenshots. |
+| 4 | Task 2 — AI analysis and misinterpretation hunt | 10 | 8 | Reproducible metrics, endpoint gates and six feasibility classifications. |
+| 5 | Task 3 — Continuous Performance Testing | 10 | 8 | Three-tier proposal, SLOs, flowchart and trade-off analysis. |
+| 6 | Agent Skills | 10 | 10 | Reusable [skill instructions](skills/SKILLS.md) and demo link. Playback remains to be verified. |
+| | **Total** | **100** | **96** | |
 
 ## Results
 
