@@ -1,3 +1,19 @@
+commit c975e5daaa17e68fe9ee20ff376019f76c61514c
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   Wed Dec 2 12:40:15 2026 +0700
+
+    docs: complete document report for HW5
+
+ HW5/README.md                           |   72 +-
+ HW5/docs/ai-audit-report.md             |  449 ++-
+ HW5/docs/ai-audit-report.pdf            |  Bin 0 -> 1361883 bytes
+ HW5/docs/git-commit-log.txt             | 5887 ++++++++++++++++++++++++++++---
+ HW5/docs/report.md                      |   69 +-
+ HW5/docs/report.pdf                     |  Bin 0 -> 782513 bytes
+ HW5/working-process/checklist.md        |   18 +-
+ HW5/working-process/submission-check.md |   16 +
+ 8 files changed, 5853 insertions(+), 658 deletions(-)
+
 commit a0fbf606ebc46bd66cb65cfa26a6f33b1f057aa7
 Author: BDCALM <ngduong5124@gmail.com>
 Date:   Wed Dec 2 12:24:10 2026 +0700
