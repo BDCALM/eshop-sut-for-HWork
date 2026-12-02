@@ -1,5 +1,25 @@
 Vital rule: write the latest log/interaction at the first lines of the file
 
+### Interaction #19
+- **AI Tool:** Codex (Model: GPT-6.2-Sol)
+- **Date & Time:** 2026-12-02 12:19:38
+- **Prompt:**
+  > Based on `HW5/results/ground-truth-metrics.md`, `HW5/results/raw-logs/sampled_raw_traces.ndjson`, `HW5/docs/ai-raw-analysis.md`, and the actual implementation in `backend/server.js` & `backend/database.js`, write the completed **Task T27 (Misinterpretation Hunt)** and **Task T28 (Optimization Feasibility Audit)** sections into `HW5/docs/report.md`:
+  >
+  > 1. **T27 — Misinterpretation Hunt & Analytical Blind Spots:**
+  >    - Document the 4 specific analytical flaws found when cross-checking `ai-raw-analysis.md` against raw ground truth:
+  >      (a) Merging Stress and Spike into one shared threshold gate despite opposite tail behavior (Stress has lower avg `290.199 ms` vs Spike `360.370 ms`, yet higher `p95` `907.340 ms` vs `788.184 ms` and `Max` `2,176.467 ms` vs `1,244.629 ms` due to sustained queue saturation on `PUT /api/admin/orders/:id/status` `p95 = 1,225.508 ms`).
+  >      (b) Treating `0% http_req_failed` (`55,319` HTTP `200`s) as guaranteed write success even though `POST /api/products` and `PUT /api/admin/orders/:id/status` ignore SQLite callback errors.
+  >      (c) Grouping Endurance (`35 VUs`, `p95 = 34.486 ms`) with Load (`10 VUs`, `p95 = 24.067 ms`) without adjusting for the 99.3% reduction in `POST /api/login` write operations (`35` logins vs `5,294` `GET /api/users/me` checks).
+  >      (d) Whole-second timestamp truncation (`"1796144120"`) in Endurance CSV traces and single peak-bucket sampling bias in `sampled_raw_traces.ndjson` (omitting Spike recovery windows).
+  >
+  > 2. **T28 — Optimization Feasibility Classification:**
+  >    - Classify each of the 6 AI recommendations in `ai-raw-analysis.md` as **Feasible**, **Partially Feasible (Redundant/Misdiagnosed)**, or **Diagnostic-Only**, citing exact evidence from `backend/server.js` and `backend/database.js` (e.g., `users.email` already has an implicit unique index from `TEXT UNIQUE`; `GET /api/admin/users` `768.478 ms` p95 is caused by Node.js single-threaded event-loop contention from concurrent `/api/admin/orders` serialization rather than `users` row count).
+  >
+  > Commit the updated `HW5/docs/report.md` and update `HW5/docs/git-commit-log.txt` (Task T29).
+- **AI Output:** Documented four analytical blind spots and classified all six optimization proposals. Corrected the product callback and email index claims using the source and current SQLite schema. Marked queueing and event-loop attribution as unverified.
+---
+
 ### Interaction #18
 - **AI Tool:** Codex (Model: GPT-6.2-Sol)
 - **Date & Time:** 2026-12-02 12:11:16
