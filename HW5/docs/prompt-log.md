@@ -1,5 +1,35 @@
 Vital rule: write the latest log/interaction at the first lines of the file
 
+### Interaction #20
+- **AI Tool:** Codex (Model: GPT-6.2-Sol)
+- **Date & Time:** 2026-12-02 12:23:36
+- **Prompt:**
+  > Complete **Task 3 (T30, T31, T32 — Continuous Performance Testing Proposal)** in `HW5/docs/report.md` (under Section 5 / Task 3) and update `HW5/checklist.md` accordingly.
+  >
+  > Ground the proposal specifically in `eshop-sut-for-HWork`, our actual k6 test suite (`HW5/test-plans/23120242_*_20261130.js`), seeding/reset scripts (`HW5/scripts/seed-pool-c.js`, `reset-pool-c.js`, `parse-k6-logs.py`), and the exact baselines recorded in `HW5/results/ground-truth-metrics.md`:
+  >
+  > 1. **T30 — Continuous Performance Testing Architecture:**
+  >    - **Smart Commit Trigger Policy:** Trigger automatically only when commits touch performance-critical paths (`backend/server.js`, `backend/database.js`, `backend/package.json`, `HW5/test-plans/**`), skipping docs/static-only commits.
+  >    - **3-Tier Execution Schedule:**
+  >      - *Tier 1 (PR Gate — ~75s):* `seed-pool-c.js` -> `23120242_Load_20261130.js` (`10 VUs`, `70s`) -> `reset-pool-c.js`.
+  >      - *Tier 2 (Nightly Regression — ~4m):* `23120242_Stress_20261130.js` (`140s`) -> `reset-pool-c.js` -> `23120242_Spike_20261130.js` (`95s`).
+  >      - *Tier 3 (Pre-Release Soak — ~11m):* `23120242_Endurance_20261130.js` (`35 VUs`, `10m`) -> `reset-pool-c.js`.
+  >    - **Automated `p95` Regression Detection & Alerting:** Combine static SLO gates (anchored to `ground-truth-metrics.md`, e.g., Load `GET /api/admin/orders` `p95 < 80 ms`, `PUT /api/admin/orders/:id/status` `p95 < 100 ms`; Stress/Spike `PUT /api/admin/orders/:id/status` `p95 < 1,500 ms`, error rate `< 1%`) with a dynamic **rolling baseline** (median `p95` of the last 5 green runs, emitting a PR warning at `+20%` drift and blocking merge on SLO breach). Include a concise reference GitHub Actions workflow snippet inside `HW5/docs/report.md` (do NOT create files outside `HW5/`).
+  >
+  > 2. **T31 — Pipeline Flow Chart & Trade-off Analysis:**
+  >    - Include a clear **Mermaid flowchart** (`flowchart TD`) illustrating the end-to-end automated pipeline from Git commit/PR -> path filter -> isolated SQLite seeding -> tiered k6 execution -> `parse-k6-logs.py` metric extraction -> baseline/SLO gate -> alerting & PR status feedback.
+  >    - Write a structured **Trade-off Analysis** table and engineering discussion covering:
+  >      (a) CI compute cost & PR feedback latency vs. test depth (Tiered gating),
+  >      (b) Shared cloud runners (noisy-neighbor SQLite disk I/O jitter causing false alarms) vs. dedicated runners + 1-retry confirmation,
+  >      (c) Tight vs. loose `p95` thresholds (false positives from Node.js/V8 GC spikes vs. false negatives hiding query regressions),
+  >      (d) Stateful DB accumulation across CI runs vs. mandatory `reset-pool-c.js` isolation.
+  >
+  > 3. **T32 — Git Commit & Logs:**
+  >    - Mark T30, T31, and T32 as completed in `HW5/checklist.md`.
+  >    - Stage only authorized `HW5/` files, commit with a descriptive multi-line message, and update `HW5/docs/prompt-log.md` and `HW5/docs/git-commit-log.txt` using the concise log format in `SKILLS.md`.
+- **AI Output:** Completed the three-tier proposal, endpoint gates, rolling baseline policy, flowchart and trade-offs. Validated the reference YAML and Bash and completed T30–T32 in the active checklist at `HW5/working-process/checklist.md`.
+---
+
 ### Interaction #19
 - **AI Tool:** Codex (Model: GPT-6.2-Sol)
 - **Date & Time:** 2026-12-02 12:19:38

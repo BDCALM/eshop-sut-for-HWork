@@ -66,9 +66,9 @@
 
 ## Giai đoạn 5: Task 3 — Đề xuất Continuous Performance Testing (10 điểm)
 
-* [ ] **T30:** Đề xuất mô hình **Continuous Performance Testing** tự động theo dõi commit của SUT, quyết định khi nào kích hoạt chạy test hiệu năng (ví dụ: khi có thay đổi ở các controller/query của Admin/Orders/Products) và cảnh báo suy giảm độ trễ `p95`.
-* [ ] **T31:** Vẽ sơ đồ luồng (**Flow Chart**) cho pipeline đề xuất và viết phần phân tích đánh đổi (**Trade-offs** giữa chi phí hạ tầng chạy test và báo động giả / *false alarms*).
-* [ ] **T32:** Tạo Git commit cho phần đề xuất Continuous Performance Testing.
+* [x] **T30:** Đề xuất mô hình **Continuous Performance Testing** tự động theo dõi commit của SUT, quyết định khi nào kích hoạt chạy test hiệu năng (ví dụ: khi có thay đổi ở các controller/query của Admin/Orders/Products) và cảnh báo suy giảm độ trễ `p95`.
+* [x] **T31:** Vẽ sơ đồ luồng (**Flow Chart**) cho pipeline đề xuất và viết phần phân tích đánh đổi (**Trade-offs** giữa chi phí hạ tầng chạy test và báo động giả / *false alarms*).
+* [x] **T32:** Tạo Git commit cho phần đề xuất Continuous Performance Testing.
 
 ---
 
