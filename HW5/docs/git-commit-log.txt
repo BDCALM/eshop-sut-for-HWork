@@ -1,3 +1,18 @@
+commit sha: 1f236effb6863b89b124e258702d571e090d9ef7
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-02T12:11:16+07:00
+Commit content: HW05 [T26–T28]: Analyze k6 logs and establish ground truth
+------------------------------------------------------------------------
+commit sha: 844b31082e50519194fe29d474c1efd7a4eb4271
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-02T12:02:44+07:00
+Commit content: feat/HW05: adding documents for Task 25 - Video demo
+------------------------------------------------------------------------
+commit sha: 8e00abcabf13c8b57975eb76952d01909b45ce34
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-02T00:18:38+07:00
+Commit content: HW05: Update performance execution commit log
+------------------------------------------------------------------------
 commit sha: 2ccdbb717fa729e7751f1b8830a8678cce96084d
 Author: BDCALM <ngduong5124@gmail.com>
 Date:   2026-12-02T00:18:38+07:00
