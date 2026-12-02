@@ -57,10 +57,10 @@
 
 ## Giai đoạn 4: Task 2 — Phân tích Log bằng AI & Săn lỗi Suy diễn sai (10 điểm)
 
-* [ ] **T26:** Cung cấp các file `.jtl` gốc của Luồng 4 cho AI để phân tích kết quả hiệu năng từng endpoint (`FR-02`, `FR-12`, `FR-13`, `FR-15`, `FR-18`) và đề xuất các ngưỡng (thresholds).
-* [ ] **T27:** Thực hiện **Misinterpretation Hunt**: kiểm tra chéo phân tích của AI với file `.jtl` thô, chỉ ra từng điểm AI đọc sai/hiểu nhầm chỉ số (ví dụ: nhầm lẫn lỗi `401/403` do lockout với lỗi server `500`, tính sai `p95`/throughput...) và trích dẫn giá trị chính xác từ log gốc để phản biện.
-* [ ] **T28:** Yêu cầu AI đề xuất các giải pháp tối ưu hóa cho các API Admin (ví dụ: đánh index cho bảng Orders/Products để tăng tốc Dashboard `FR-13`, connection pool, SQLite WAL...) và phân loại từng đề xuất là **Feasible (Khả thi)** hay **Hallucinated (Ảo giác)** kèm lập luận kỹ thuật dựa trên kiến trúc thật của `eshop-sut`.
-* [ ] **T29:** Tạo Git commit cho phần kết quả phân tích và phản biện AI.
+* [x] **T26:** Cung cấp các file `.jtl` gốc của Luồng 4 cho AI để phân tích kết quả hiệu năng từng endpoint (`FR-02`, `FR-12`, `FR-13`, `FR-15`, `FR-18`) và đề xuất các ngưỡng (thresholds).
+* [x] **T27:** Thực hiện **Misinterpretation Hunt**: kiểm tra chéo phân tích của AI với file `.jtl` thô, chỉ ra từng điểm AI đọc sai/hiểu nhầm chỉ số (ví dụ: nhầm lẫn lỗi `401/403` do lockout với lỗi server `500`, tính sai `p95`/throughput...) và trích dẫn giá trị chính xác từ log gốc để phản biện.
+* [x] **T28:** Yêu cầu AI đề xuất các giải pháp tối ưu hóa cho các API Admin (ví dụ: đánh index cho bảng Orders/Products để tăng tốc Dashboard `FR-13`, connection pool, SQLite WAL...) và phân loại từng đề xuất là **Feasible (Khả thi)** hay **Hallucinated (Ảo giác)** kèm lập luận kỹ thuật dựa trên kiến trúc thật của `eshop-sut`.
+* [x] **T29:** Tạo Git commit cho phần kết quả phân tích và phản biện AI.
 
 ---
 
@@ -74,12 +74,12 @@
 
 ## Giai đoạn 6: Hoàn thiện Tài liệu, Kiểm tra Chéo & Nộp bài (Trước 22:00 – 01/11)
 
-* [ ] **T33:** Hoàn thiện **Báo cáo chính (Main Report)** bao gồm đầy đủ nội dung Task 1 (Luồng 4 Pool C), Task 2 và Task 3; xuất ra cả 2 định dạng **Markdown (`.md`)** và **PDF (`.pdf`)**.
-* [ ] **T34:** Viết đoạn **AI Critique** dài từ **200–300 từ** trả lời đầy đủ 3 câu hỏi quy định của đề bài.
+* [x] **T33:** Hoàn thiện **Báo cáo chính (Main Report)** bao gồm đầy đủ nội dung Task 1 (Luồng 4 Pool C), Task 2 và Task 3; xuất ra cả 2 định dạng **Markdown (`.md`)** và **PDF (`.pdf`)**.
+* [x] **T34:** Viết đoạn **AI Critique** dài từ **200–300 từ** trả lời đầy đủ 3 câu hỏi quy định của đề bài.
 * [ ] **T35:** Hoàn thiện **AI Audit Report** (lời tuyên bố dùng AI + nhật ký đầy đủ các tương tác + AI Critique) và xuất ra cả 2 định dạng **Markdown (`.md`)** và **PDF (`.pdf`)**.
-* [ ] **T36:** Hoàn thiện file `README.md` gồm: bảng tự chấm điểm (mục 15), tóm tắt các kịch bản đã chạy, nhóm endpoint Pool C đã phủ, ngưỡng endurance kèm số liệu, số bug/vấn đề hiệu năng, link GitHub repo và đầy đủ các link video YouTube.
-* [ ] **T37:** Xuất toàn bộ lịch sử commit ra file văn bản (`git log --stat > docs/git-commit-log.txt`) và push toàn bộ mã nguồn, tài liệu lên **Public GitHub Repository**.
-* [ ] **T38:** Kiểm tra chéo toàn bộ điều kiện chống gian lận & quy định bắt buộc:
+* [x] **T36:** Hoàn thiện file `README.md` gồm: bảng tự chấm điểm (mục 15), tóm tắt các kịch bản đã chạy, nhóm endpoint Pool C đã phủ, ngưỡng endurance kèm số liệu, số bug/vấn đề hiệu năng, link GitHub repo và đầy đủ các link video YouTube.
+* [x] **T37:** Xuất toàn bộ lịch sử commit ra file văn bản (`git log --stat > docs/git-commit-log.txt`) và push toàn bộ mã nguồn, tài liệu lên **Public GitHub Repository**.
+* [x] **T38:** Kiểm tra chéo toàn bộ điều kiện chống gian lận & quy định bắt buộc:
   * Tên 3 file test plan khớp chuẩn `{StudentID}_{ScenarioType}_{YYYYMMDD}`.
   * Đính kèm đầy đủ 3 file `.jtl` gốc (không chỉ file tóm tắt) và 3 thư mục HTML report.
   * Video demo chính >= 6 phút, chế độ Unlisted, có giọng thuyết minh tiếng Việt, hiển thị tool test + resource monitor cùng khung hình.

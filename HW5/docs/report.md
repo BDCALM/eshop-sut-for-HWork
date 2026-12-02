@@ -11,7 +11,7 @@
 
 ## 1. Environment & Hardware Specification
 
-- **Hardware Screenshot:** `../evidence/hardware/`
+- **Hardware Screenshot:** [screenfetch](../evidence/hardware/hardware-info.png)
 - **Specs Table:**
 
 | Component | Specification |
@@ -28,16 +28,13 @@
 
 ## 2. Scope & End-to-End Workflow Selection
 
-| Endpoint Group | Selected Endpoints | Justification |
+| Endpoint group | Selected endpoints | Justification |
 | --- | --- | --- |
-| Auth-heavy | | |
-| Read-heavy | | |
-| Transactional | | |
+| Auth-heavy (FR-02, FR-12) | `POST /api/login`, `GET /api/users/me` (Endurance) | Validate the admin identity and compare login traffic with session reuse. |
+| Read-heavy (FR-13, FR-15, FR-18, supporting FR-19) | `GET /api/admin/orders`, `GET /api/products`, `GET /api/admin/users` | Exercise the joined order dashboard, catalog, and user overview. |
+| Transactional (FR-15, FR-18) | `POST /api/products`, `PUT /api/admin/orders/:id/status`, `POST /api/checkout` (Endurance fallback) | Measure product insertion and valid order transitions, with checkout providing additional orders after the CSV pool is exhausted. |
 
-- **CSV Data Files (`../test-plans/data/`):**
-  - `users.csv`
-  - `products.csv`
-  - `orders.csv`
+The Workflow 4 (Web Admin, Pool C) plans use [30 admin accounts](../test-plans/data/admins.csv), [50 product templates](../test-plans/data/admin_products.csv), and [5,000 single-use orders](../test-plans/data/admin_orders.csv). Start the local backend before running [the seed script](../scripts/seed-pool-c.js) because startup recreates the tables. See the [execution commands](../working-process/T18-23/scripts-test-load-spike-stress-endurance.md).
 
 ---
 
@@ -45,11 +42,14 @@
 
 ### 3.1 Scenario Parameters & Report Views
 
-| Scenario | Test Plan Filename | Virtual Users (Threads) | Ramp-up | Duration / Loops | Think Time | Listener / Report View (Unique) |
-| --- | --- | --- | --- | --- | --- | --- |
-| Load | `<StudentID>_Load_<YYYYMMDD>.jmx` | | | | | |
-| Stress | `<StudentID>_Stress_<YYYYMMDD>.jmx` | | | | | |
-| Spike | `<StudentID>_Spike_<YYYYMMDD>.jmx` | | | | | |
+| Scenario | k6 plan | Workload and think time | Distinct report view |
+| --- | --- | --- | --- |
+| Load | [Load JS](../test-plans/23120242_Load_20261130.js) | 15 s to 10 VUs, 45 s hold, 10 s ramp-down. Between groups: 1.5–2.5 s. | [Aggregate table](../results/html-reports/23120242_Load_20261130_summary.txt) with [HTML export](../results/html-reports/23120242_Load_20261130_dashboard.html). |
+| Stress | [Stress JS](../test-plans/23120242_Stress_20261130.js) | 20 s to 15, then 30 s each to 30, 60 and 90 VUs, 20 s hold, 10 s ramp-down. Between groups: 0.5–1 s. | [Time-series dashboard](../results/html-reports/23120242_Stress_20261130_dashboard.html) and [JSON summary](../results/html-reports/23120242_Stress_20261130_summary.json). |
+| Spike | [Spike JS](../test-plans/23120242_Spike_20261130.js) | 15 s at 5 VUs, 10 s to 100, 30 s hold, 15 s back to 5, 20 s recovery, 5 s ramp-down. Between groups: 0.2–0.5 s. | [Per-group latency and HTTP status detail](../results/html-reports/23120242_Spike_20261130_detail.html). |
+| Endurance | [Endurance JS](../test-plans/23120242_Endurance_20261130.js) | 30 s to 35 VUs, 10 min hold, 15 s ramp-down. Between groups: 1.5–2.5 s. | [Per-minute hold report](../results/html-reports/23120242_Endurance_20261130_report.html). |
+
+Load provides a moderate reference, Stress explores sustained contention, and Spike isolates sudden traffic and recovery. Endurance keeps the workload at 35 VUs and checks each cached session on subsequent iterations.
 
 ### 3.2 Human Review & Fixes (AI-Generated Test Plans)
 
@@ -65,31 +65,48 @@
 | Stress and Spike transitions | Three cycles over shared orders, followed by skips | Disjoint orders seeded in three valid states |
 | CSV parser | Remote HTTPS import | Local pinned PapaParse module |
 
-The 5,000 records divide into 1,667 pending, 1,667 confirmed and 1,666 shipping orders. Reset restores each original state. One-iteration smoke runs passed all 12 checks per plan against an isolated backend. Full-load capacity and the number of iterations remain to be measured.
+The 5,000 records divide into 1,667 pending, 1,667 confirmed and 1,666 shipping orders. Reset restores each original state. One-iteration smoke runs passed all 12 checks per plan against an isolated backend. The final execution results follow below.
 
-### 3.3 Execution Results & Resource Monitoring
+### 3.3 Execution results and resource monitoring
 
-- **Account Lockout Reset Procedure (if triggered):**
-- **Load Test:** Raw `.jtl` (`../results/raw-logs/`), HTML report (`../results/html-reports/`), Screenshot (`../evidence/monitoring/`)
-- **Stress Test:** Raw `.jtl` (`../results/raw-logs/`), HTML report (`../results/html-reports/`), Screenshot (`../evidence/monitoring/`)
-- **Spike Test:** Raw `.jtl` (`../results/raw-logs/`), HTML report (`../results/html-reports/`), Screenshot (`../evidence/monitoring/`)
+| Scenario | Requests | RPS | p95 (ms) | HTTP failures | Original k6 output | Evidence |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| Load | 894 | 12.295 | 24.067 | 0 | [NDJSON](../results/raw-logs/23120242_Load_20261130.json) | [Screenshot](../evidence/monitoring/Task1-LoadTest.png) |
+| Stress | 12,498 | 88.441 | 907.340 | 0 | [NDJSON](../results/raw-logs/23120242_Stress_20261130.json) | [Screenshot](../evidence/monitoring/Task1-StressTest.png) |
+| Spike | 9,624 | 100.496 | 788.184 | 0 | [NDJSON](../results/raw-logs/23120242_Spike_20261130.json) | [Spike](../evidence/monitoring/Task1-SpikeTest-Spike.png) and [recovery](../evidence/monitoring/Task1-SpikeTest-Recovery.png) |
+| Endurance | 32,303 | 49.850 | 34.486 | 0 | [CSV](../results/raw-logs/23120242_Endurance_20261130.csv) | [Run and four screenshots](../working-process/T18-23/endurance-test.md) |
+
+RPS uses the first-to-last request timestamp span. The [ground-truth tables](../results/ground-truth-metrics.md) include all endpoint and status counts. The four recorded commands exited with code 0. The deliverables retain the native k6 formats. The assignment allows k6 but lists `.jtl` in the submission checklist, so acceptance of NDJSON and CSV as the native equivalents still needs confirmation.
+
+**Reset procedure.** Run `node HW5/scripts/reset-pool-c.js` after a scenario and check its exit status before continuing. This clears the 30 test admins' lockout state, restores the 5,000 original order states, and deletes tagged fixtures created during the run. The recorded resets removed 149 products after [Load](../working-process/T18-23/load-test-logs.md), 2,083 after [Stress](../working-process/T18-23/stress-test-logs.md), 1,604 after [Spike](../working-process/T18-23/spike-test-logs.md), and 5,329 products plus 329 fallback orders after [Endurance](../working-process/T18-23/endurance-test.md). If the reset reports missing fixtures after a backend restart, reseed before rerunning.
 
 ### 3.4 Endurance / Soak Test Threshold
 
-- **Test Duration:** 10–15 minutes
-- **Maximum Stable RPS:**
-- **Memory / CPU Ceiling:**
-- **Observations:**
+The 35-VU, 10-minute hold sustained **50.83–55.15 RPS per minute**. Minute-level p95 ranged from **28.41–45.43 ms**, with zero HTTP failures. The full test, including ramp phases, logged **32,303 requests**, **5,329 completed iterations**, and **64,606 passing checks**. The final minute included a change in workload from checkout fallback after the 5,000 seeded orders were consumed. This is the highest observed hold-minute rate at the tested profile. A saturation threshold would require further load levels. See the [per-minute report](../results/html-reports/23120242_Endurance_20261130_report.md).
 
-### 3.5 Issues & Bugs Logged
+| Screenshot time | Backend CPU | Backend memory |
+| --- | ---: | ---: |
+| 00:07.2, ramp-up | 0.3% | 119.34 MB |
+| 07:02.3, hold | 1.8% | 146.58 MB |
+| 10:21.7, hold | 1.5% | 152.50 MB |
+| 10:43.5, ramp-down | 1.6% | 169.86 MB |
 
-- Links and screenshots in `../evidence/issues/`.
+These are snapshots of PID 77449, as displayed by the Resources process monitor. The highest sampled CPU was **1.8%** and memory was **169.86 MB**. Four snapshots cannot establish process-wide peaks, a resource ceiling, or a memory leak.
+
+### 3.5 Issues and performance findings
+
+- **One code-level correctness issue:** the order status PUT ignores the SQLite update callback error and can report success without verifying the update. Source inspection confirms the missing error handling. The successful runs do not show an observed lost write.
+- **One measured performance issue:** the same endpoint had the highest p95 under Stress (**1,225.508 ms**) and Spike (**1,019.503 ms**). The component responsible for the delay remains unmeasured.
+- No issue URL or screenshot is present in [the local issue evidence directory](../evidence/issues/). These are report findings. The number of submitted GitHub issues is unverified.
 
 ---
 
 ## 4. Task 2 — AI Analysis & Misinterpretation Hunt
 
 ### 4.1 AI Raw Analysis Summary
+
+[The initial AI analysis](ai-raw-analysis.md) proposes endpoint-specific p95 and error-rate gates from the four raw exports. All **55,319** measured requests returned HTTP 200, but timing differed substantially by profile. The [150-point sample](../results/raw-logs/sampled_raw_traces.ndjson) gives trace examples from peak windows. Full-run distributions and status counts come from [the raw-log parser](../scripts/parse-k6-logs.py) and [its output](../results/ground-truth-metrics.md). The [AI Audit Report](ai-audit-report.md) contains the usage declaration and the 200–300-word critique.
+
 
 ### 4.2 T27 — Misinterpretation Hunt
 
