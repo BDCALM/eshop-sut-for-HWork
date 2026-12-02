@@ -1,3 +1,13 @@
+commit sha: 502b41c5ab36d33342b080c8e5e5cedeb79adc66
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-02T12:20:03+07:00
+Commit content: HW05 [T27–T29]: Audit performance analysis and optimizations
+------------------------------------------------------------------------
+commit sha: 1dd93877f56458c78927441e2f1d0b8e7a69d521
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-02T12:11:16+07:00
+Commit content: HW05: Update raw analysis commit log
+------------------------------------------------------------------------
 commit sha: 1f236effb6863b89b124e258702d571e090d9ef7
 Author: BDCALM <ngduong5124@gmail.com>
 Date:   2026-12-02T12:11:16+07:00
