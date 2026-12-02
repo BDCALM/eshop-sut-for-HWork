@@ -1,3 +1,14 @@
+commit sha: a67f3f3ea257a0e1c404eda1875026127c79a3bd
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-02T12:24:10+07:00
+Commit content: HW05 [T30–T32]: Propose continuous Pool C performance testing
+Document path-based triggering, three k6 execution tiers, isolated SQLite fixtures, and static and rolling latency gates. Add the reference workflow, pipeline flowchart, and trade-off analysis.
+------------------------------------------------------------------------
+commit sha: e3a0dbd20848b15ed6a9c745ac0f3010fad71e36
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-02T12:20:03+07:00
+Commit content: HW05 [T29]: Update performance audit commit log
+------------------------------------------------------------------------
 commit sha: 502b41c5ab36d33342b080c8e5e5cedeb79adc66
 Author: BDCALM <ngduong5124@gmail.com>
 Date:   2026-12-02T12:20:03+07:00
@@ -547,21 +558,27 @@ commit sha: a79cad824bbeeff634c2f42025e05e9de0b90734
 Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
 Date:   2026-10-19T14:30:49Z
 Commit content: docs(fr05): record testing commit history
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
 ------------------------------------------------------------------------
 commit sha: 55e80af2acb28ebae58ce6d1caa5181430c5349a
 Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
 Date:   2026-10-19T14:30:29Z
 Commit content: test(fr05): design and execute product search cases
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
 ------------------------------------------------------------------------
 commit sha: 57c86ee3f34f1736c3787e542f64f2adc5ba26bf
 Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
 Date:   2026-10-19T14:30:24Z
 Commit content: test(fr05): complete boundary value analysis
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
 ------------------------------------------------------------------------
 commit sha: d7dd985b3dc5b7887573f44148c9c100a24482bf
 Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
 Date:   2026-10-19T07:27:35Z
 Commit content: chore: ignore and untrack installed dependencies
+Keep local node_modules available for Codespaces while preventing dependency artifacts from being committed.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
 ------------------------------------------------------------------------
 commit sha: bf80a2626956c65e1467979d20bd9d91ee7c6235
 Author: HarryNguyen <153167571+BDCALM@users.noreply.github.com>
