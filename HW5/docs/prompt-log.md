@@ -1,5 +1,26 @@
 Vital rule: write the latest log/interaction at the first lines of the file
 
+### Interaction #18
+- **AI Tool:** Codex (Model: GPT-6.2-Sol)
+- **Date & Time:** 2026-12-02 12:11:16
+- **Prompt:**
+  > Execute Task T26 & prepare ground-truth data for Task T27:
+  >
+  > 1. **Build Ground-Truth Raw Log Parser (`HW5/scripts/parse-k6-logs.py`):**
+  >    - Write a Python script to stream-parse the large raw log files in `HW5/results/raw-logs/`:
+  >      - `23120242_Load_20261130.json` (k6 NDJSON)
+  >      - `23120242_Stress_20261130.json` (k6 NDJSON)
+  >      - `23120242_Spike_20261130.json` (k6 NDJSON)
+  >      - `23120242_Endurance_20261130.csv` (k6 CSV)
+  >    - Extract exact per-endpoint metrics grouped by `name` tag (`POST /api/login`, `GET /api/users/me`, `GET /api/admin/users`, `GET /api/products`, `GET /api/admin/orders`, `POST /api/products`, `PUT /api/admin/orders/:id/status`): total requests, RPS, `min`, `avg`, `med`, `p(90)`, `p(95)`, `max` latency (ms), and exact HTTP status code counts (`200`, `400`, `401`, `403`, `500`, etc.).
+  >    - Also extract a compact sample file `HW5/results/raw-logs/sampled_raw_traces.ndjson` containing 150 raw `Point` records (from peak load and non-200 error responses) so raw log evidence can be inspected without context overflow.
+  >    - Run `python3 HW5/scripts/parse-k6-logs.py` and save the exact output to `HW5/results/ground-truth-metrics.md`.
+  >
+  > 2. **Perform Initial AI Performance Analysis & Optimization Proposals (T26 & T28):**
+  >    - Based on the summary reports and `sampled_raw_traces.ndjson`, write an initial AI performance analysis per endpoint (`FR-02`, `FR-12`, `FR-13`, `FR-15`, `FR-18`), propose concrete `p(95)` and error-rate thresholds, and list 5–6 backend optimization recommendations in `HW5/docs/ai-raw-analysis.md`.
+- **AI Output:** Parsed 55,319 HTTP requests, generated the ground-truth metrics and 150 peak-window trace points, and documented per-endpoint thresholds and six optimization candidates. All four current exports contained only HTTP 200 responses.
+---
+
 ### Interaction #17
 - **AI Tool:** Codex (Model: GPT-6.2-Sol)
 - **Date & Time:** 2026-12-02 00:18:32
