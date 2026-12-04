@@ -1,0 +1,7 @@
+commit 1450aceb00f7781b90b45d3ea01cd6049d876fc5
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-04T17:14:01+07:00
+
+    chore(hw06): scaffold HW06 submission directory structure
+
+    Create the HW06 submission placeholders for later coursework.
