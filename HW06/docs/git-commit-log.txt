@@ -5,3 +5,10 @@ Date:   2026-12-04T17:14:01+07:00
     chore(hw06): scaffold HW06 submission directory structure
 
     Create the HW06 submission placeholders for later coursework.
+commit a1f2b6e575216c385f1b5c0d403a4294da56e89a
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-04T20:34:12+07:00
+
+    docs(hw06): switch selected API scope to checkout
+
+    Align HW06 artifacts with the selected checkout API.

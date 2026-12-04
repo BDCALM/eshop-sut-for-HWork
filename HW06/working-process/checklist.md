@@ -19,7 +19,7 @@
 * [x] **T03:** Cập nhật `/HW06/skills/SKILLS.md` với chi tiết 3 API đã chốt và duy trì ghi nhật ký AI vào `HW06/docs/prompt-log.md` (*Tên AI tool, Ngày giờ UTC+7, Prompt, Output*) sau mỗi lượt tương tác.
 * [x] **T04:** Khởi động backend EShop tại `http://localhost:3000` (`cd backend && node server.js`), khảo sát mã nguồn thực tế của 3 API trong `backend/server.js` và `backend/database.js`.
 * [x] **T05:** Cài đặt và kiểm tra **Postman**, **Newman** (`newman` + `newman-reporter-htmlextra`), và **Python 3** (xử lý log & xuất `.xlsx`).
-* [ ] **T06:** Viết script khôi phục dữ liệu nền sạch (`HW06/scripts/reset_db.sh` hoặc `.py`) đảm bảo trạng thái SQLite đồng nhất trước và sau mỗi đợt chạy Newman.
+* [x] **T06:** Viết script khôi phục dữ liệu nền sạch (`HW06/scripts/reset_db.sh` hoặc `.py`) đảm bảo trạng thái SQLite đồng nhất trước và sau mỗi đợt chạy Newman.
 * [ ] **T07:** Tạo Git commit cho bước khởi tạo cấu trúc, cập nhật `SKILLS.md` và script reset DB; cập nhật `HW06/docs/git-commit-log.txt`.
 
 ---
