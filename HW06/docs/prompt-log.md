@@ -1,3 +1,9 @@
+## 2026-12-04T20:20:33+07:00 — Atomic Step 2
+
+- Tool: Codex
+- Prompt: Replace API 2 FR-09 coupon scope with FR-08 checkout and align HW06 references.
+- Output: Updated the skill, report templates, audit scope and working checklist; renamed the API 2 placeholder.
+
 ## 2026-12-04T17:13:48+07:00 — Atomic Step 1
 
 - Tool (& Model used): Codex - GPT 6.1 Terra

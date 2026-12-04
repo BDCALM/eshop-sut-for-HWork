@@ -4,7 +4,7 @@
 * **Sinh viên:** Nguyễn Văn Bình Dương — MSSV: `23120242` — Lớp: `CQ2023/3`
 * **Tổ hợp 3 API đã chọn (Không trùng lặp trong nhóm):**
   * **API 1 — Pool A (`FR-04` — Quản lý hồ sơ cá nhân):** `PUT /api/users/me`
-  * **API 2 — Pool B (`FR-09` — Áp dụng mã giảm giá):** `POST /api/apply-coupon`
+  * **API 2 — Pool B (`FR-08` — Thanh toán):** `POST /api/checkout`
   * **API 3 — Pool C (`FR-18` & `FR-10` — Quản lý đơn hàng Admin):** `PUT /api/admin/orders/:id/status`
 * **Deadline nộp bài Moodle:** *Theo link nộp bài trên Moodle (Không chấp nhận nộp trễ; thiếu bất kỳ tài liệu bắt buộc nào sẽ bị 0 điểm)*
 * **Định dạng file nộp:** `23120242_HW06_AI_API_<SelfAssessedGrade>.zip`
@@ -14,11 +14,11 @@
 
 ## Giai đoạn 1: Khởi tạo Môi trường, Repository & Cơ sở dữ liệu Nền (Setup)
 
-* [x] **T01:** Chốt tổ hợp 3 API (`FR-04`, `FR-09`, `FR-18`) với các thành viên trong nhóm để đảm bảo không bị trùng lặp.
+* [x] **T01:** Chốt tổ hợp 3 API (`FR-04`, `FR-08`, `FR-18`) với các thành viên trong nhóm để đảm bảo không bị trùng lặp.
 * [x] **T02:** Khởi tạo cấu trúc thư mục `HW06/` (`docs/`, `test-cases/`, `postman/data/`, `scripts/`, `reports/`, `skills/`, `evidence/`) và `.github/workflows/api-tests.yml` trên **Public GitHub Repository** (đã bật **GitHub Issues**).
 * [x] **T03:** Cập nhật `/HW06/skills/SKILLS.md` với chi tiết 3 API đã chốt và duy trì ghi nhật ký AI vào `HW06/docs/prompt-log.md` (*Tên AI tool, Ngày giờ UTC+7, Prompt, Output*) sau mỗi lượt tương tác.
 * [x] **T04:** Khởi động backend EShop tại `http://localhost:3000` (`cd backend && node server.js`), khảo sát mã nguồn thực tế của 3 API trong `backend/server.js` và `backend/database.js`.
-* [ ] **T05:** Cài đặt và kiểm tra **Postman**, **Newman** (`newman` + `newman-reporter-htmlextra`), và **Python 3** (xử lý log & xuất `.xlsx`).
+* [x] **T05:** Cài đặt và kiểm tra **Postman**, **Newman** (`newman` + `newman-reporter-htmlextra`), và **Python 3** (xử lý log & xuất `.xlsx`).
 * [ ] **T06:** Viết script khôi phục dữ liệu nền sạch (`HW06/scripts/reset_db.sh` hoặc `.py`) đảm bảo trạng thái SQLite đồng nhất trước và sau mỗi đợt chạy Newman.
 * [ ] **T07:** Tạo Git commit cho bước khởi tạo cấu trúc, cập nhật `SKILLS.md` và script reset DB; cập nhật `HW06/docs/git-commit-log.txt`.
 
@@ -43,11 +43,11 @@
 
 ---
 
-## Giai đoạn 4: Pipeline API 2 — Pool B: `POST /api/apply-coupon` (`FR-09`) (30 điểm)
+## Giai đoạn 4: Pipeline API 2 — Pool B: `POST /api/checkout` (`FR-08`) (30 điểm)
 
-* [ ] **T17 (Generate with AI):** Dẫn dắt AI từng bước sinh **$\ge 35$ test case** cho `POST /api/apply-coupon` (bao phủ 5 điều kiện `C1`–`C5`: tồn tại/`is_active`, hết hạn `EXPIRED`, biên `total_amount` quanh `min_order_amount`, JWT `SEC-02`, `max_uses_per_user`, công thức `percent` & `fixed`). Tạo Git commit.
+* [ ] **T17 (Generate with AI):** Dẫn dắt AI từng bước sinh **$\ge 35$ test case** cho `POST /api/checkout` (bao phủ `total_amount`, `shipping_address`, JWT `SEC-02`, tính lại tổng từ giỏ hàng, từ chối giỏ trống và xóa giỏ sau thanh toán). Tạo Git commit.
 * [ ] **T18 (Human Audit):** Tự rà soát và gắn nhãn `VALID` / `INVALID` / `INCOMPLETE` kèm lập luận cho từng test case của API 2, sửa các ca sai/thiếu. Tạo Git commit.
-* [ ] **T19 (Extend):** Tự viết thêm **$\ge 5$ test case** mà AI bỏ sót (IDOR `user_id` lệch token, `discount_value > total_amount` gây `final_amount` âm, SQLi `code`...) kèm giải thích. Tạo Git commit.
+* [ ] **T19 (Extend):** Tự viết thêm **$\ge 5$ test case** mà AI bỏ sót (dựa trên các thiếu sót được sinh viên phát hiện khi kiểm toán) kèm giải thích. Tạo Git commit.
 * [ ] **T20 (Execute & Bug Triage):** Cập nhật Postman Collection & file DDT cho API 2, chạy Newman với `X-Student-Id: 23120242`, đối chiếu lỗi thực tế trong `backend/server.js` và tạo **GitHub Issues** kèm ảnh chụp. Tạo Git commit.
 
 ---

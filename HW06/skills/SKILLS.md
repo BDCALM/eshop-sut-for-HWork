@@ -54,9 +54,9 @@
 ### Scope:  
 **API 1 — Pool A (FR-04: Update Personal Profile):** `PUT /api/users/me` — validate `name`, `shipping_address`, `phone` format (starts with `0`, 10–11 digits), `email` immutability, JWT authentication (SEC-02), and block `role: "admin"` mass-assignment (SEC-06).
 
-**API 2 — Pool B (FR-09: Apply Coupon):** `POST /api/apply-coupon` — validate all 5 conditions C1–C5 (coupon exists & `is_active = 1`, not past `expired_at`, `total_amount >= min_order_amount`, valid JWT, usage count `< max_uses_per_user`) and the `discount_amount` / `final_amount` calculation formulas for both `percent` and `fixed` types.
+**API 2 — Pool B (FR-08: Checkout):** `POST /api/checkout` — validate `total_amount` and `shipping_address`, valid JWT authentication (SEC-02), backend recalculation from `userCarts` rather than trusting the client-supplied `total_amount`, rejection of an empty cart, and cart clearing after successful checkout.
 
-**API 3 — Pool C (FR-18 & FR-10: Admin Order Status Update):** `PUT /api/admin/orders/:id/status` — verify the state transition flow `pending` $\rightarrow$ `confirmed` $\rightarrow$ `shipping` $\rightarrow$ `delivered`, cancellation rules (`canceled`), blocking transitions from terminal states (`delivered`, `canceled`), and `role === 'admin'` authorization (SEC-03).  
+**API 3 — Pool C (FR-18 & FR-10: Admin Order Status Update):** `PUT /api/admin/orders/:id/status` — verify the state transition flow `pending` $\rightarrow$ `confirmed` $\rightarrow$ `shipping` $\rightarrow$ `delivered`, cancellation from `pending` or `confirmed` (`canceled`), blocking transitions from terminal states (`delivered`, `canceled`), and `role === 'admin'` authorization (SEC-03).
 
 ### Step A: Spec Extraction & Domain Partitioning
 1. Extract HTTP Method, Endpoint, Auth requirements, Request Headers/Params/Body, and Response Contract from `api_specification.md` + `README.md` (`FR-01`–`FR-19`, `SEC-01`–`SEC-07`).
@@ -69,7 +69,7 @@
 4. **🛑 Gate A:** Present the Equivalence Partitioning table and stop for student review.
 
 ### Step B: Boundary Value Analysis (BVA), State Transitions & Security Matrix
-1. **3-Value BVA (One-Variable-at-a-Time):** For every ordered numeric/length/date boundary, generate `LB - 1`, `LB`, `LB + 1`, `UB - 1`, `UB`, `UB + 1` while holding all other parameters at valid nominal values (e.g., `price = -1, 0, 1`; `name.length = 254, 255, 256`; `total_amount` around `min_order_amount`).
+1. **3-Value BVA (One-Variable-at-a-Time):** For every ordered numeric/length/date boundary, generate `LB - 1`, `LB`, `LB + 1`, `UB - 1`, `UB`, `UB + 1` while holding all other parameters at valid nominal values (e.g., `price = -1, 0, 1`; `name.length = 254, 255, 256`; `phone` length around 10 and 11 digits).
 2. **State Transitions (`FR-10` & Lifecycle):** Cover valid transitions (`pending -> confirmed -> shipping -> delivered`, cancel from `pending`/`confirmed`) and invalid transitions (state skipping, backward moves, mutating terminal `delivered`/`canceled`, user canceling `shipping`).
 3. **Security Vectors (`SEC-01`–`SEC-07`):**
    - `SEC-02`: Missing, malformed, or tampered JWT.
@@ -101,7 +101,7 @@
 3. **Four Distinct API Assertion Patterns (`pm.test`):**
 * *Pattern 1 (Status & Transport):* Exact status code & `Content-Type` header.
 * *Pattern 2 (Schema & Contract):* Required keys, exact JS types, no leaked `password`.
-* *Pattern 3 (Business & State Invariant):* Verify exact calculations (`discount_amount`, `final_amount`) and state persistence via follow-up `GET` verification (never trust HTTP `200` alone without checking persistence).
+* *Pattern 3 (Business & State Invariant):* Verify checkout totals recalculated from the cart, cart clearing, and state persistence via follow-up `GET` verification (never trust HTTP `200` alone without checking persistence).
 * *Pattern 4 (Security Boundary):* Verify `401`/`403` enforcement and non-execution of injected payloads.
 
 

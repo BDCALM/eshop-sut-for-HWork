@@ -109,7 +109,7 @@ ________________________________________________________________________________
 
 **Student:** Nguyễn Văn Bình Dương (23120242)
 
-**Scope:** EShop API testing — FR-04, FR-09, FR-18
+**Scope:** EShop API testing — FR-04, FR-08, FR-18
 
 ## 1. AI Usage Declaration
 

@@ -23,7 +23,7 @@
 | STT | Phân hệ (Pool) | Yêu cầu chức năng | Endpoint | Mục tiêu kiểm thử trọng tâm |
 | :--- | :--- | :--- | :--- | :--- |
 | 1 | **Pool A** | `FR-04` (Quản lý hồ sơ cá nhân) | `PUT /api/users/me` | Phân vùng dữ liệu `name`, `phone` (`0\d{9,10}`), `shipping_address`, bất biến `email`, xác thực JWT (`SEC-02`), chống leo thang quyền `role` (`SEC-06`) |
-| 2 | **Pool B** | `FR-09` (Áp dụng mã giảm giá) | `POST /api/apply-coupon` | Đầy đủ 5 điều kiện `C1`–`C5`, giá trị biên `min_order_amount`, công thức tính `percent`/`fixed`, giới hạn lượt dùng/user |
+| 2 | **Pool B** | `FR-08` (Thanh toán) | `POST /api/checkout` | JWT (`SEC-02`), tổng tiền tính lại từ giỏ hàng, từ chối giỏ trống và xóa giỏ sau thanh toán |
 | 3 | **Pool C** | `FR-18` & `FR-10` (Quản lý đơn hàng Admin) | `PUT /api/admin/orders/:id/status` | Máy trạng thái `pending` $\rightarrow$ `confirmed` $\rightarrow$ `shipping` $\rightarrow$ `delivered`, quy tắc hủy `canceled`, phân quyền Admin (`SEC-03`) |
 
 ---
@@ -49,16 +49,16 @@
 
 ---
 
-### 2.2 API 2 — Pool B: `POST /api/apply-coupon` (`FR-09`)
+### 2.2 API 2 — Pool B: `POST /api/checkout` (`FR-08`)
 
 1. **Sinh Test Case bằng AI ($\ge 35$ cases):**
-   * *Tổng số test case AI sinh ra:* `___` cases (chi tiết tại `HW06/test-cases/api2-fr09-apply-coupon.md`).
+   * *Tổng số test case AI sinh ra:* `___` cases (chi tiết tại `HW06/test-cases/api2-fr08-checkout.md`).
 2. **Kiểm Toán Thủ Công (Human Audit):**
    * Kết quả phân loại: **VALID:** `___` | **INVALID:** `___` | **INCOMPLETE:** `___`.
-   * *Các điểm sai/thiếu tiêu biểu đã hiệu chỉnh:* *(Nêu rõ các ca AI tính sai công thức `percent`/`fixed`, bỏ sót biên `total_amount == min_order_amount`, hoặc sai điều kiện `C1`–`C5`)*.
+   * *Các điểm sai/thiếu tiêu biểu đã hiệu chỉnh:* *(Ghi nhận các điểm sai hoặc thiếu sau khi sinh viên kiểm toán bộ test checkout)*.
 3. **Mở Rộng Thủ Công (Extend — $\ge 5$ cases):**
-   * Đã bổ sung `___` test case thủ công (`TC-FR09-EXT-01` đến `TC-FR09-EXT-05`).
-   * *Lý do AI bỏ sót:* *(Ví dụ: trường hợp IDOR truyền `user_id` khác với chủ sở hữu JWT token, hoặc mã giảm giá cố định lớn hơn tổng giá trị đơn hàng)*.
+   * Đã bổ sung `___` test case thủ công (`TC-FR08-EXT-01` đến `TC-FR08-EXT-05`).
+   * *Lý do AI bỏ sót:* *(Sinh viên giải thích nguyên nhân AI bỏ sót các trường hợp đã bổ sung)*.
 4. **Thực Thi & Bằng Chứng (Execute):**
    * Kết quả: **Executed:** `___` | **Passed:** `___` | **Failed:** `___`.
 5. **Lỗi Phát Hiện Được (Bugs):**
@@ -85,7 +85,7 @@
 
 ## 3. Các Tính Năng Postman & Newman Đã Sử Dụng
 
-1. **Collections & Folders:** Tổ chức theo 3 phân hệ (`API 1 - FR-04`, `API 2 - FR-09`, `API 3 - FR-18`) kèm thư mục Setup lấy JWT token tự động.
+1. **Collections & Folders:** Tổ chức theo 3 phân hệ (`API 1 - FR-04`, `API 2 - FR-08`, `API 3 - FR-18`) kèm thư mục Setup lấy JWT token tự động.
 2. **Environments & Collection Variables:** Quản lý `baseUrl`, `studentId` (`23120242`), `userToken`, `adminToken`, `targetOrderId` linh hoạt giữa môi trường local và CI.
 3. **Collection-level Pre-request Script:** Tự động chèn header `X-Student-Id: 23120242` vào 100% request và xuất log ra Postman Console.
 4. **Test Assertion Scripts (`pm.test`):** Kiểm tra đa tầng gồm HTTP status code, `Content-Type`, JSON Schema/kiểu dữ liệu, bất biến nghiệp vụ và ranh giới bảo mật.

@@ -12,7 +12,7 @@
 | Bug ID | Tiêu đề lỗi | API liên quan | Tham chiếu Spec | Mức độ (Severity) | AI có phát hiện? | Link GitHub Issue |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **BUG-01** | *(Tên lỗi ngắn gọn)* | `PUT /api/users/me` | `FR-04`, `SEC-06` | Critical / High / Medium | Không (Con người phát hiện) | `#1` |
-| **BUG-02** | *(Tên lỗi ngắn gọn)* | `POST /api/apply-coupon` | `FR-09` (`C1`–`C5`) | High / Medium | Có / Không | `#2` |
+| **BUG-02** | *(Tên lỗi ngắn gọn)* | `POST /api/checkout` | `FR-08`, `SEC-02` | High / Medium | Có / Không | `#2` |
 | **BUG-03** | *(Tên lỗi ngắn gọn)* | `PUT /api/admin/orders/:id/status` | `FR-18`, `FR-10`, `SEC-03` | Critical / High | Không (Con người phát hiện) | `#3` |
 
 ---
