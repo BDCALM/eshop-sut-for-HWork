@@ -12,3 +12,11 @@ Date:   2026-12-04T20:34:12+07:00
     docs(hw06): switch selected API scope to checkout
 
     Align HW06 artifacts with the selected checkout API.
+
+commit 29d638c399972495153fc68d848ac18e8fb43ac7
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-04T20:34:35+07:00
+
+    feat(hw06): add repeatable database reset script
+
+    Restore a validated seed baseline for repeatable API testing.
