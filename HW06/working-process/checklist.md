@@ -26,11 +26,11 @@
 
 ## Giai đoạn 2: Thiết kế & Demo Agent Skill — AI Test Generator (G9.5 — 10 điểm)
 
-* [ ] **T08:** Thiết kế kiến trúc **AI-driven API Test Generator** (đầu vào: `api_specification.md` + `README.md` $\rightarrow$ đầu ra: ma trận test case phân vùng/biên/trạng thái/bảo mật & script Postman).
-* [ ] **T09:** Tự tay vẽ sơ đồ kiến trúc (**Self-drawn Diagram**, không dùng AI vẽ) bằng draw.io / Excalidraw và xuất ảnh lưu vào `HW06/evidence/diagrams/`.
-* [ ] **T10:** Viết mã giả (**Pseudocode**) mô tả thuật toán sinh test case tự động lưu tại `HW06/skills/test_generator_pseudocode.py`.
+* [x] **T08:** Thiết kế kiến trúc **AI-driven API Test Generator** (đầu vào: `api_specification.md` + `README.md` $\rightarrow$ đầu ra: ma trận test case phân vùng/biên/trạng thái/bảo mật & script Postman).
+* [x] **T09:** Tự tay vẽ sơ đồ kiến trúc (**Self-drawn Diagram**, không dùng AI vẽ) bằng draw.io / Excalidraw/ ... và xuất ảnh lưu vào `HW06/evidence/diagrams/`.
+* [x] **T10:** Viết mã giả (**Pseudocode**) mô tả thuật toán sinh test case tự động lưu tại `HW06/skills/test_generator_pseudocode.py`.
 * [ ] **T11:** Chạy thử nghiệm Skill trên trọn vẹn 1 API và quay **video demo** (khuyến khích) đăng lên YouTube chế độ Unlisted, lưu lại link.
-* [ ] **T12:** Tạo Git commit cho sơ đồ, pseudocode và tài liệu Agent Skill; cập nhật `HW06/docs/git-commit-log.txt`.
+* [x] **T12:** Tạo Git commit cho sơ đồ, pseudocode và tài liệu Agent Skill; cập nhật `HW06/docs/git-commit-log.txt`.
 
 ---
 
@@ -78,7 +78,7 @@
 ---
 
 ## Giai đoạn 7: Kiểm tra Chéo Anti-Cheat & Đóng gói Nộp bài
-
+* [ ] **T11:** Chạy thử nghiệm Skill trên trọn vẹn 1 API và quay **video demo** (khuyến khích) đăng lên YouTube chế độ Unlisted, lưu lại link.
 * [ ] **T32 (Kiểm tra bằng chứng chống gian lận):**
   * Ảnh chụp **Postman Console** hiển thị header `X-Student-Id: 23120242` từ Pre-request Script.
   * Báo cáo Newman hiển thị hostname `localhost` / `127.0.0.1` (hoặc CI runner).

@@ -1,3 +1,35 @@
+## 2026-12-08 - 22:07 - T08-09-10
+- Tool: Gemini 4 Hydrogen
+- Prompt: "
+```text
+ok tôi duyệt kiến trúc chi tiết của bạn, bạn hãy gen ra đoạn mã mermaid để tôi lấy sơ đồ nhé. Tôi sẽ thực hiện kiểm tra trực tiếp trên đó thêm lần nữa.
+```
+"
+- Output (brief): HW06/skills/test_generator_model.md
+
+## 2026-12-08 - 21:48 - T08-09-10
+- Tool: Gemini 4 Hydrogen
+- Prompt: "
+```text
+bạn sẽ thực hiện các bước như sau:
+- phác thảo kiến trúc chi tiết của AI-driven API Test Generator (đầu vào, các bộ phân tích miền/biên/trạng thái/bảo mật, cổng tự kiểm toán, đầu ra) kèm mã giả (pseudocode).
+- Và tôi có cần thực hiện bổ sung thêm thông tin nào cho bạn nữa không ? "
+```
+- Output (brief): "
+```text
+1. Kiến trúc Chi tiết: AI-driven API Test Generator (4 Giai đoạn + Vòng lặp Kiểm toán)
+```plaintext
+[1. INPUTS] ──► [2. SPEC PARSER] ──► [3. TEST SYNTHESIZER (4 Modules)] ──► [4. SELF-AUDIT GATE] ──► [5. OUTPUTS & HUMAN LOOP]
+```
+```
+- Chi tiết từng khối, AI đưa ra lời khuyên mỗi khối nên bao gồm các thành phần như thế nào.
+2. Mã Giả (HW06/skills/test_generator_pseudocode.py) - AI-Driven API Test Generator for EShop SUT
+3. Bạn có cần bổ sung thêm thông tin nào nữa không?
+- Không cần bô sung gì thêm ở thời điểm hiện tại
+```
+"
+
+
 ## 2026-12-04T20:34:20+07:00 — T06
 
 - Tool: Codex
