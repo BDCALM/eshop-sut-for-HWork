@@ -1,3 +1,9 @@
+## 2026-12-08T23:30:41+07:00 — T13b
+
+- Tool: Codex
+- Prompt: Consolidate the 61 FR-04 cases into 36–38 non-redundant cases while retaining required coverage and pending audit status.
+- Output: Reduced `HW06/test-cases/api1-fr04-users-me.md` to 38 re-indexed cases across domain, persistence, security and contract dimensions.
+
 ## 2026-12-08T22:52:15+07:00 — T13
 
 - Tool: Codex
@@ -15,7 +21,7 @@ Bây giờ bạn hãy giúp tôi viết prompt để nhờ Coding Agent sinh ra 
 - [ ] **T13 (Generate with AI):** Dẫn dắt AI từng bước sinh **$\ge 35$ test case** cho `PUT /api/users/me` (phân hoạch miền, BVA `phone` 10–11 số bắt đầu bằng `0`, bất biến `email`, thiếu/sai JWT `SEC-02`, XSS `SEC-04`, leo thang đặc quyền `role: "admin"` `SEC-06`, schema). Tạo Git commit.
 ```
 "
-- Output: Prompt used in the next above (## 2026-12-08 - 22:51)
+- Output: Prompt used in the next above (## 2026-12-08T22:52:15+07:00 — T13)
 
 ## 2026-12-08 - 22:07 - T08-09-10
 - Tool: Gemini 4 Hydrogen
