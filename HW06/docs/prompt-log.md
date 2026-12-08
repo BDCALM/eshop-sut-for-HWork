@@ -1,3 +1,22 @@
+## 2026-12-08T22:52:15+07:00 — T13
+
+- Tool: Codex
+- Prompt: Generate at least 38 FR-04 profile API cases from the specifications, with explicit assumptions and pending human audit.
+- Output: `HW06/test-cases/api1-fr04-users-me.md` — 61 cases covering partitions, persistence, security and contract; no execution.
+
+## 2026-12-08 - 22:46 - T13
+
+- Tool: Gemini 4 Hydrogen
+- Prompt: "
+```
+Bây giờ bạn hãy giúp tôi viết prompt để nhờ Coding Agent sinh ra 35 test cases cho PUT/api/users/me nhé
+
+
+- [ ] **T13 (Generate with AI):** Dẫn dắt AI từng bước sinh **$\ge 35$ test case** cho `PUT /api/users/me` (phân hoạch miền, BVA `phone` 10–11 số bắt đầu bằng `0`, bất biến `email`, thiếu/sai JWT `SEC-02`, XSS `SEC-04`, leo thang đặc quyền `role: "admin"` `SEC-06`, schema). Tạo Git commit.
+```
+"
+- Output: Prompt used in the next above (## 2026-12-08 - 22:51)
+
 ## 2026-12-08 - 22:07 - T08-09-10
 - Tool: Gemini 4 Hydrogen
 - Prompt: "
