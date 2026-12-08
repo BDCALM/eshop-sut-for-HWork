@@ -1,3 +1,9 @@
+## 2026-12-08T23:48:43+07:00 — T16 API 1
+
+- Tool: Codex
+- Prompt: Automate the 38 FR-04 cases with Postman, Newman data and a compact report parser; identify manual checks.
+- Output: Collection, local environment, data file, run instructions and parser; isolated run: 38 iterations, 418 requests, 420 assertions, 27 failures.
+
 ## 2026-12-08T23:30:41+07:00 — T13b
 
 - Tool: Codex

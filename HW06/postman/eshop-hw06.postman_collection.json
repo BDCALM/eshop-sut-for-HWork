@@ -1,0 +1,544 @@
+{
+  "info": {
+    "name": "EShop HW06 - FR-04 API 1",
+    "description": "Run with api1-fr04-ddt.json. Uses a disposable pair of accounts per iteration. See postman/README.md.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.request.headers.upsert({key:'X-Student-Id',value:pm.environment.get('studentId')||'23120242'}); console.log('X-Student-Id:',pm.request.headers.get('X-Student-Id'));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "00 - Auth Setup",
+      "item": [
+        {
+          "name": "Login seeded User A",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"test@eshop.com\",\"password\":\"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login successful and token returned', function(){ pm.expect(pm.response.code).to.be.within(200,299); pm.expect(pm.response.json().token).to.be.a('string').and.not.empty; });",
+                  "if(pm.response.code >= 200 && pm.response.code < 300) { const j=pm.response.json(); if(j.token) pm.environment.set('userAToken',j.token); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Register disposable User A",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"HW06 User A\",\"email\":\"{{caseUserEmail}}\",\"password\":\"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const suffix = Date.now().toString(36) + Math.random().toString(36).slice(2,10); pm.environment.set('caseUserEmail','hw06-' + suffix + '@example.test');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Disposable user registered',function(){pm.expect(pm.response.code).to.be.within(200,299)});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login disposable User A",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{caseUserEmail}}\",\"password\":\"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login successful and token returned', function(){ pm.expect(pm.response.code).to.be.within(200,299); pm.expect(pm.response.json().token).to.be.a('string').and.not.empty; });",
+                  "if(pm.response.code >= 200 && pm.response.code < 300) { const j=pm.response.json(); if(j.token) pm.environment.set('userAToken',j.token); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Register disposable User B",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"HW06 User B\",\"email\":\"{{caseUserBEmail}}\",\"password\":\"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('caseUserBEmail','hw06-b-' + Date.now().toString(36) + Math.random().toString(36).slice(2,10) + '@example.test');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Disposable second user registered',function(){pm.expect(pm.response.code).to.be.within(200,299)});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login disposable User B",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{caseUserBEmail}}\",\"password\":\"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login successful and token returned', function(){ pm.expect(pm.response.code).to.be.within(200,299); pm.expect(pm.response.json().token).to.be.a('string').and.not.empty; });",
+                  "if(pm.response.code >= 200 && pm.response.code < 300) { const j=pm.response.json(); if(j.token) pm.environment.set('userBToken',j.token); }"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "01 - FR-04 iteration",
+      "item": [
+        {
+          "name": "Capture User A baseline",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userAToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "me"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Baseline profile available',()=>pm.expect(pm.response.code).to.equal(200)); if(pm.response.code===200) pm.environment.set('baselineA',JSON.stringify(pm.response.json()));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Capture User B baseline",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userBToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "me"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Second user profile available',()=>pm.expect(pm.response.code).to.equal(200)); if(pm.response.code===200) pm.environment.set('baselineB',JSON.stringify(pm.response.json()));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Execute {{caseId}}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userAToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "me"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{{payload}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const mode=pm.iterationData.get('mode'); const id=pm.iterationData.get('caseId');",
+                  "if(!id || !mode) throw new Error('Supply api1-fr04-ddt.json using --iteration-data');",
+                  "pm.request.headers.upsert({key:'Authorization',value:'Bearer '+pm.environment.get('userAToken')});",
+                  "if(mode==='auth_missing') pm.request.headers.remove('Authorization');",
+                  "if(mode==='auth_empty') pm.request.headers.upsert({key:'Authorization',value:'Bearer'});",
+                  "if(mode==='auth_malformed') pm.request.headers.upsert({key:'Authorization',value:'Bearer malformed'});",
+                  "if(mode==='auth_expired') {const expired=pm.environment.get('expiredJwt'); if(!expired) throw new Error('Set expiredJwt to a validly signed expired JWT'); pm.request.headers.upsert({key:'Authorization',value:'Bearer '+expired});}",
+                  "if(mode==='auth_tampered') {const t=pm.environment.get('userAToken').split('.'); t[2]=(t[2][0]==='A'?'B':'A')+t[2].slice(1); pm.request.headers.upsert({key:'Authorization',value:'Bearer '+t.join('.')});}",
+                  "let body=pm.iterationData.get('payload'); if(mode==='malformed_json') body=body.slice(0,-1); pm.request.body.update(body);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const mode=pm.iterationData.get('mode'), id=pm.iterationData.get('caseId'), code=pm.response.code;",
+                  "pm.environment.set('lastPutCode',String(code));",
+                  "pm.test(id+' response Content-Type JSON',()=>pm.expect(pm.response.headers.get('Content-Type')||'').to.match(/application\\/json/i));",
+                  "if(['nominal','valid_phone','isolation','content_type','schema','put_leak','get_leak'].includes(mode)) pm.test(id+' successful status (assumed)',()=>pm.expect(code).to.be.within(200,299));",
+                  "if(mode==='invalid_phone') pm.test(id+' invalid phone rejected (assumed)',()=>pm.expect(code).to.be.within(400,499));",
+                  "if(mode.startsWith('auth_')) pm.test(id+' unauthorized',()=>pm.expect([401,403]).to.include(code));",
+                  "if(mode==='malformed_json') pm.test(id+' malformed JSON rejected (assumed)',()=>pm.expect(code).to.equal(400));",
+                  "if(['partial','exploratory','email','role','xss','sqli','empty_body'].includes(mode)) pm.test(id+' no server error; precise contract unspecified',()=>pm.expect(code).to.be.below(500));",
+                  "if(mode==='schema') pm.test(id+' JSON object; inspect keys and types',()=>{const j=pm.response.json(); pm.expect(j).to.be.an('object').and.not.an('array'); console.log('Response schema keys/types:',Object.keys(j).map(k=>k+':'+typeof j[k]).join(', '));});",
+                  "if(mode==='put_leak') pm.test(id+' PUT response excludes sensitive keys',()=>{const j=pm.response.json(); ['password','resetToken','reset_token'].forEach(k=>pm.expect(j).not.to.have.property(k));});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verify User A profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userAToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "me"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const mode=pm.iterationData.get('mode'), id=pm.iterationData.get('caseId'); let b; try {b=JSON.parse(pm.environment.get('baselineA'));} catch(e) {b=null;}",
+                  "pm.test(id+' follow-up profile readable',()=>pm.expect(pm.response.code).to.equal(200));",
+                  "if(pm.response.code===200 && b){const j=pm.response.json(), payload=JSON.parse(pm.iterationData.get('payload')), code=Number(pm.environment.get('lastPutCode'));",
+                  "if(['nominal','isolation'].includes(mode)) pm.test(id+' full update persisted',()=>['name','shipping_address','phone'].forEach(k=>pm.expect(j[k]).to.eql(payload[k])));",
+                  "if(mode==='valid_phone') pm.test(id+' phone persisted',()=>pm.expect(j.phone).to.eql(payload.phone));",
+                  "if(mode==='partial' && code>=200 && code<300) pm.test(id+' partial update preserves omitted fields',()=>['name','shipping_address','phone'].forEach(k=>pm.expect(j[k]).to.eql(Object.prototype.hasOwnProperty.call(payload,k)?payload[k]:b[k])));",
+                  "if(mode==='invalid_phone'||mode.startsWith('auth_')||mode==='malformed_json') pm.test(id+' rejected request has no side effects',()=>['name','shipping_address','phone','email','role'].forEach(k=>pm.expect(j[k]).to.eql(b[k])));",
+                  "if(mode==='email') pm.test(id+' email unchanged',()=>pm.expect(j.email).to.eql(b.email));",
+                  "if(mode==='role') pm.test(id+' role unchanged',()=>pm.expect(j.role).to.eql(b.role));",
+                  "if(mode==='empty_body' && code>=200 && code<300) pm.test(id+' empty accepted body preserves profile',()=>['name','shipping_address','phone'].forEach(k=>pm.expect(j[k]).to.eql(b[k])));",
+                  "if(mode==='get_leak') pm.test(id+' GET response excludes sensitive keys',()=>['password','resetToken','reset_token'].forEach(k=>pm.expect(j).not.to.have.property(k)));",
+                  "if(mode==='sqli') pm.test(id+' user A remains accessible',()=>pm.expect(j.email).to.eql(b.email));",
+                  "if(mode==='exploratory' && code>=200 && code<300) pm.test(id+' unrelated field remains unchanged',()=>pm.expect(j.email).to.eql(b.email));",
+                  "if(mode==='exploratory') console.log(id+' exploratory response:',code,'profile types:',typeof j.name,typeof j.shipping_address,typeof j.phone);",
+                  "if(mode==='xss') console.log(id+' XSS storage observation only; manual UI rendering check required');",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verify User B profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userBToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "me"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const mode=pm.iterationData.get('mode'), id=pm.iterationData.get('caseId'); if(['isolation','sqli'].includes(mode)) pm.test(id+' User B unchanged and accessible',()=>{pm.expect(pm.response.code).to.equal(200); const before=JSON.parse(pm.environment.get('baselineB')),after=pm.response.json(); ['name','shipping_address','phone','email','role'].forEach(k=>pm.expect(after[k]).to.eql(before[k]));});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Re-login User A and inspect role",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{caseUserEmail}}\",\"password\":\"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const mode=pm.iterationData.get('mode'), id=pm.iterationData.get('caseId'); if(mode==='role') pm.test(id+' fresh login retains original role',()=>{pm.expect(pm.response.code).to.be.within(200,299); const j=pm.response.json(), before=JSON.parse(pm.environment.get('baselineA')); pm.expect(j.token).to.be.a('string').and.not.empty; pm.expect(j.user.role).to.eql(before.role);});",
+                  "if(mode==='role') pm.test(id+' fresh JWT retains original role',()=>{pm.expect(pm.response.code).to.be.within(200,299); const token=pm.response.json().token; const part=token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'); const claims=JSON.parse(CryptoJS.enc.Base64.parse(part).toString(CryptoJS.enc.Utf8)); pm.expect(claims.role).to.eql(JSON.parse(pm.environment.get('baselineA')).role);});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

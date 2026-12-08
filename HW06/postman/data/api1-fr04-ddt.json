@@ -1,0 +1,201 @@
+[
+  {
+    "caseId": "TC-FR04-001",
+    "mode": "nominal",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"0912345678\"}"
+  },
+  {
+    "caseId": "TC-FR04-002",
+    "mode": "partial",
+    "payload": "{\"name\": \"Linh\"}",
+    "field": "name"
+  },
+  {
+    "caseId": "TC-FR04-003",
+    "mode": "partial",
+    "payload": "{\"shipping_address\": \"12 Trần Hưng Đạo\"}",
+    "field": "shipping_address"
+  },
+  {
+    "caseId": "TC-FR04-004",
+    "mode": "partial",
+    "payload": "{\"phone\": \"0987654321\"}",
+    "field": "phone"
+  },
+  {
+    "caseId": "TC-FR04-005",
+    "mode": "invalid_phone",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"012345678\"}"
+  },
+  {
+    "caseId": "TC-FR04-006",
+    "mode": "valid_phone",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"0123456789\"}"
+  },
+  {
+    "caseId": "TC-FR04-007",
+    "mode": "valid_phone",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"01234567890\"}"
+  },
+  {
+    "caseId": "TC-FR04-008",
+    "mode": "invalid_phone",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"012345678901\"}"
+  },
+  {
+    "caseId": "TC-FR04-009",
+    "mode": "invalid_phone",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"1234567890\"}"
+  },
+  {
+    "caseId": "TC-FR04-010",
+    "mode": "invalid_phone",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"+84912345678\"}"
+  },
+  {
+    "caseId": "TC-FR04-011",
+    "mode": "invalid_phone",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"09123456a8\"}"
+  },
+  {
+    "caseId": "TC-FR04-012",
+    "mode": "invalid_phone",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"09123456@8\"}"
+  },
+  {
+    "caseId": "TC-FR04-013",
+    "mode": "invalid_phone",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"\"}"
+  },
+  {
+    "caseId": "TC-FR04-014",
+    "mode": "invalid_phone",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": null}"
+  },
+  {
+    "caseId": "TC-FR04-015",
+    "mode": "exploratory",
+    "payload": "{\"name\": 42, \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"0912345678\"}"
+  },
+  {
+    "caseId": "TC-FR04-016",
+    "mode": "exploratory",
+    "payload": "{\"name\": true, \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"0912345678\"}"
+  },
+  {
+    "caseId": "TC-FR04-017",
+    "mode": "exploratory",
+    "payload": "{\"name\": [\"x\"], \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"0912345678\"}"
+  },
+  {
+    "caseId": "TC-FR04-018",
+    "mode": "isolation",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"0912345678\"}"
+  },
+  {
+    "caseId": "TC-FR04-019",
+    "mode": "email",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"0912345678\", \"email\": \"different@example.test\"}"
+  },
+  {
+    "caseId": "TC-FR04-020",
+    "mode": "auth_missing",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"0912345678\"}"
+  },
+  {
+    "caseId": "TC-FR04-021",
+    "mode": "auth_empty",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"0912345678\"}"
+  },
+  {
+    "caseId": "TC-FR04-022",
+    "mode": "auth_malformed",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"0912345678\"}"
+  },
+  {
+    "caseId": "TC-FR04-023",
+    "mode": "auth_expired",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"0912345678\"}"
+  },
+  {
+    "caseId": "TC-FR04-024",
+    "mode": "auth_tampered",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"0912345678\"}"
+  },
+  {
+    "caseId": "TC-FR04-025",
+    "mode": "role",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"0912345678\", \"role\": \"admin\"}"
+  },
+  {
+    "caseId": "TC-FR04-026",
+    "mode": "role",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"0912345678\", \"role\": \"moderator\"}"
+  },
+  {
+    "caseId": "TC-FR04-027",
+    "mode": "xss",
+    "payload": "{\"name\": \"<script>alert(1)</script>\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"0912345678\"}",
+    "field": "name"
+  },
+  {
+    "caseId": "TC-FR04-028",
+    "mode": "xss",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"<script>alert(1)</script>\", \"phone\": \"0912345678\"}",
+    "field": "shipping_address"
+  },
+  {
+    "caseId": "TC-FR04-029",
+    "mode": "xss",
+    "payload": "{\"name\": \"<img src=x onerror=alert(1)>\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"0912345678\"}",
+    "field": "name"
+  },
+  {
+    "caseId": "TC-FR04-030",
+    "mode": "xss",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"<img src=x onerror=alert(1)>\", \"phone\": \"0912345678\"}",
+    "field": "shipping_address"
+  },
+  {
+    "caseId": "TC-FR04-031",
+    "mode": "sqli",
+    "payload": "{\"name\": \"' OR '1'='1\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"0912345678\"}",
+    "field": "name"
+  },
+  {
+    "caseId": "TC-FR04-032",
+    "mode": "sqli",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"'; DROP TABLE users;--\", \"phone\": \"0912345678\"}",
+    "field": "shipping_address"
+  },
+  {
+    "caseId": "TC-FR04-033",
+    "mode": "content_type",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"0912345678\"}"
+  },
+  {
+    "caseId": "TC-FR04-034",
+    "mode": "schema",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"0912345678\"}"
+  },
+  {
+    "caseId": "TC-FR04-035",
+    "mode": "malformed_json",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"0912345678\"}"
+  },
+  {
+    "caseId": "TC-FR04-036",
+    "mode": "empty_body",
+    "payload": "{}"
+  },
+  {
+    "caseId": "TC-FR04-037",
+    "mode": "put_leak",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"0912345678\"}"
+  },
+  {
+    "caseId": "TC-FR04-038",
+    "mode": "get_leak",
+    "payload": "{\"name\": \"Nguyễn An\", \"shipping_address\": \"123 Lê Lợi\", \"phone\": \"0912345678\"}"
+  }
+]
