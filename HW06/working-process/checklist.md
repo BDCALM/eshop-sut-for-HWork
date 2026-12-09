@@ -47,16 +47,16 @@
 
 * [x] **T17 (Generate with AI):** Dẫn dắt AI từng bước sinh **$\ge 35$ test case** cho `POST /api/checkout` (bao phủ `total_amount`, `shipping_address`, JWT `SEC-02`, tính lại tổng từ giỏ hàng, từ chối giỏ trống và xóa giỏ sau thanh toán). Tạo Git commit.
 * [ ] **T18 (Human Audit):** Tự rà soát và gắn nhãn `VALID` / `INVALID` / `INCOMPLETE` kèm lập luận cho từng test case của API 2, sửa các ca sai/thiếu. Tạo Git commit.
-* [ ] **T19 (Extend):** Tự viết thêm **$\ge 5$ test case** mà AI bỏ sót (dựa trên các thiếu sót được sinh viên phát hiện khi kiểm toán) kèm giải thích. Tạo Git commit.
+* [x] **T19 (Extend):** Tự viết thêm **$\ge 5$ test case** mà AI bỏ sót (dựa trên các thiếu sót được sinh viên phát hiện khi kiểm toán) kèm giải thích. Tạo Git commit.
 * [ ] **T20 (Execute & Bug Triage):** Cập nhật Postman Collection & file DDT cho API 2, chạy Newman với `X-Student-Id: 23120242`, đối chiếu lỗi thực tế trong `backend/server.js` và tạo **GitHub Issues** kèm ảnh chụp. Tạo Git commit.
 
 ---
 
 ## Giai đoạn 5: Pipeline API 3 — Pool C: `PUT /api/admin/orders/:id/status` (`FR-18` & `FR-10`) (30 điểm)
 
-* [ ] **T21 (Generate with AI):** Dẫn dắt AI từng bước sinh **$\ge 35$ test case** cho `PUT /api/admin/orders/:id/status` (luồng hợp lệ `pending` $\rightarrow$ `confirmed` $\rightarrow$ `shipping` $\rightarrow$ `delivered`, hủy từ `pending`/`confirmed`, nhảy cóc/đi lùi trạng thái, sửa trạng thái kết thúc `delivered`/`canceled`, phân quyền `SEC-03`, `:id` biên/không hợp lệ). Tạo Git commit.
+* [x] **T21 (Generate with AI):** Dẫn dắt AI từng bước sinh **$\ge 35$ test case** cho `PUT /api/admin/orders/:id/status` (luồng hợp lệ `pending` $\rightarrow$ `confirmed` $\rightarrow$ `shipping` $\rightarrow$ `delivered`, hủy từ `pending`/`confirmed`, nhảy cóc/đi lùi trạng thái, sửa trạng thái kết thúc `delivered`/`canceled`, phân quyền `SEC-03`, `:id` biên/không hợp lệ). Tạo Git commit.
 * [ ] **T22 (Human Audit):** Tự rà soát và gắn nhãn `VALID` / `INVALID` / `INCOMPLETE` kèm lập luận cho từng test case của API 3, sửa các ca sai/thiếu. Tạo Git commit.
-* [ ] **T23 (Extend):** Tự viết thêm **$\ge 5$ test case** mà AI bỏ sót kèm giải thích nguyên nhân. Tạo Git commit.
+* [x] **T23 (Extend):** Tự viết thêm **$\ge 5$ test case** mà AI bỏ sót kèm giải thích nguyên nhân. Tạo Git commit.
 * [ ] **T24 (Execute & Bug Triage):** Hoàn thiện Postman Collection cho cả 3 API, chạy Newman toàn cục, xuất báo cáo HTML/JSON, phân tích log bằng `parse_newman.py` và log các lỗi tìm được lên **GitHub Issues** kèm ảnh chụp. Tạo Git commit.
 
 ---

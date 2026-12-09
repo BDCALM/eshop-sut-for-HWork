@@ -1,3 +1,45 @@
+## 2026-12-09T12:41:26+07:00 — Chuẩn bị hai nhánh CI mẫu
+
+- Tool: Codex
+- Prompt: Commit thay đổi HW06 hiện tại và tạo hai nhánh mẫu CI xanh/đỏ cho assertion FR-08.
+- Output: Chuẩn bị commit cơ sở, nhánh bỏ qua assertion FR-08 và nhánh giữ assertion FR-08; không push.
+
+## 2026-12-09T12:37:55+07:00 — T25 GitHub Actions
+
+- Tool: Codex
+- Prompt: Cấu hình workflow khởi chạy backend nền, chờ health check và chạy Newman trên GitHub Actions.
+- Output: Tạo workflow cho các bộ con chức năng; kiểm tra YAML/Bash và mô phỏng trên backend/SQLite tạm. FR-08 hiện có 3 assertion thất bại; GitHub Actions chưa được chạy.
+
+## 2026-12-09T12:31:58+07:00 — T24 Newman chức năng
+
+- Tool: Codex
+- Prompt: Hoàn thiện collection, chạy Newman cho ba API, triage và tạo issues; bỏ qua observation-only.
+- Output: Thêm folder FR-18 và chạy ba ca chức năng mỗi API trên backend/SQLite tạm; ghi báo cáo tóm tắt, tạo issue #34. T24 còn các phần chưa hoàn tất.
+
+## 2026-12-09T12:28:33+07:00 — FR-18 kiểm thử bổ sung
+
+- Tool: Codex
+- Prompt: Đối chiếu các kịch bản Extend và kiểm tra tự động trên API trạng thái đơn.
+- Output: Chạy EXT-01, EXT-03 và EXT-05 trên backend/SQLite tạm; ghi kết quả và các ca chưa chạy vào bảng FR-18.
+
+## 2026-12-09T12:15:51+07:00 — T21 FR-18 / FR-10
+
+- Tool: Codex
+- Prompt: Sinh tối thiểu 35 test case trạng thái đơn, chạy tự động và viết hướng dẫn thủ công.
+- Output: 38 ca; kiểm tra trạng thái trên backend/SQLite tạm; một ca phân quyền chưa chạy; lưu JSON và hướng dẫn.
+
+## 2026-12-09T12:11:00+07:00 — T20 FR-08 phần chức năng
+
+- Tool: Codex
+- Prompt: Cập nhật collection/DDT API 2, chạy Newman, triage và tạo issues; bỏ qua ca observation-only.
+- Output: Thêm và chạy TC-FR08-001–003 trong môi trường tạm; 3 assertion thất bại, tạo issue #33. Chưa hoàn tất các ca còn lại hoặc đính kèm ảnh trực tiếp.
+
+## 2026-12-09T12:07:00+07:00 — FR-08 đề xuất Extend
+
+- Tool: Codex
+- Prompt: Đối chiếu năm kịch bản checkout bổ sung, cập nhật hướng dẫn và kiểm tra tự động.
+- Output: Review mã và đặc tả cho năm ca; chạy EXT-03 với backend/SQLite tạm và ghi kết quả; bốn ca còn lại chưa chạy.
+
 ## 2026-12-09T12:01:17+07:00 — FR-08 human design audit
 
 - Tool: Codex

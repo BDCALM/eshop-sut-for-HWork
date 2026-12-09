@@ -1,0 +1,13 @@
+{
+  "case": "TC-FR08-EXT-03",
+  "checkout_status": 200,
+  "order_get_status": 200,
+  "checks": {
+    "checkout_2xx": true,
+    "order_readable": true,
+    "pending": true,
+    "owner_matches": true,
+    "address_matches": true
+  },
+  "result": "PASS"
+}

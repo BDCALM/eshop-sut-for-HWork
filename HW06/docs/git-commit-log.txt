@@ -44,3 +44,59 @@ Date:   2026-12-08T23:48:55+07:00
     test(hw06): automate FR-04 Postman and Newman suite
 
     Automate FR-04 profile checks and summarize isolated Newman results.
+
+commit d2bd681bc4be5245db91bfc83bdaea6a6300758d
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-09T11:38:27+07:00
+
+    docs(hw06): record FR-04 audit and test results
+
+    Record FR-04 audit, triage and manual test guidance.
+
+commit 51da96b42b59aa709c7790843ed41dbadea4bf8d
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-09T11:44:57+07:00
+
+    test(hw06): design and exercise FR-08 checkout cases
+
+    Design checkout coverage and record isolated automated observations.
+
+commit 4e706f56e5d1cb254b422f5a3b38d462f9063f6b
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-09T11:54:10+07:00
+
+    test(hw06): automate FR-08 checkout UI checks
+
+    Check checkout UI flows on isolated servers and retain evidence.
+
+commit bd397d851d4901dce0c3f00ecc431d65e809cd29
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-09T12:01:27+07:00
+
+    docs(hw06): record FR-08 human design audit
+
+    Record student verdicts separately from checkout execution results.
+
+commit 6e829563a59b8bc7da59163f6f640a4456def4e4
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-09T12:11:09+07:00
+
+    test(hw06): add checkout Newman functional subset
+
+    Add three isolated checkout cases and summarize T20 progress.
+
+commit d2748330eb7d45950d42cc4ca7a8bf4dcbb642fe
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-09T12:32:09+07:00
+
+    test(hw06): add FR-18 Newman functional checks
+
+    Record partial isolated Newman runs for three API folders.
+
+commit d8e7036b9bfd75808b8042205098f9a6abe6e3e5
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-09T12:38:05+07:00
+
+    ci(hw06): run API functional checks with Newman
+
+    Run seeded API functional checks and publish sanitized metrics.

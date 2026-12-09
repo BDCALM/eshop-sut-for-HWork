@@ -1,0 +1,34 @@
+[
+  {
+    "case": "EXT-01",
+    "http": 500,
+    "state_after": "pending",
+    "status": "FAIL",
+    "note": "400/415 là kỳ vọng giả định"
+  },
+  {
+    "case": "EXT-03",
+    "value": "CONFIRMED",
+    "http": 400,
+    "state_after": "pending",
+    "status": "PASS",
+    "note": "Giả định enum chữ thường nghiêm ngặt"
+  },
+  {
+    "case": "EXT-03",
+    "value": " confirmed ",
+    "http": 400,
+    "state_after": "pending",
+    "status": "PASS",
+    "note": "Giả định enum chữ thường nghiêm ngặt"
+  },
+  {
+    "case": "EXT-05",
+    "admin_http": 200,
+    "first_after_admin": "shipping",
+    "second_after_admin": "confirmed",
+    "user_cancel_http": 200,
+    "first_after_cancel": "canceled",
+    "status": "FAIL"
+  }
+]
