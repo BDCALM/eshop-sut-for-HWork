@@ -1,0 +1,135 @@
+name: HW06 API functional tests
+
+on:
+  push:
+    paths:
+      - 'backend/**'
+      - 'HW06/postman/**'
+      - 'HW06/scripts/parse_newman.py'
+      - '.github/workflows/api-tests.yml'
+  pull_request:
+    paths:
+      - 'backend/**'
+      - 'HW06/postman/**'
+      - 'HW06/scripts/parse_newman.py'
+      - '.github/workflows/api-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  newman:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Install backend dependencies
+        run: npm ci --prefix backend
+      - name: Install Newman
+        run: npm install --prefix "$RUNNER_TEMP/hw06-newman" --no-save --no-package-lock newman@6.2.3
+      - name: Start backend and wait for seeded products
+        shell: bash
+        run: |
+          node backend/server.js > "$RUNNER_TEMP/hw06-backend.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/hw06-backend.pid"
+          for attempt in {1..60}; do
+            if curl --silent --fail --max-time 2 http://127.0.0.1:3000/api/products > "$RUNNER_TEMP/products.json" && \
+              python3 -c 'import json,sys; data=json.load(open(sys.argv[1])); sys.exit(0 if isinstance(data,list) and len(data)>=2 else 1)' "$RUNNER_TEMP/products.json"; then
+              exit 0
+            fi
+            if ! kill -0 "$(cat "$RUNNER_TEMP/hw06-backend.pid")" 2>/dev/null; then
+              echo 'Backend stopped before health check succeeded.'
+              exit 1
+            fi
+            sleep 1
+          done
+          echo 'Backend health check timed out.'
+          exit 1
+      - name: Run Newman functional subsets
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/hw06-reports" HW06/reports/ci
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          source = json.loads(Path('HW06/postman/data/api1-fr04-ddt.json').read_text())
+          cases = {'TC-FR04-001', 'TC-FR04-006', 'TC-FR04-007'}
+          selected = [row for row in source if row['caseId'] in cases]
+          if len(selected) != 3:
+              raise SystemExit('FR-04 functional data is incomplete')
+          Path(os.environ['RUNNER_TEMP'], 'hw06-reports', 'fr04-data.json').write_text(json.dumps(selected))
+          PY
+          runner="$RUNNER_TEMP/hw06-newman/node_modules/.bin/newman"
+          overall=0
+          "$runner" run HW06/postman/eshop-hw06.postman_collection.json \
+            --folder '00 - Auth Setup' --folder '01 - FR-04 iteration' \
+            -e HW06/postman/eshop-local.postman_environment.json \
+            -d "$RUNNER_TEMP/hw06-reports/fr04-data.json" --reporters json \
+            --reporter-json-export "$RUNNER_TEMP/hw06-reports/fr04.json" || overall=1
+          "$runner" run HW06/postman/eshop-hw06.postman_collection.json \
+            --folder '02 - FR-08 functional' -e HW06/postman/eshop-local.postman_environment.json \
+            -d HW06/postman/data/api2-fr08-functional.json --reporters json \
+            --reporter-json-export "$RUNNER_TEMP/hw06-reports/fr08.json" || overall=1
+          "$runner" run HW06/postman/eshop-hw06.postman_collection.json \
+            --folder '03 - FR-18 functional' -e HW06/postman/eshop-local.postman_environment.json \
+            -d HW06/postman/data/api3-fr18-functional.json --reporters json \
+            --reporter-json-export "$RUNNER_TEMP/hw06-reports/fr18.json" || overall=1
+          for api in fr04 fr08 fr18; do
+            if [ -f "$RUNNER_TEMP/hw06-reports/$api.json" ]; then
+              python3 HW06/scripts/parse_newman.py "$RUNNER_TEMP/hw06-reports/$api.json" "HW06/reports/ci/$api.md" || overall=1
+            else
+              echo "Missing Newman report for $api"
+              overall=1
+            fi
+          done
+          python3 - <<'PY' || overall=1
+          import html, json, os
+          from pathlib import Path
+          reports = Path(os.environ['RUNNER_TEMP']) / 'hw06-reports'
+          output = Path('HW06/reports/ci')
+          summary = []
+          for api in ('fr04', 'fr08', 'fr18'):
+              path = reports / f'{api}.json'
+              if not path.exists():
+                  summary.append({'api': api, 'error': 'Newman report missing'})
+                  continue
+              run = json.loads(path.read_text())['run']
+              stats = run['stats']
+              summary.append({'api': api, 'requests': stats['requests']['total'],
+                              'assertions': stats['assertions']['total'],
+                              'failed_assertions': stats['assertions']['failed']})
+          (output / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
+          rows = ''.join('<tr>' + ''.join(f'<td>{html.escape(str(row.get(k, "—")))}</td>'
+                         for k in ('api', 'requests', 'assertions', 'failed_assertions')) + '</tr>'
+                         for row in summary)
+          (output / 'summary.html').write_text('<!doctype html><meta charset="utf-8">'
+              '<h1>HW06 Newman functional subsets</h1><p>Sanitized counts; '
+              'not the full test suite.</p><table><tr><th>API</th><th>Requests</th>'
+              '<th>Assertions</th><th>Failed</th></tr>' + rows + '</table>')
+          PY
+          exit "$overall"
+      - name: Upload sanitized metrics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hw06-newman-sanitized-metrics
+          path: |
+            HW06/reports/ci/*.md
+            HW06/reports/ci/summary.json
+            HW06/reports/ci/summary.html
+          if-no-files-found: warn
+      - name: Stop backend
+        if: always()
+        shell: bash
+        run: |
+          if [ -f "$RUNNER_TEMP/hw06-backend.pid" ]; then
+            kill "$(cat "$RUNNER_TEMP/hw06-backend.pid")" 2>/dev/null || true
+          fi
