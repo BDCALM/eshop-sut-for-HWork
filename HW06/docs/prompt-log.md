@@ -1,3 +1,9 @@
+## 2026-12-09T12:58:04+07:00 — T30–T31 AI audit và README
+
+- Tool: Codex
+- Prompt: Hoàn thiện AI Critique, AI Audit Report, README và Git log; xuất PDF và push.
+- Output: Chuẩn bị báo cáo từ verdict hiện có và nhật ký; điểm tự đánh giá do sinh viên cung cấp là 60/100, không có link demo.
+
 ## 2026-12-09T12:54:28+07:00 — T27–T29 reports
 
 - Tool: Codex
