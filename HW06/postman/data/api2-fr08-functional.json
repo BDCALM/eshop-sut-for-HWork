@@ -1,0 +1,17 @@
+[
+  {
+    "caseId": "TC-FR08-001",
+    "quantity": 1,
+    "two_items": false
+  },
+  {
+    "caseId": "TC-FR08-002",
+    "quantity": 1,
+    "two_items": true
+  },
+  {
+    "caseId": "TC-FR08-003",
+    "quantity": 2,
+    "two_items": false
+  }
+]

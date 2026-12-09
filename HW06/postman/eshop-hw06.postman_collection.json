@@ -539,6 +539,397 @@
           ]
         }
       ]
+    },
+    {
+      "name": "02 - FR-08 functional",
+      "item": [
+        {
+          "name": "FR08 Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{fr08Token}}",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"FR08 Test\",\"email\":\"{{fr08Email}}\",\"password\":\"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('fr08Email','fr08-'+Date.now()+Math.random().toString(36).slice(2,9)+'@example.test');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Register user',()=>pm.expect(pm.response.code).to.be.within(200,299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR08 Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{fr08Token}}",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{fr08Email}}\",\"password\":\"Test1234!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login user',()=>pm.expect(pm.response.code).to.equal(200)); const j=pm.response.json(); pm.test('Token present',()=>pm.expect(j.token).to.be.a('string')); pm.environment.set('fr08Token',j.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR08 Products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{fr08Token}}",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const p=pm.response.json(); pm.test('Two seed products available',()=>pm.expect(p.length).to.be.at.least(2)); pm.environment.set('fr08products',JSON.stringify(p.slice(0,2)));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR08 Add first",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{fr08Token}}",
+                "disabled": false
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const p=JSON.parse(pm.environment.get('fr08products'))[0]; pm.request.body.update(JSON.stringify({id:p.id,name:p.name,price:p.price,quantity:Number(pm.iterationData.get('quantity'))}));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('First cart item added',()=>pm.expect(pm.response.code).to.be.within(200,299)); if(!pm.iterationData.get('two_items')) postman.setNextRequest('FR08 Checkout');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR08 Add second",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{fr08Token}}",
+                "disabled": false
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const p=JSON.parse(pm.environment.get('fr08products'))[1]; pm.request.body.update(JSON.stringify({id:p.id,name:p.name,price:p.price,quantity:1}));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Second cart item added',()=>pm.expect(pm.response.code).to.be.within(200,299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR08 Checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{fr08Token}}",
+                "disabled": false
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "checkout"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const p=JSON.parse(pm.environment.get('fr08products')); const expected=p[0].price*Number(pm.iterationData.get('quantity'))+(pm.iterationData.get('two_items')?p[1].price:0); pm.environment.set('fr08expected',String(expected)); pm.request.body.update(JSON.stringify({total_amount:expected,shipping_address:'123 Le Loi'}));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const id=pm.iterationData.get('caseId'); pm.test(id+' checkout succeeds',()=>pm.expect(pm.response.code).to.be.within(200,299)); pm.test(id+' JSON content type',()=>pm.expect(pm.response.headers.get('Content-Type')).to.match(/application\\/json/i));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR08 Verify order",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{fr08Token}}",
+                "disabled": false
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/my-orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "my-orders"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const id=pm.iterationData.get('caseId'), orders=pm.response.json(); pm.test(id+' order persisted with cart total',()=>{pm.expect(pm.response.code).to.equal(200); pm.expect(orders).to.be.an('array').and.not.empty; pm.expect(orders[0].total_amount).to.eql(Number(pm.environment.get('fr08expected')));});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR08 Verify cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{fr08Token}}",
+                "disabled": false
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const id=pm.iterationData.get('caseId'); pm.test(id+' cart cleared',()=>{pm.expect(pm.response.code).to.equal(200); pm.expect(pm.response.json()).to.be.an('array').that.is.empty;});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }
