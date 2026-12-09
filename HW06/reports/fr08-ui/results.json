@@ -1,0 +1,56 @@
+[
+  {
+    "id": "UI-01",
+    "title": "Checkout hiển thị hai sản phẩm",
+    "status": "PASS",
+    "detail": "Giỏ 2 dòng; checkout 2 dòng."
+  },
+  {
+    "id": "UI-02",
+    "title": "Tổng bằng tổng các sản phẩm hiển thị",
+    "status": "PASS",
+    "detail": "Tổng input 58000000; tổng các dòng 58000000."
+  },
+  {
+    "id": "UI-03",
+    "title": "Tổng thanh toán không chỉnh sửa được",
+    "status": "FAIL",
+    "detail": "Trường tổng có thể chỉnh sửa."
+  },
+  {
+    "id": "UI-07",
+    "title": "Trường địa chỉ tại checkout",
+    "status": "OBSERVATION_ONLY",
+    "detail": "Số trường địa chỉ quan sát được: 0; cần đối chiếu yêu cầu UI."
+  },
+  {
+    "id": "UI-04",
+    "title": "Hiển thị phản hồi thanh toán thành công",
+    "status": "PASS",
+    "detail": "Thông báo thành công hiển thị: true."
+  },
+  {
+    "id": "UI-08",
+    "title": "Tổng đơn được lưu bằng tổng giỏ",
+    "status": "PASS",
+    "detail": "GET lịch sử HTTP 200; tổng đơn khớp: true."
+  },
+  {
+    "id": "UI-05",
+    "title": "Giỏ giao diện được xóa sau thanh toán",
+    "status": "FAIL",
+    "detail": "Giao diện giỏ rỗng: false."
+  },
+  {
+    "id": "UI-06",
+    "title": "Giỏ yêu cầu đăng nhập trước khi thanh toán",
+    "status": "PASS",
+    "detail": "Chuyển tới trang đăng nhập: true; số hộp thoại: 1."
+  },
+  {
+    "id": "UI-09",
+    "title": "Giỏ rỗng không tạo đơn (giả định HW06)",
+    "status": "FAIL",
+    "detail": "Cho phép bấm: true; HTTP: 200; số đơn trước/sau: 1/2."
+  }
+]

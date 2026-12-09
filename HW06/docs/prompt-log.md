@@ -1,3 +1,9 @@
+## 2026-12-09T11:53:57+07:00 — FR-08 kiểm thử UI tự động
+
+- Tool: Codex
+- Prompt: Tự động thực hiện các kiểm tra FR-08 có thể và ghi prompt.
+- Output: Thêm Playwright UI runner, chạy web/backend cô lập, lưu kết quả và ảnh; các oracle chưa rõ vẫn chờ audit.
+
 ## 2026-12-09T11:44:29+07:00 — T17 FR-08
 
 - Tool: Codex
