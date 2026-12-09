@@ -1,0 +1,17 @@
+[
+  {
+    "caseId": "TC-FR18-002",
+    "target": "confirmed",
+    "accepted": true
+  },
+  {
+    "caseId": "TC-FR18-003",
+    "target": "shipping",
+    "accepted": false
+  },
+  {
+    "caseId": "TC-FR18-005",
+    "target": "canceled",
+    "accepted": true
+  }
+]

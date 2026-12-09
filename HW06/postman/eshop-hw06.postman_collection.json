@@ -930,6 +930,203 @@
           ]
         }
       ]
+    },
+    {
+      "name": "03 - FR-18 functional",
+      "item": [
+        {
+          "name": "FR18 Admin login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{fr18Token}}",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json(); pm.test('Admin login',()=>pm.expect(pm.response.code).to.equal(200)); pm.environment.set('fr18Token',j.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR18 Create fixture",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{fr18Token}}",
+                "disabled": false
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/checkout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "checkout"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":100000,\"shipping_address\":\"Fixture\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json(); pm.test('Fixture created',()=>{pm.expect(pm.response.code).to.be.within(200,299);pm.expect(j.orderId).to.be.a('number');}); pm.environment.set('fr18Order',j.orderId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR18 Update status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{fr18Token}}",
+                "disabled": false
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{fr18Order}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{fr18Order}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.body.update(JSON.stringify({status:pm.iterationData.get('target')}));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const id=pm.iterationData.get('caseId'),ok=pm.iterationData.get('accepted'); pm.test(id+' status',()=>{if(ok)pm.expect(pm.response.code).to.be.within(200,299);else pm.expect(pm.response.code).to.be.within(400,499);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FR18 Verify persistence",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{fr18Token}}",
+                "disabled": false
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{fr18Order}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{fr18Order}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const id=pm.iterationData.get('caseId'),expected=pm.iterationData.get('accepted')?pm.iterationData.get('target'):'pending';pm.test(id+' persisted state',()=>{pm.expect(pm.response.code).to.equal(200);pm.expect(pm.response.json().status).to.eql(expected);});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

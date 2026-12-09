@@ -1,0 +1,36 @@
+[
+  {
+    "api": "FR04",
+    "iterations": 3,
+    "requests": 33,
+    "assertions": 33,
+    "failed": 0,
+    "failures": [],
+    "student_header_verified": true,
+    "newman_exit": 0
+  },
+  {
+    "api": "FR08",
+    "iterations": 3,
+    "requests": 22,
+    "assertions": 28,
+    "failed": 3,
+    "failures": [
+      "TC-FR08-001 cart cleared",
+      "TC-FR08-002 cart cleared",
+      "TC-FR08-003 cart cleared"
+    ],
+    "student_header_verified": true,
+    "newman_exit": 1
+  },
+  {
+    "api": "FR18",
+    "iterations": 3,
+    "requests": 12,
+    "assertions": 12,
+    "failed": 0,
+    "failures": [],
+    "student_header_verified": true,
+    "newman_exit": 0
+  }
+]
