@@ -100,3 +100,43 @@ Date:   2026-12-09T12:38:05+07:00
     ci(hw06): run API functional checks with Newman
 
     Run seeded API functional checks and publish sanitized metrics.
+
+commit fc347609cd5779ba21b82498dd444da36adeb281
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-09T12:41:41+07:00
+
+    docs(hw06): record test audit and extended results
+
+    Record current HW06 audit and extended checks.
+
+commit 302adea4f2b4861de53e7af679f75edcc356c331
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-09T12:43:41+07:00
+
+    test(hw06): skip FR-08 assertions for green CI sample
+
+    Skip FR-08 assertions for the green CI sample.
+
+commit d9e2b4a1ba3987fb2a87f15e91708c1fbbe5f01b
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-09T12:43:51+07:00
+
+    test(hw06): retain FR-08 assertions for red CI sample
+
+    Keep FR-08 assertions enabled for the red CI sample.
+
+commit a75da7450af134d70c465c55c463cf4097314307
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-09T12:55:22+07:00
+
+    docs(hw06): export test cases and complete reports
+
+    Export case tables and document verified CI sample evidence.
+
+commit e0fd46b64fd60ddd177b3ba348b813ee302a1892
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-09T12:59:37+07:00
+
+    docs(hw06): prepare AI audit and submission overview
+
+    Prepare the README, student audit record and AI report PDFs.
