@@ -36,10 +36,10 @@
 
 ## Giai đoạn 3: Pipeline API 1 — Pool A: `PUT /api/users/me` (`FR-04`) (30 điểm)
 
-* [ ] **T13 (Generate with AI):** Dẫn dắt AI từng bước sinh **$\ge 35$ test case** cho `PUT /api/users/me` (phân hoạch miền, BVA `phone` 10–11 số bắt đầu bằng `0`, bất biến `email`, thiếu/sai JWT `SEC-02`, XSS `SEC-04`, leo thang đặc quyền `role: "admin"` `SEC-06`, schema). Tạo Git commit.
-* [ ] **T14 (Human Audit):** Tự rà soát toàn bộ test case AI sinh ra, gắn nhãn `VALID` / `INVALID` / `INCOMPLETE` kèm lập luận, chỉnh sửa các ca sai/thiếu. Tạo Git commit.
-* [ ] **T15 (Extend):** Tự viết thêm **$\ge 5$ test case** nâng cao mà AI bỏ sót kèm giải thích nguyên nhân AI bỏ sót. Tạo Git commit.
-* [ ] **T16 (Execute & Bug Triage):** Đưa bộ test API 1 vào Postman Collection (kèm file DDT `.csv`/`.json`), chạy Newman với header `X-Student-Id: 23120242`, đối chiếu lỗi với `backend/server.js` và báo cáo lên **GitHub Issues** kèm ảnh chụp. Tạo Git commit.
+* [x] **T13 (Generate with AI):** Dẫn dắt AI từng bước sinh **$\ge 35$ test case** cho `PUT /api/users/me` (phân hoạch miền, BVA `phone` 10–11 số bắt đầu bằng `0`, bất biến `email`, thiếu/sai JWT `SEC-02`, XSS `SEC-04`, leo thang đặc quyền `role: "admin"` `SEC-06`, schema). Tạo Git commit.
+* [x] **T14 (Human Audit):** Tự rà soát toàn bộ test case AI sinh ra, gắn nhãn `VALID` / `INVALID` / `INCOMPLETE` kèm lập luận, chỉnh sửa các ca sai/thiếu. Tạo Git commit.
+* [x] **T15 (Extend):** Tự viết thêm **$\ge 5$ test case** nâng cao mà AI bỏ sót kèm giải thích nguyên nhân AI bỏ sót. Tạo Git commit.
+* [x] **T16 (Execute & Bug Triage):** Đưa bộ test API 1 vào Postman Collection (kèm file DDT `.csv`/`.json`), chạy Newman với header `X-Student-Id: 23120242`, đối chiếu lỗi với `backend/server.js` và báo cáo lên **GitHub Issues** kèm ảnh chụp. Tạo Git commit.
 
 ---
 

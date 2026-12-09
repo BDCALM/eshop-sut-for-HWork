@@ -1,3 +1,45 @@
+## 2026-12-09T11:38:12+07:00 — Lưu công việc FR-04
+
+- Tool: Codex
+- Prompt: Tạo Git commit cho công việc HW06, bao gồm hướng dẫn kiểm tra FR-04.
+- Output: Chuẩn bị commit tài liệu audit, triage, checklist, nhật ký và hướng dẫn; chưa đưa ảnh chứa thông tin cá nhân vào commit.
+
+## 2026-12-09T11:37:38+07:00 — Commit FR-04
+
+- Tool: Codex
+- Prompt: Tạo commit cho công việc FR-04, bao gồm hướng dẫn kiểm thử thủ công.
+- Output: Ghi lại audit, kết quả, triage và hướng dẫn; để ảnh ngoài commit do cần che dữ liệu cá nhân.
+
+## 2026-12-09T11:34:55+07:00 — T16 GitHub Issues
+
+- Tool: Codex
+- Prompt: Tạo GitHub Issues sau khi cài đặt và kết nối GitHub CLI.
+- Output: Tạo issue #30–32; xác nhận issue role #28 đã tồn tại; cập nhật `HW06/docs/T16-triage.md`. Chưa tải ảnh hoặc tạo commit.
+
+## 2026-12-09T11:21:28+07:00 — T16 API 1 triage
+
+- Tool: Codex
+- Prompt: Thực thi API 1 bằng Newman, đối chiếu mã nguồn, lập GitHub Issues kèm ảnh và commit khi hoàn tất.
+- Output: Chạy 6 ca chức năng trên backend và SQLite tạm; xác minh header, ghi kết quả và triage trong `HW06/docs/T16-triage.md`. Chưa tạo issue do chưa có kết nối GitHub; T16 chưa hoàn tất.
+
+## 2026-12-09T11:16:26+07:00 — FR-04 kiểm thử ca bổ sung
+
+- Tool: Codex
+- Prompt: Kiểm tra tự động 5 test case bổ sung FR-04; sinh viên sẽ audit sau.
+- Output: Chạy 6 request kiểm thử trên backend và SQLite tạm, ghi quan sát EXT-01–05 vào test case; không tự điền verdict audit.
+
+## 2026-12-09T11:07:21+07:00 — FR-04 TC-032 và TC-034
+
+- Tool: Codex
+- Prompt: Cập nhật TC-032 với payload đúng trường và TC-034 với key/type của response PUT.
+- Output: Cập nhật kết quả thực thi và bằng chứng trong `HW06/test-cases/api1-fr04-users-me.md`; không stage hoặc commit.
+
+## 2026-12-09T11:01:34+07:00 — FR-04 execution review
+
+- Tool: Codex
+- Prompt: Record user-confirmed automated results for TC-001–026 and manual observations/evidence for TC-027–034.
+- Output: Updated `HW06/test-cases/api1-fr04-users-me.md` with separate execution statuses, evidence and outstanding TC-032/034 verification; no Git staging or commit.
+
 ## 2026-12-08T23:48:43+07:00 — T16 API 1
 
 - Tool: Codex

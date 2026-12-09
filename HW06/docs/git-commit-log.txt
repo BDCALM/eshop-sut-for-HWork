@@ -20,3 +20,27 @@ Date:   2026-12-04T20:34:35+07:00
     feat(hw06): add repeatable database reset script
 
     Restore a validated seed baseline for repeatable API testing.
+
+commit 2f72a58b7bbe409f3988af048a0925e757fed72f
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-08T22:52:33+07:00
+
+    feat(hw06): generate AI test cases for API 1 PUT /api/users/me (FR-04)
+
+    Document FR-04 partitions, security and contract cases for human audit.
+
+commit 804af8ab4570fd5547aa3a186df8738edf2b8567
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-08T23:30:57+07:00
+
+    refactor(hw06): consolidate FR-04 API test cases
+
+    Remove redundant permutations while retaining FR-04 coverage for human audit.
+
+commit b91bc9c71e5d48af050ba02a08bac338f6e47415
+Author: BDCALM <ngduong5124@gmail.com>
+Date:   2026-12-08T23:48:55+07:00
+
+    test(hw06): automate FR-04 Postman and Newman suite
+
+    Automate FR-04 profile checks and summarize isolated Newman results.
