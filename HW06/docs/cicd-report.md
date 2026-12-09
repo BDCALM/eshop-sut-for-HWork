@@ -1,63 +1,54 @@
-# Báo Cáo Tích Hợp CI/CD Cho Kiểm Thử API — HW06
+# Báo cáo CI/CD kiểm thử API — HW06
 
-* **Sinh viên:** Nguyễn Văn Bình Dương — MSSV: `23120242` — Lớp: `CQ2023/3`
-* **Repository:** `https://github.com/BDCALM/eshop-sut-for-HWork`
-* **Tệp cấu hình Workflow:** `.github/workflows/api-tests.yml`
-* **Công cụ thực thi:** GitHub Actions + Node.js `v22` + Newman (`cli`, `htmlextra`, `json`)
+- **Sinh viên:** Nguyễn Văn Bình Dương — MSSV `23120242`.
+- **Repository:** https://github.com/BDCALM/eshop-sut-for-HWork
+- **Workflow:** `.github/workflows/api-tests.yml`; Node.js 22, Newman 6.2.3, GitHub Actions.
 
----
+## 1. Thiết kế pipeline
 
-## 1. Kiến Trúc & Cấu Hình Pipeline (`.github/workflows/api-tests.yml`)
+Workflow chạy trên `ubuntu-latest` khi push hoặc pull request thay đổi các đường dẫn được lọc, và hỗ trợ `workflow_dispatch`. Runner checkout repository, cài backend và Newman, chạy `backend/server.js` nền, chờ `GET /api/products` trả về danh sách seed, sau đó chạy các nhóm chức năng Newman của ba API. Script phân tích tạo báo cáo tóm tắt; artifact tải lên gồm Markdown và số liệu HTML/JSON đã loại thông tin nhạy cảm. Báo cáo JSON thô được đặt trong thư mục tạm của runner vì có thể chứa thông tin đăng nhập hoặc token.
 
-### 1.1 Cơ chế kích hoạt (Triggers)
-* Pipeline tự động chạy khi có sự kiện `push` hoặc `pull_request` tác động tới mã nguồn backend (`backend/**`), bộ test API (`HW06/postman/**`), hoặc chính tệp workflow (`.github/workflows/api-tests.yml`).
+Các sample hiện chạy **ba ca chức năng cho mỗi API**, không phải toàn bộ test suite. Số liệu dưới đây lấy từ artifact `hw06-newman-sanitized-metrics` của từng GitHub Actions run. Một assertion bị skip không được tính là pass.
 
-### 1.2 Các bước thực thi chính (Pipeline Jobs & Steps)
-1. **Checkout & Setup Runtime:** Tải mã nguồn repository và cài đặt Node.js `v22`.
-2. **Install Dependencies:** Cài đặt các gói phụ thuộc cho `backend/` và cài đặt `newman` cùng `newman-reporter-htmlextra`.
-3. **Reset & Start SUT in Background:** Khởi tạo lại dữ liệu SQLite sạch, khởi chạy `node backend/server.js` dưới nền (`&`) và chạy vòng lặp kiểm tra health-check tại `http://localhost:3000/api/products` cho tới khi backend sẵn sàng nhận request.
-4. **Execute Newman API Suite:** Chạy bộ sưu tập `HW06/postman/eshop-hw06.postman_collection.json` kèm tệp môi trường `eshop-local.postman_environment.json` và dữ liệu DDT, truyền biến định danh `studentId=23120242` để tự động gắn header `X-Student-Id: 23120242`.
-5. **Upload Test Artifacts:** Đính kèm tệp báo cáo `newman-report.html` và `newman-report.json` lên GitHub Actions Artifacts (sử dụng `if: always()` để lưu được log ngay cả khi pipeline thất bại).
+## 2. Sample 1 — CI xanh, bỏ qua assertion FR-08
 
-### 1.3 Trích đoạn cấu hình Workflow
-```yaml
-# Dán nội dung thực tế của tệp .github/workflows/api-tests.yml tại đây
+- **Nhánh / commit:** `hw06-ci-sample-green` / [`302adea`](https://github.com/BDCALM/eshop-sut-for-HWork/commit/302adea4f2b4861de53e7af679f75edcc356c331).
+- **PR:** [#35](https://github.com/BDCALM/eshop-sut-for-HWork/pull/35).
+- **GitHub Actions:** [Run 48238523740](https://github.com/BDCALM/eshop-sut-for-HWork/actions/runs/48238523740) — `success`.
 
-```
+| API | Request | Assertion tổng | Passed | Failed | Skipped |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| FR-04 | 33 | 33 | 33 | 0 | 0 |
+| FR-08 | 22 | 28 | 0 | 0 | 28 |
+| FR-18 | 12 | 12 | 12 | 0 | 0 |
+| **Tổng** | **67** | **73** | **45** | **0** | **28** |
 
----
+Kết quả xanh không chứng minh các assertion FR-08 đã đạt, vì toàn bộ 28 assertion trong nhóm này được bỏ qua.
 
-## 2. Bằng Chứng 2 Lần Chạy Mẫu (Sample Pipeline Runs)
+![Sample xanh — GitHub Actions](../evidence/screenshots/cicd/CI-sample-green-run.png)
 
-### 2.1 Sample Run 1 — Toàn Bộ Test Case Đều Pass (All Passing)
+[Ảnh PR và checks mẫu xanh](../evidence/screenshots/cicd/CI-sample-green.png)
 
-* **Mục đích:** Chứng minh toàn bộ bộ kiểm thử API (đã hiệu chỉnh theo hành vi kiểm chứng) chạy thông suốt trên môi trường CI sạch.
-* **Commit SHA:** `<commit_sha_pass>`
-* **Link Commit trên GitHub:** `https://github.com/<username>/eshop-sut-for-HWork/commit/<commit_sha_pass>`
-* **Link GitHub Actions Run:** `https://github.com/<username>/eshop-sut-for-HWork/actions/runs/<run_id_pass>`
-* **Kết quả thực thi Newman:**
-* Tổng số Requests / Iterations: `___`
-* Tổng số Assertions: `___` — **Passed:** `___` — **Failed:** `0`
-* Trạng thái Job: **Success (Green)**
+## 3. Sample 2 — CI đỏ, bật assertion FR-08
 
+- **Nhánh / commit:** `hw06-ci-sample-red` / [`d9e2b4a`](https://github.com/BDCALM/eshop-sut-for-HWork/commit/d9e2b4a1ba3987fb2a87f15e91708c1fbbe5f01b).
+- **PR:** [#36](https://github.com/BDCALM/eshop-sut-for-HWork/pull/36).
+- **GitHub Actions:** [Run 48238558075](https://github.com/BDCALM/eshop-sut-for-HWork/actions/runs/48238558075) — `failure`.
 
-* **Ảnh chụp màn hình GitHub Actions Run (All Passing):**
+| API | Request | Assertion tổng | Passed | Failed | Skipped |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| FR-04 | 33 | 33 | 33 | 0 | 0 |
+| FR-08 | 22 | 28 | 25 | 3 | 0 |
+| FR-18 | 12 | 12 | 12 | 0 | 0 |
+| **Tổng** | **67** | **73** | **70** | **3** | **0** |
 
+Ba assertion thất bại đều kiểm tra giỏ rỗng sau checkout ở TC-FR08-001–003; theo dõi tại [Issue #33](https://github.com/BDCALM/eshop-sut-for-HWork/issues/33). **Lần chạy này không phải minh chứng “chỉ một test thất bại”**: cần tạo và chạy sample riêng nếu yêu cầu bài tập bắt buộc đúng một lỗi.
 
----
+![Sample đỏ — GitHub Actions](../evidence/screenshots/cicd/CI-sample-red.png)
 
-### 2.2 Sample Run 2 — Có Đúng 1 Test Case Fail (Single Failing Test)
+## 4. Giới hạn và khả năng tái lập
 
-* **Mục đích:** Chứng minh pipeline có khả năng phát hiện sai lệch (regression/defect) và chặn build thất bại khi có 1 assertion không đạt yêu cầu.
-* **Commit SHA:** `<commit_sha_fail>`
-* **Link Commit trên GitHub:** `https://github.com/<username>/eshop-sut-for-HWork/commit/<commit_sha_fail>`
-* **Link GitHub Actions Run:** `https://github.com/<username>/eshop-sut-for-HWork/actions/runs/<run_id_fail>`
-* **Chi tiết Test Case Fail:**
-* **Tên Request / Test Case:** `TC-FR04-XXX` *(hoặc tên test case cụ thể làm fail)*
-* **Nguyên nhân Fail:** *(Mô tả ngắn gọn assertion nào thất bại, ví dụ: kỳ vọng HTTP `403` khi user thường gửi `role: "admin"` nhưng SUT trả về HTTP `200`)*
-* **Tổng số Assertions:** `___` — **Passed:** `___` — **Failed:** `1`
-* Trạng thái Job: **Failure (Red)**
-
-
-* **Ảnh chụp màn hình GitHub Actions Run (1 Test Failing):**
-
+- Hai run được xác minh qua metadata GitHub Actions và artifact của từng run. Kết quả phản ánh commit của từng nhánh, không suy ra mọi thay đổi trên `main`.
+- Backend chạy trên runner GitHub Actions và dùng SQLite của runner; không cần chạy backend trên máy sinh viên cho job đó.
+- Số liệu Newman là số **assertion**, không phải số lượng test case đã audit. Các báo cáo đã loại nội dung nhạy cảm, không phải báo cáo raw đầy đủ.
+- Ảnh hai run thể hiện trạng thái tổng quan; chúng không thay thế ảnh chi tiết log nếu đề bài yêu cầu.

@@ -1,0 +1,50 @@
+{
+  "FR04": {
+    "total": 43,
+    "audit": {
+      "VALID": 23,
+      "INCOMPLETE": 14,
+      "INVALID": 1,
+      "UNRECORDED": 5
+    },
+    "execution": {
+      "NO_RECORDED_FAILURE — assertion tự động": 15,
+      "FAIL — assertion tự động": 15,
+      "PASS — quan sát UI giới hạn": 3,
+      "FAIL — alert theo quan sát": 1,
+      "PARTIAL — thiếu xác nhận User B": 1,
+      "PARTIAL — chưa xác nhận User B": 1,
+      "PASS — quan sát thủ công": 1,
+      "PASS — schema quan sát được": 1,
+      "UNRECORDED": 5
+    }
+  },
+  "FR08": {
+    "total": 41,
+    "audit": {
+      "VALID": 18,
+      "INCOMPLETE": 17,
+      "INVALID": 1,
+      "UNRECORDED": 5
+    },
+    "execution": {
+      "FAIL": 19,
+      "PASS": 5,
+      "OBSERVATION_ONLY": 12,
+      "UNRECORDED": 5
+    }
+  },
+  "FR18": {
+    "total": 41,
+    "audit": {
+      "PENDING_HUMAN_AUDIT": 9,
+      "VALID": 32
+    },
+    "execution": {
+      "OBSERVATION_ONLY": 5,
+      "PASS": 32,
+      "FAIL": 3,
+      "NOT_RUN": 1
+    }
+  }
+}

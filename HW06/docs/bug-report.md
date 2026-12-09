@@ -1,58 +1,22 @@
-# Báo Cáo Lỗi (Bug Report) — HW06 API Testing
+# Báo cáo lỗi — HW06 API Testing
 
-* **Sinh viên thực hiện:** Nguyễn Văn Bình Dương — MSSV: `23120242` — Lớp: `CQ2023/3`
-* **Hệ thống kiểm thử (SUT):** EShop Backend API (`http://localhost:3000`)
-* **Môi trường kiểm thử:** Ubuntu 26.04 (`harry-ThinkPad-T14s-Gen-3`), Node.js `v22.23.5`, SQLite, Postman / Newman
-* **Trang quản lý Issues:** `https://github.com/BDCALM/eshop-sut-for-HWork/issues`
+- **Sinh viên:** Nguyễn Văn Bình Dương — MSSV `23120242`.
+- **Phạm vi:** kết quả hiện có từ kiểm thử cô lập, kiểm tra UI và các issue của repository.
+- Kết quả dưới đây phân biệt lỗi so với đặc tả với các kỳ vọng cần xác nhận. Không đưa token, mật khẩu hoặc dữ liệu cá nhân vào báo cáo.
 
----
+| ID | Phát hiện | Đặc tả / bằng chứng | Tình trạng |
+| --- | --- | --- | --- |
+| FR04-01 | Giá trị điện thoại không hợp lệ được lưu trong một số ca kiểm thử. | FR-04; TC-FR04-005, 008–014; [Issue #30](https://github.com/BDCALM/eshop-sut-for-HWork/issues/30). | Cần đối chiếu mã HTTP cụ thể vì đặc tả không nêu. |
+| FR04-02 | Phản hồi hồ sơ có trường nhạy cảm không cần thiết. | TC-FR04-038; [Issue #31](https://github.com/BDCALM/eshop-sut-for-HWork/issues/31); `backend/server.js:139–141`. | Không công bố giá trị nhạy cảm. |
+| FR04-03 | Dữ liệu hồ sơ hiển thị không an toàn trong một lần quan sát UI. | SEC-04; TC-FR04-029; [Issue #32](https://github.com/BDCALM/eshop-sut-for-HWork/issues/32). | Người dùng đã ghi nhận alert; cần xác nhận phạm vi và bảo vệ thông tin cá nhân trong ảnh. |
+| FR04-04 | Kiểm soát thuộc tính quyền của hồ sơ cần được khắc phục. | FR-04 / SEC-06; TC-FR04-025–026; [Issue #28](https://github.com/BDCALM/eshop-sut-for-HWork/issues/28). | Đã có issue; không tạo trùng. |
+| FR08-01 | Giỏ vẫn còn sản phẩm sau checkout thành công. | FR-08; TC-FR08-001–003; UI-05; [Issue #33](https://github.com/BDCALM/eshop-sut-for-HWork/issues/33). | Lặp lại trong Newman và kiểm tra UI cô lập. |
+| FR08-02 | Tổng thanh toán trên UI có thể chỉnh sửa; các ca tổng client khác tổng giỏ không đạt assertion. | FR-08; [kết quả API](../reports/fr08-automated-results.json), [UI-03](../reports/fr08-ui/summary.md). | Cần sinh viên hoàn thiện minh chứng/issue nếu yêu cầu. |
+| FR18-01 | Một chuyển đổi từ trạng thái kết thúc được chấp nhận. | FR-10; TC-FR18-024; [Issue #34](https://github.com/BDCALM/eshop-sut-for-HWork/issues/34). | Bằng chứng là lần chạy trạng thái trước; không thuộc nhóm Newman chức năng T24. |
+| FR18-02 | Người dùng hủy được đơn của mình khi đang giao. | FR-10; TC-FR18-EXT-05; [Issue #25](https://github.com/BDCALM/eshop-sut-for-HWork/issues/25). | Đơn khác vẫn giữ trạng thái trong lần kiểm tra cô lập. |
 
-## 1. Bảng Tổng Hợp Các Lỗi Đã Phát Hiện
+## Các trường hợp cần xác nhận thêm
 
-| Bug ID | Tiêu đề lỗi | API liên quan | Tham chiếu Spec | Mức độ (Severity) | AI có phát hiện? | Link GitHub Issue |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **BUG-01** | *(Tên lỗi ngắn gọn)* | `PUT /api/users/me` | `FR-04`, `SEC-06` | Critical / High / Medium | Không (Con người phát hiện) | `#1` |
-| **BUG-02** | *(Tên lỗi ngắn gọn)* | `POST /api/checkout` | `FR-08`, `SEC-02` | High / Medium | Có / Không | `#2` |
-| **BUG-03** | *(Tên lỗi ngắn gọn)* | `PUT /api/admin/orders/:id/status` | `FR-18`, `FR-10`, `SEC-03` | Critical / High | Không (Con người phát hiện) | `#3` |
-
----
-
-## 2. Chi Tiết Từng Lỗi (Kèm Bằng Chứng GitHub Issues)
-
-### BUG-01: [Tiêu đề lỗi]
-
-* **API Endpoint:** `PUT /api/users/me`
-* **Yêu cầu liên quan:** `FR-04` / `SEC-06`
-* **Test Case phát hiện:** `TC-FR04-XXX`
-* **Mức độ nghiêm trọng (Severity):** Critical / High / Medium / Low
-* **Link GitHub Issue:** `https://github.com/<username>/eshop-sut-for-HWork/issues/1`
-* **Điều kiện tiên quyết (Preconditions):**
-  * Backend EShop đang chạy tại `http://localhost:3000`.
-  * Đã đăng nhập bằng tài khoản user thường (`test@eshop.com`) và lấy được JWT token hợp lệ.
-* **Các bước tái hiện (Request):**
-  * **Method & URL:** `PUT http://localhost:3000/api/users/me`
-  * **Headers:**
-    ```text
-    Authorization: Bearer <user_jwt_token>
-    Content-Type: application/json
-    X-Student-Id: 23120242
-    ```
-  * **Request Body:**
-    ```json
-    {
-      "name": "Nguyen Van A"
-    }
-    ```
-* **Kết quả mong đợi (Expected Result theo `README.md` & `api_specification.md`):**
-  * *(Mô tả phản hồi HTTP status và dữ liệu mong đợi theo đặc tả)*
-* **Kết quả thực tế (Actual Result):**
-  * *(Mô tả HTTP status thực tế và nội dung JSON trả về)*
-* **Phân tích nguyên nhân gốc rễ (Root Cause trong `backend/server.js`):**
-  * *(Trích dẫn dòng code / logic xử lý trong `backend/server.js` gây ra sai lệch so với đặc tả)*
-* **Ảnh chụp bằng chứng (GitHub Issue & Postman/Newman):**
-  * ![BUG-01 GitHub Issue](../evidence/screenshots/bug-01-github-issue.png)
-  * ![BUG-01 Postman Evidence](../evidence/screenshots/bug-01-execution.png)
-
----
-
-*(Nhân bản mục `### BUG-0X` cho các lỗi tiếp theo)*
+- Partial PUT, body rỗng, response lỗi không phải JSON và việc từ chối giỏ rỗng có các kỳ vọng chưa được đặc tả quy định rõ. Không tự kết luận mọi assertion thất bại là lỗi đặc tả.
+- TC-FR18-038 về phân quyền admin chưa chạy trong bộ kiểm thử trạng thái; review code không thay thế bằng chứng thực thi.
+- Ảnh minh chứng cục bộ FR-04 chưa được đính kèm công khai; cần rà soát và che thông tin cá nhân trước khi chia sẻ. Issue #33 và #34 chưa có ảnh đính kèm trực tiếp.

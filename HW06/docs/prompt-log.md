@@ -1,3 +1,9 @@
+## 2026-12-09T12:54:28+07:00 — T27–T29 reports
+
+- Tool: Codex
+- Prompt: Xuất Excel test cases, hoàn thiện báo cáo chính, bug report và CI/CD có bằng chứng hai sample run.
+- Output: Thêm script và workbook, cập nhật ba báo cáo, xác minh GitHub Actions và chụp hai trang run; PDF chưa xuất.
+
 ## 2026-12-09T12:41:26+07:00 — Chuẩn bị hai nhánh CI mẫu
 
 - Tool: Codex
