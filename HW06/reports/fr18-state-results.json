@@ -1,0 +1,280 @@
+[
+  {
+    "id": "TC-FR18-001",
+    "http": 400,
+    "state_before": "pending",
+    "state_after": "pending",
+    "status": "OBSERVATION_ONLY"
+  },
+  {
+    "id": "TC-FR18-002",
+    "http": 200,
+    "state_before": "pending",
+    "state_after": "confirmed",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-003",
+    "http": 400,
+    "state_before": "pending",
+    "state_after": "pending",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-004",
+    "http": 400,
+    "state_before": "pending",
+    "state_after": "pending",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-005",
+    "http": 200,
+    "state_before": "pending",
+    "state_after": "canceled",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-006",
+    "http": 400,
+    "state_before": "confirmed",
+    "state_after": "confirmed",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-007",
+    "http": 400,
+    "state_before": "confirmed",
+    "state_after": "confirmed",
+    "status": "OBSERVATION_ONLY"
+  },
+  {
+    "id": "TC-FR18-008",
+    "http": 200,
+    "state_before": "confirmed",
+    "state_after": "shipping",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-009",
+    "http": 400,
+    "state_before": "confirmed",
+    "state_after": "confirmed",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-010",
+    "http": 200,
+    "state_before": "confirmed",
+    "state_after": "canceled",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-011",
+    "http": 400,
+    "state_before": "shipping",
+    "state_after": "shipping",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-012",
+    "http": 400,
+    "state_before": "shipping",
+    "state_after": "shipping",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-013",
+    "http": 400,
+    "state_before": "shipping",
+    "state_after": "shipping",
+    "status": "OBSERVATION_ONLY"
+  },
+  {
+    "id": "TC-FR18-014",
+    "http": 200,
+    "state_before": "shipping",
+    "state_after": "delivered",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-015",
+    "http": 400,
+    "state_before": "shipping",
+    "state_after": "shipping",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-016",
+    "http": 400,
+    "state_before": "delivered",
+    "state_after": "delivered",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-017",
+    "http": 400,
+    "state_before": "delivered",
+    "state_after": "delivered",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-018",
+    "http": 400,
+    "state_before": "delivered",
+    "state_after": "delivered",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-019",
+    "http": 400,
+    "state_before": "delivered",
+    "state_after": "delivered",
+    "status": "OBSERVATION_ONLY"
+  },
+  {
+    "id": "TC-FR18-020",
+    "http": 400,
+    "state_before": "delivered",
+    "state_after": "delivered",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-021",
+    "http": 400,
+    "state_before": "canceled",
+    "state_after": "canceled",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-022",
+    "http": 400,
+    "state_before": "canceled",
+    "state_after": "canceled",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-023",
+    "http": 400,
+    "state_before": "canceled",
+    "state_after": "canceled",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-024",
+    "http": 200,
+    "state_before": "canceled",
+    "state_after": "delivered",
+    "status": "FAIL"
+  },
+  {
+    "id": "TC-FR18-025",
+    "http": 400,
+    "state_before": "canceled",
+    "state_after": "canceled",
+    "status": "OBSERVATION_ONLY"
+  },
+  {
+    "id": "TC-FR18-026",
+    "http": 400,
+    "state_before": "pending",
+    "state_after": "pending",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-027",
+    "http": 400,
+    "state_before": "pending",
+    "state_after": "pending",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-028",
+    "http": 400,
+    "state_before": "pending",
+    "state_after": "pending",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-029",
+    "http": 400,
+    "state_before": "pending",
+    "state_after": "pending",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-030",
+    "http": 400,
+    "state_before": "pending",
+    "state_after": "pending",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-031",
+    "http": 400,
+    "state_before": "pending",
+    "state_after": "pending",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-032",
+    "http": 404,
+    "state_before": "pending",
+    "state_after": "pending",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-033",
+    "http": 404,
+    "state_before": "pending",
+    "state_after": "pending",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-034",
+    "http": 404,
+    "state_before": "pending",
+    "state_after": "pending",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-035",
+    "http": 404,
+    "state_before": "pending",
+    "state_after": "pending",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-036",
+    "http": 401,
+    "state_before": "pending",
+    "state_after": "pending",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-037",
+    "steps": [
+      {
+        "target": "confirmed",
+        "http": 200,
+        "persisted": true
+      },
+      {
+        "target": "shipping",
+        "http": 200,
+        "persisted": true
+      },
+      {
+        "target": "delivered",
+        "http": 200,
+        "persisted": true
+      }
+    ],
+    "status": "PASS"
+  },
+  {
+    "id": "TC-FR18-038",
+    "status": "NOT_RUN",
+    "reason": "SEC-03 enforcement requires separate review"
+  }
+]
