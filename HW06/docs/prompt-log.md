@@ -1,3 +1,9 @@
+## 2026-12-09T12:01:17+07:00 — FR-08 human design audit
+
+- Tool: Codex
+- Prompt: Apply student audit verdicts and notes to 36 FR-08 test cases; preserve execution results.
+- Output: Updated `HW06/test-cases/api2-fr08-checkout.md`: 18 VALID, 1 INVALID, 17 INCOMPLETE.
+
 ## 2026-12-09T11:53:57+07:00 — FR-08 kiểm thử UI tự động
 
 - Tool: Codex
