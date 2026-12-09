@@ -1,0 +1,544 @@
+[
+  {
+    "id": "TC-FR08-001",
+    "title": "Thanh toán một sản phẩm",
+    "status": "FAIL",
+    "checks": {
+      "checkout_success": true,
+      "server_total_from_cart": true,
+      "cart_cleared": false
+    },
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": 30000000,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-002",
+    "title": "Thanh toán hai sản phẩm khác nhau",
+    "status": "FAIL",
+    "checks": {
+      "checkout_success": true,
+      "server_total_from_cart": false,
+      "cart_cleared": false
+    },
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": 30000000,
+      "expected_cart_total": 58000000,
+      "cart_count_after": 2
+    }
+  },
+  {
+    "id": "TC-FR08-003",
+    "title": "Thanh toán số lượng hai",
+    "status": "FAIL",
+    "checks": {
+      "checkout_success": true,
+      "server_total_from_cart": false,
+      "cart_cleared": false
+    },
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": 30000000,
+      "expected_cart_total": 60000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-004",
+    "title": "Tổng client nhỏ hơn giỏ",
+    "status": "FAIL",
+    "checks": {
+      "checkout_success": true,
+      "server_total_from_cart": false
+    },
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": 1,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-005",
+    "title": "Tổng client lớn hơn giỏ",
+    "status": "FAIL",
+    "checks": {
+      "checkout_success": true,
+      "server_total_from_cart": false
+    },
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": 99999999,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-006",
+    "title": "Tổng client bằng 0",
+    "status": "FAIL",
+    "checks": {
+      "checkout_success": true,
+      "server_total_from_cart": false
+    },
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": 0,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-007",
+    "title": "Tổng client âm",
+    "status": "FAIL",
+    "checks": {
+      "checkout_success": true,
+      "server_total_from_cart": false
+    },
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": -1,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-008",
+    "title": "Tổng client là số thập phân",
+    "status": "FAIL",
+    "checks": {
+      "checkout_success": true,
+      "server_total_from_cart": false
+    },
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": 1.5,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-009",
+    "title": "Tổng client là chuỗi",
+    "status": "FAIL",
+    "checks": {
+      "checkout_success": true,
+      "server_total_from_cart": false
+    },
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": 1,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-010",
+    "title": "Tổng client là null",
+    "status": "FAIL",
+    "checks": {
+      "checkout_success": true,
+      "server_total_from_cart": false
+    },
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": null,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-011",
+    "title": "Thiếu total_amount",
+    "status": "FAIL",
+    "checks": {
+      "checkout_success": true,
+      "server_total_from_cart": false
+    },
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": null,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-012",
+    "title": "Tổng client là boolean",
+    "status": "FAIL",
+    "checks": {
+      "checkout_success": true,
+      "server_total_from_cart": false
+    },
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": 1,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-013",
+    "title": "Tổng client là mảng",
+    "status": "FAIL",
+    "checks": {
+      "checkout_success": true,
+      "server_total_from_cart": false
+    },
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": "[object Object]",
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-014",
+    "title": "Tổng client bằng giá trị biên lớn",
+    "status": "FAIL",
+    "checks": {
+      "checkout_success": true,
+      "server_total_from_cart": false
+    },
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": 2147483647,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-015",
+    "title": "Giỏ trống với tổng bằng 0",
+    "status": "FAIL",
+    "checks": {
+      "empty_cart_rejected": false
+    },
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": 0,
+      "expected_cart_total": 0,
+      "cart_count_after": 0
+    }
+  },
+  {
+    "id": "TC-FR08-016",
+    "title": "Giỏ trống với tổng dương",
+    "status": "FAIL",
+    "checks": {
+      "empty_cart_rejected": false
+    },
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": 1,
+      "expected_cart_total": 0,
+      "cart_count_after": 0
+    }
+  },
+  {
+    "id": "TC-FR08-017",
+    "title": "Xóa giỏ sau thanh toán",
+    "status": "FAIL",
+    "checks": {
+      "checkout_success": true,
+      "server_total_from_cart": true,
+      "cart_cleared": false
+    },
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": 30000000,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-018",
+    "title": "Thanh toán lần hai sau thành công",
+    "status": "FAIL",
+    "checks": {
+      "checkout_success": true,
+      "server_total_from_cart": true,
+      "repeat_empty_cart_rejected": false
+    },
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": 30000000,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1,
+      "second_http_status": 200
+    }
+  },
+  {
+    "id": "TC-FR08-019",
+    "title": "Giỏ của người dùng khác không thay đổi",
+    "status": "PASS",
+    "checks": {
+      "checkout_success": true,
+      "server_total_from_cart": true,
+      "other_cart_unchanged": true
+    },
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": 30000000,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-020",
+    "title": "Không có Authorization",
+    "status": "PASS",
+    "checks": {
+      "unauthenticated_rejected": true
+    },
+    "observations": {
+      "http_status": 401,
+      "order_created": false,
+      "order_total": null,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-021",
+    "title": "Bearer rỗng",
+    "status": "PASS",
+    "checks": {
+      "unauthenticated_rejected": true
+    },
+    "observations": {
+      "http_status": 401,
+      "order_created": false,
+      "order_total": null,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-022",
+    "title": "Token không hợp lệ",
+    "status": "PASS",
+    "checks": {
+      "unauthenticated_rejected": true
+    },
+    "observations": {
+      "http_status": 403,
+      "order_created": false,
+      "order_total": null,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-023",
+    "title": "Sai lược đồ Authorization",
+    "status": "FAIL",
+    "checks": {
+      "unauthenticated_rejected": false
+    },
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": 30000000,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-024",
+    "title": "Địa chỉ tiếng Việt",
+    "status": "OBSERVATION_ONLY",
+    "checks": {},
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": 30000000,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-025",
+    "title": "Địa chỉ một ký tự",
+    "status": "OBSERVATION_ONLY",
+    "checks": {},
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": 30000000,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-026",
+    "title": "Địa chỉ rỗng",
+    "status": "OBSERVATION_ONLY",
+    "checks": {},
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": 30000000,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-027",
+    "title": "Địa chỉ khoảng trắng",
+    "status": "OBSERVATION_ONLY",
+    "checks": {},
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": 30000000,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-028",
+    "title": "Địa chỉ null",
+    "status": "OBSERVATION_ONLY",
+    "checks": {},
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": 30000000,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-029",
+    "title": "Thiếu shipping_address",
+    "status": "OBSERVATION_ONLY",
+    "checks": {},
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": 30000000,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-030",
+    "title": "Địa chỉ dạng số",
+    "status": "OBSERVATION_ONLY",
+    "checks": {},
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": 30000000,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-031",
+    "title": "Địa chỉ dạng mảng",
+    "status": "OBSERVATION_ONLY",
+    "checks": {},
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": 30000000,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-032",
+    "title": "Địa chỉ dài 256 ký tự",
+    "status": "OBSERVATION_ONLY",
+    "checks": {},
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": 30000000,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-033",
+    "title": "Body JSON rỗng",
+    "status": "OBSERVATION_ONLY",
+    "checks": {},
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": null,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-034",
+    "title": "JSON sai cú pháp",
+    "status": "OBSERVATION_ONLY",
+    "checks": {},
+    "observations": {
+      "http_status": 400,
+      "order_created": false,
+      "order_total": null,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-035",
+    "title": "Content-Type không phải JSON",
+    "status": "OBSERVATION_ONLY",
+    "checks": {},
+    "observations": {
+      "http_status": 500,
+      "order_created": false,
+      "order_total": null,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  },
+  {
+    "id": "TC-FR08-036",
+    "title": "Không tiết lộ dữ liệu nhạy cảm",
+    "status": "PASS",
+    "checks": {
+      "checkout_success": true,
+      "server_total_from_cart": true,
+      "no_sensitive_fields": true
+    },
+    "observations": {
+      "http_status": 200,
+      "order_created": true,
+      "order_total": 30000000,
+      "expected_cart_total": 30000000,
+      "cart_count_after": 1
+    }
+  }
+]

@@ -45,7 +45,7 @@
 
 ## Giai đoạn 4: Pipeline API 2 — Pool B: `POST /api/checkout` (`FR-08`) (30 điểm)
 
-* [ ] **T17 (Generate with AI):** Dẫn dắt AI từng bước sinh **$\ge 35$ test case** cho `POST /api/checkout` (bao phủ `total_amount`, `shipping_address`, JWT `SEC-02`, tính lại tổng từ giỏ hàng, từ chối giỏ trống và xóa giỏ sau thanh toán). Tạo Git commit.
+* [x] **T17 (Generate with AI):** Dẫn dắt AI từng bước sinh **$\ge 35$ test case** cho `POST /api/checkout` (bao phủ `total_amount`, `shipping_address`, JWT `SEC-02`, tính lại tổng từ giỏ hàng, từ chối giỏ trống và xóa giỏ sau thanh toán). Tạo Git commit.
 * [ ] **T18 (Human Audit):** Tự rà soát và gắn nhãn `VALID` / `INVALID` / `INCOMPLETE` kèm lập luận cho từng test case của API 2, sửa các ca sai/thiếu. Tạo Git commit.
 * [ ] **T19 (Extend):** Tự viết thêm **$\ge 5$ test case** mà AI bỏ sót (dựa trên các thiếu sót được sinh viên phát hiện khi kiểm toán) kèm giải thích. Tạo Git commit.
 * [ ] **T20 (Execute & Bug Triage):** Cập nhật Postman Collection & file DDT cho API 2, chạy Newman với `X-Student-Id: 23120242`, đối chiếu lỗi thực tế trong `backend/server.js` và tạo **GitHub Issues** kèm ảnh chụp. Tạo Git commit.

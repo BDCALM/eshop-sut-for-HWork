@@ -1,3 +1,9 @@
+## 2026-12-09T11:44:29+07:00 — T17 FR-08
+
+- Tool: Codex
+- Prompt: Tạo test case checkout, chạy tự động và viết hướng dẫn kiểm tra thủ công.
+- Output: 36 ca và script chạy trên backend/SQLite tạm; 5 PASS, 19 FAIL, 12 chỉ ghi nhận; thêm hướng dẫn UI.
+
 ## 2026-12-09T11:38:12+07:00 — Lưu công việc FR-04
 
 - Tool: Codex
