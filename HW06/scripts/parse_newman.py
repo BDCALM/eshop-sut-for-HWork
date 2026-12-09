@@ -19,8 +19,10 @@ def main():
     requests = stats['requests']
     assertions = stats['assertions']
     total, failed = assertions['total'], assertions['failed']
+    skipped = sum(1 for execution in run.get('executions', [])
+                  for assertion in execution.get('assertions', []) if assertion.get('skipped'))
     lines = ['# Newman ground-truth metrics', '', f'- Requests: {requests["total"]} (failed: {requests["failed"]})',
-             f'- Assertions: {total} total, {total-failed} passed, {failed} failed', '', '## Failed assertions', '']
+             f'- Assertions: {total} total, {total-failed-skipped} passed, {failed} failed, {skipped} skipped', '', '## Failed assertions', '']
     failures = [f for f in run.get('failures', []) if f.get('error', {}).get('test')]
     if not failures:
         lines.append('None recorded.' if not failed else 'Failure details were not included in the report.')
