@@ -1,4 +1,4 @@
-name: HW06 API functional tests
+name: HW06 sample 1 - FR08 assertions skipped
 
 on:
   push:
@@ -105,15 +105,18 @@ jobs:
               stats = run['stats']
               summary.append({'api': api, 'requests': stats['requests']['total'],
                               'assertions': stats['assertions']['total'],
-                              'failed_assertions': stats['assertions']['failed']})
+                              'failed_assertions': stats['assertions']['failed'],
+                              'skipped_assertions': sum(1 for execution in run.get('executions', [])
+                                                        for assertion in execution.get('assertions', [])
+                                                        if assertion.get('skipped'))})
           (output / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
           rows = ''.join('<tr>' + ''.join(f'<td>{html.escape(str(row.get(k, "—")))}</td>'
-                         for k in ('api', 'requests', 'assertions', 'failed_assertions')) + '</tr>'
+                         for k in ('api', 'requests', 'assertions', 'failed_assertions', 'skipped_assertions')) + '</tr>'
                          for row in summary)
           (output / 'summary.html').write_text('<!doctype html><meta charset="utf-8">'
               '<h1>HW06 Newman functional subsets</h1><p>Sanitized counts; '
               'not the full test suite.</p><table><tr><th>API</th><th>Requests</th>'
-              '<th>Assertions</th><th>Failed</th></tr>' + rows + '</table>')
+              '<th>Assertions</th><th>Failed</th><th>Skipped</th></tr>' + rows + '</table>')
           PY
           exit "$overall"
       - name: Upload sanitized metrics
